@@ -44,7 +44,7 @@ import numpy as np
 # =-=-=-=-=-=-=-=-=-=-= КОНСТАНТЫ СХЕМЫ =-=-=-=-=-=-=-=-=-=-=--=
 SCHEMA = "rsl-skeleton-coords"
 SCHEMA_VERSION = "1.0"
-DEFAULT_DATASET_DIR = "dataset"
+DEFAULT_DATASET_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "dataset")
 
 BODY_N = 17
 HAND_N = 21

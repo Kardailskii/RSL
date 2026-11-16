@@ -31,6 +31,15 @@ browser-screenshots/
 *.log
 # ultralytics пишет сюда weights/best.pt
 runs/
+# train.py/eval_cv.py пишут графики и журнал экспериментов
+ai-engine/docs/
+# экспорт моделей TensorRT/ONNX
+*.engine
+*.onnx
+# локальные БД backend
+*.db
+*.sqlite
+*.sqlite3
 
 # --- Frontend / extension (появятся позже) ---
 node_modules/

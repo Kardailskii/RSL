@@ -65,9 +65,10 @@ from letter_model import (load_letter_model, predict_proba,
                           load_pair_model, predict_pair)   # модель-классификатор букв
 
 # =-=-=-=-=-=-=-ПУТИ=-=-=-=--==--=
-POSE_MODEL = r"C:\Users\user\Downloads\yolo26s-pose.pt"
-HAND_MODEL = r"C:\Users\user\Desktop\Новая папка\runs\pose\hand_pose_project\yolo26_hands_robust_v2\weights\best.pt"
-HAND_TASK  = r"C:\Users\user\Downloads\hand_landmarker.task"   # модель MediaPipe
+MODELS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models")
+POSE_MODEL = os.path.join(MODELS_DIR, "yolo26s-pose.pt")
+HAND_MODEL = os.path.join(MODELS_DIR, "yolo26_hands_robust_v2.pt")
+HAND_TASK  = os.path.join(MODELS_DIR, "hand_landmarker.task")   # модель MediaPipe
 
 # =-=-=-=-=-=-=-НАСТРОЙКИ=-=-=-=--==--=
 # --- устройство (определяется в prepare_device(), при загрузке моделей) ---

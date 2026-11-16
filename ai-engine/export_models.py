@@ -17,9 +17,10 @@ import os
 
 from ultralytics import YOLO
 
-# те же пути, что в pose_hands.py
-POSE_MODEL = r"C:\Users\user\Downloads\yolo26s-pose.pt"
-HAND_MODEL = r"C:\Users\user\Desktop\Новая папка\runs\pose\hand_pose_project\yolo26_hands_robust_v2\weights\best.pt"
+# те же пути, что в pose_hands.py (веса лежат в ai-engine/models, локально, не в git)
+MODELS_DIR = os.path.join(os.path.dirname(os.path.abspath(__file__)), "models")
+POSE_MODEL = os.path.join(MODELS_DIR, "yolo26s-pose.pt")
+HAND_MODEL = os.path.join(MODELS_DIR, "yolo26_hands_robust_v2.pt")
 
 # размеры входа под задачи: тело крупнее, кисть — её же кроп 320
 MODELS = (("pose", POSE_MODEL, 480), ("hand", HAND_MODEL, 320))
