@@ -1,0 +1,44 @@
+# --- Большие артефакты: никогда в git ---
+# данные: Slovo, Bukva, свои сессии (~3 ГБ)
+data/
+# веса .pt/.task/.tflite (~292 МБ)
+models/
+# бэкапы приложения (~413 МБ)
+backup/
+# выгрузки сессий рекордера
+dataset/
+# временные массивы (_tmp_pe.npy и т.п.)
+*.npy
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.venv/
+venv/
+.env
+.env.*
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# --- Артефакты запуска и обучения ---
+browser-screenshots/
+*.log
+# ultralytics пишет сюда weights/best.pt
+runs/
+
+# --- Frontend / extension (появятся позже) ---
+node_modules/
+dist/
+build/
+coverage/
+.pnpm-store/
+
+# --- Ключи расширения ---
+*.crx
+*.pem
