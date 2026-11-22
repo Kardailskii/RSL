@@ -1,0 +1,53 @@
+slovo_dactyl: 660 ъышяют | train 534 / test 126 | шёяюыэшЄхыхщ 30
+bukva_dactyl: 2045 ъышяют | train 1742 / test 303 | шёяюыэшЄхыхщ 153
+word test 124 | letter test 429
+gate: C:\Users\user\Desktop\RSL\ai-engine\models\word_gate_mlp.pt
+ёўшЄр■ word test...
+[WORDS] word-gate: word_gate_mlp.pt (thr 0.002)
+  50/124 | 11s
+  100/124 | 22s
+ёўшЄр■ letter test...
+[WORDS] word-gate: word_gate_mlp.pt (thr 0.002)
+  50/429 | 11s
+  100/429 | 18s
+  150/429 | 28s
+  200/429 | 40s
+  250/429 | 53s
+  300/429 | 66s
+  350/429 | 78s
+  400/429 | 92s
+ёюїЁрэхэю: C:\Users\user\Desktop\RSL\ai-engine\cache\unified_stream_cache.json
+
+=== фтшцхэшх (эюЁьрышчютрэю яю фшруюэрыш ърфЁр) ===
+word  all    p10=0.0000 p50=0.0059 p75=0.0241 p90=0.0512 p95=0.0822
+word  last20 p10=0.0024 p50=0.0126 p75=0.0236 p90=0.0419 p95=0.0604
+letter all   p10=0.0000 p50=0.0059 p75=0.0204 p90=0.0511 p95=0.0817
+letter last20 p10=0.0010 p50=0.0083 p75=0.0206 p90=0.0579 p95=0.0897
+
+=== срчют√щ °ы■ч (min_frames=24, stride=3) ===
+{'word_hit': 0.645, 'word_wrong': 0.065, 'word_none': 0.29, 'letter_false': 0.354, 'score': 0.436}
+
+=== min_frames / stride / stable_n / threshold / word_gate ===
+  mf=16 st=2 n=2 th=0.70 wg=0.002 | word hit 0.750 wrong 0.065 none 0.185 | letter false 0.112 | score 0.662
+  mf=16 st=2 n=2 th=0.60 wg=0.002 | word hit 0.774 wrong 0.089 none 0.137 | letter false 0.140 | score 0.660
+  mf= 8 st=2 n=2 th=0.60 wg=0.002 | word hit 0.798 wrong 0.089 none 0.113 | letter false 0.193 | score 0.657
+  mf= 8 st=2 n=2 th=0.70 wg=0.002 | word hit 0.774 wrong 0.089 none 0.137 | letter false 0.147 | score 0.656
+  mf=16 st=2 n=3 th=0.70 wg=0.002 | word hit 0.742 wrong 0.065 none 0.194 | letter false 0.110 | score 0.655
+  mf= 8 st=2 n=2 th=0.60 wg=0.005 | word hit 0.766 wrong 0.073 none 0.161 | letter false 0.154 | score 0.653
+  mf= 8 st=2 n=3 th=0.60 wg=0.002 | word hit 0.790 wrong 0.097 none 0.113 | letter false 0.179 | score 0.652
+  mf= 8 st=2 n=3 th=0.70 wg=0.002 | word hit 0.766 wrong 0.089 none 0.145 | letter false 0.140 | score 0.652
+  mf=12 st=2 n=2 th=0.60 wg=0.002 | word hit 0.774 wrong 0.089 none 0.137 | letter false 0.156 | score 0.652
+  mf=12 st=2 n=2 th=0.70 wg=0.002 | word hit 0.758 wrong 0.081 none 0.161 | letter false 0.133 | score 0.651
+  mf=16 st=4 n=2 th=0.60 wg=0.002 | word hit 0.750 wrong 0.065 none 0.185 | letter false 0.133 | score 0.651
+  mf=16 st=2 n=3 th=0.60 wg=0.002 | word hit 0.758 wrong 0.081 none 0.161 | letter false 0.138 | score 0.649
+  mf=16 st=2 n=3 th=0.70 wg=0.001 | word hit 0.750 wrong 0.073 none 0.177 | letter false 0.131 | score 0.648
+  mf=12 st=4 n=2 th=0.60 wg=0.002 | word hit 0.758 wrong 0.081 none 0.161 | letter false 0.142 | score 0.647
+  mf=16 st=2 n=2 th=0.60 wg=0.005 | word hit 0.734 wrong 0.073 none 0.194 | letter false 0.103 | score 0.646
+  mf= 8 st=2 n=2 th=0.70 wg=0.005 | word hit 0.742 wrong 0.073 none 0.185 | letter false 0.119 | score 0.646
+  mf=16 st=2 n=2 th=0.70 wg=0.001 | word hit 0.750 wrong 0.073 none 0.177 | letter false 0.135 | score 0.646
+  mf= 8 st=4 n=2 th=0.60 wg=0.002 | word hit 0.774 wrong 0.097 none 0.129 | letter false 0.161 | score 0.645
+  mf=16 st=4 n=2 th=0.70 wg=0.002 | word hit 0.726 wrong 0.056 none 0.218 | letter false 0.105 | score 0.645
+  mf=12 st=2 n=3 th=0.70 wg=0.002 | word hit 0.750 wrong 0.081 none 0.169 | letter false 0.131 | score 0.644
+
+=== live config: pose_hands --words --unified ===
+{'word_hit': 0.815, 'word_wrong': 0.105, 'word_none': 0.081, 'letter_false': 0.161, 'score': 0.682}

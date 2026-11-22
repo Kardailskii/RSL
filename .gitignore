@@ -1,0 +1,121 @@
+# ============================================================
+# RSL — .gitignore
+# Правило: в git попадает только исходный код, документация и
+# небольшие конфиги. Данные, веса, бэкапы и локальные артефакты — нет.
+# ============================================================
+
+# --- Крупные артефакты проекта (локально, не в git) ---
+# датасеты Slovo/Bukva/фон и свои записи (~3.2 ГБ)
+data/
+# веса моделей (~400 МБ)
+models/
+# сессии рекордера координат
+dataset/
+# локальные бэкапы и старые архивы
+backup/
+# видео/превью, которые пишет приложение
+records/
+# hard-case снимки (если появятся)
+hard_cases/
+# производные кэши обучения/оценки (не в git)
+cache/
+# автоматические снапшоты плагинов (например, opencode-local-backup)
+.backups/
+
+# --- Веса и модели: не коммитим случайно ---
+*.pt
+*.pth
+*.onnx
+*.engine
+*.task
+*.tflite
+*.h5
+*.keras
+*.safetensors
+*.pkl
+*.joblib
+
+# --- Данные и медиа: большие бинарники ---
+*.npy
+*.npz
+*.hdf5
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.wav
+*.mp3
+# Если понадобится положить маленькое демо-видео в git:
+# git add -f docs/demo.mp4
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.eggs/
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.venv/
+venv/
+env/
+ENV/
+
+# --- IDE / OS ---
+.idea/
+.vscode/
+*.code-workspace
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# --- Секреты и окружение ---
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*.crx
+
+# --- Локальные БД и временные файлы ---
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.bak
+*.orig
+*.swp
+*~
+
+# --- Обучение и экспорт ---
+# ultralytics пишет сюда weights/best.pt
+runs/
+# TensorRT/ONNX уже покрыты выше
+# графики/журналы обучения: docs оставляем в git,
+# потому что это результаты для отчёта и защиты
+# (confusion_matrix.png, experiments.md и т.п.)
+
+# --- Frontend / browser-extension (появятся позже) ---
+node_modules/
+dist/
+build/
+coverage/
+.pnpm-store/
+.next/
+.nuxt/
+
+# --- восстановление из Drive 2026-11-22: посторонние/служебные артефакты ---
+_stray/
+_import/
+.ntk/

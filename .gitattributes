@@ -1,0 +1,40 @@
+# Нормализация переводов строк и бинарных файлов.
+# Нужна, чтобы Windows/Linux/macOS не создавали шум в diff.
+* text=auto
+
+# исходники и документация — LF
+*.py      text eol=lf
+*.md      text eol=lf
+*.json    text eol=lf
+*.jsonc   text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+*.toml    text eol=lf
+*.sh      text eol=lf
+*.txt     text eol=lf
+*.csv     text eol=lf
+
+# Windows-скрипты — CRLF
+*.bat     text eol=crlf
+*.cmd     text eol=crlf
+*.ps1     text eol=crlf
+
+# бинарники: Git не должен пытаться склеивать/делать diff
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.webp    binary
+*.mp4     binary
+*.avi     binary
+*.mov     binary
+*.mkv     binary
+*.webm    binary
+*.pt      binary
+*.pth     binary
+*.onnx    binary
+*.engine  binary
+*.task    binary
+*.tflite  binary
+*.npz     binary
+*.npy     binary
