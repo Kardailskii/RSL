@@ -58,11 +58,26 @@ RSL/
 
 ## Чего нет
 
-**Датасетов.** В Drive нет `ai-engine/data/` (~3 ГБ): `slovo_dactyl`, `bukva_dactyl`,
-`slovo_words`, `slovo_words_full`, `slovo_words_all`, `hand_crops`, `slovo_bg`.
-Буквы: 660 клипов Slovo + 2045 Bukva; слова: 480/19340 клипов.
-Восстанавливаются скриптами `ai-engine/tools/` из публичных источников
-(Slovo — Hugging Face, Bukva — HTTP Range) и/или заново скачиваются.
+**Bukva и слова.** Восстановлен только **Slovo**: из `backup/deepseek_backup_20261112_084940.zip`
+распакован `ai-engine/data/slovo_dactyl` — **660 клипов** (`hands.npy` + `mask.npy`),
+`labels.json`, `metadata.csv`, `splits.json` (26 train / 4 test исполнителя,
+signer-disjoint), плюс исходник `data/slovo_mediapipe.json` (1.2 ГБ лэндмарков)
+и `data/annotations.csv`. Метаданные побайтово совпадают с каноническими из
+`data_metadata/slovo_dactyl`, то есть сплиты не разъехались.
+
+Осталось скачать/пересобрать (~2 ГБ):
+
+| Датасет | Клипов | Чем восстанавливать |
+|---|---:|---|
+| `data/bukva_dactyl` | 2045 | `tools/bukva_extract.py` (HTTP Range) + `tools/bukva_to_dataset.py` |
+| `data/slovo_words` | 479 | `tools/slovo_words_to_dataset.py` из Slovo |
+| `data/slovo_words_full` / `_all` | 480 / 19 340 | `tools/download_slovo_landmarks.py` + `tools/import_slovo_landmarks.py` (HF, ~8.9 ГБ) |
+| `data/hand_crops` | ~5 тыс. | `tools/build_hand_crops.py` |
+| `data/slovo_bg` | 4896 | не используется в live (класс «фон» удалён) |
+
+Из-за отсутствия Bukva `tools/eval_ensemble.py` (он грузит Slovo + Bukva, тест 429 клипов)
+пока не воспроизведёт 0.867 — нужен `bukva_dactyl`.
 
 Также потеряна **git-история** (было 2 коммита) — каталог `.git` в Drive не попал.
 Репозиторий инициализирован заново, история начинается с этой точки.
+
