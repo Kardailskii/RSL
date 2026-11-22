@@ -1,0 +1,38 @@
+{
+ "test_users": [
+  "0211b488644476dd0fec656ccb9b74fc",
+  "0ceb69ca37aa3e44528c7ce03c329479",
+  "2f11d03d9545598bd9d3e8af7dd14f9d",
+  "9f9b13d8e63bd774b4ad1bd14f56147d"
+ ],
+ "train_users": [
+  "0041ec866777f12c384b64d8cd636277",
+  "0a11105fbfa6d452b86187db53b753e2",
+  "0ab4f8e463cdded2e59d6001f4e1b487",
+  "12c7911f38c7113ce13c71dbd785ce22",
+  "13c4baf863bfb1aa4ac638650e508d3b",
+  "185bd3a81d9d618518d10abebf0d17a8",
+  "1860c7f3605089bf0eff0c4e72c7add4",
+  "2d84da20c251acaeb3186642fcb04f2e",
+  "2e900e56b0b0d7fe1c3978e6391fbc91",
+  "3dd2ce2659aada17b976390004ebe322",
+  "46dd04a1caa75ed3082b573cb5a3ad26",
+  "63db05b188249dbd9ce7cc98fe205e1f",
+  "7c989fdb633be7453228f7c650097205",
+  "87fe0712fdd150ecc8d02cbbb2e047d6",
+  "95af8e702c909eee7145c6dc1a3d756b",
+  "a356848cf0a72f961b81ebb6716f6131",
+  "b07a773bcb10b4f14f33d2b0e8ec58ba",
+  "b56726d7b447d88e526f7da2e9e0e520",
+  "ba230d5b794c9a7350356eddd3e9929c",
+  "bcf5a67e65444f6c1d3119b5d6c3558b",
+  "bd0fc003c736968ada3652aad29907dc",
+  "ca6b767f0cccf093ba737ae2fc4fec3d",
+  "cb53e1b60ed438a7164ddea33f4381b4",
+  "d2b4042ec6d8505a41b809e64d5adb7c",
+  "db573f94204e56e0cf3fc2ea000e5bdc",
+  "f2dc6eab563f93d86629c1cfe479f09d"
+ ],
+ "seed": 0,
+ "note": "signer-disjoint: каждый user_id целиком в одном сете"
+}

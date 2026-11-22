@@ -37,7 +37,11 @@ RSL/
 
 4. Из `backup/version_20261121_040133` добраны 4 файла, которых не было в корне Drive:
    `ai-engine/README.md`, `ai-engine/eval_final.txt`, `README.md`, `BACKUP_INFO.md`.
-5. `ai-engine/eval_final.txt` был в UTF-16LE (вывод PowerShell-редиректа) —
+5. Из `backup/version_20261120_142246` восстановлен `ai-engine/data_metadata/`
+   (22 файла, ~7,5 МБ: `labels.json`, `splits.json`, `split_signers.json`,
+   `metadata.csv` для slovo_dactyl, bukva_dactyl, slovo_bg, slovo_words*,
+   hand_crops) — без них сплиты и словари не воспроизвести.
+6. `ai-engine/eval_final.txt` был в UTF-16LE (вывод PowerShell-редиректа) —
    перекодирован в UTF-8.
 
 ## Проверки целостности
