@@ -8,6 +8,7 @@
 """
 from __future__ import annotations
 
+import argparse
 import json
 import os
 import subprocess
@@ -24,6 +25,7 @@ WORD_ORDER = [
     "друг", "семья", "время", "добрый", "утро", "день", "вечер",
 ]
 
+GREETINGS = {"добрый", "утро", "день", "вечер"}
 TILE_W, TILE_H = 320, 240
 COLS, ROWS = 4, 5
 FPS = 25
@@ -62,6 +64,11 @@ def build_filter(word, n, word_file, sub_file):
 
 
 def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--html-only", action="store_true",
+                    help="только пересобрать index.html (без ffmpeg)")
+    args = ap.parse_args()
+
     os.makedirs(COLLAGES, exist_ok=True)
     with open(os.path.join(OUT, "index.json"), encoding="utf-8") as f:
         index = json.load(f)["words"]
@@ -70,6 +77,12 @@ def main():
     extra = [w for w in index if w not in WORD_ORDER]
     words += extra
     print(f"слов: {len(words)}")
+
+    if args.html_only:
+        write_html(words, index)
+        write_readme(words, index)
+        print("index.html обновлён")
+        return 0
 
     tmpdir = os.path.join(OUT, "_tmp")
     os.makedirs(tmpdir, exist_ok=True)
@@ -114,20 +127,30 @@ def main():
 
 
 def write_html(words, index):
-    rows = []
-    for word in words:
+    def word_block(word):
         clips = index[word]
         items = "\n".join(
             f'<li><a href="{c["path"]}">{c["id"][:8]}…</a> '
             f'<span class="meta">{c["split"]} · {c["user_id"][:8]}…</span></li>'
             for c in clips
         )
-        rows.append(f"""
-  <section>
-    <h2>{word} <span class="count">{len(clips)} клипов</span></h2>
-    <video src="collages/{word}.mp4" controls preload="metadata" width="720"></video>
-    <details><summary>отдельные клипы ({len(clips)})</summary><ul class="clips">{items}</ul></details>
-  </section>""")
+        return f"""
+    <details class="word">
+      <summary><span class="w">{word}</span>
+        <span class="n">{len(clips)} клипов</span></summary>
+      <video src="collages/{word}.mp4" controls preload="none"></video>
+      <details class="clips"><summary>отдельные клипы</summary>
+        <ul>{items}</ul></details>
+    </details>"""
+
+    core = [w for w in words if w not in GREETINGS]
+    greet = [w for w in words if w in GREETINGS]
+    body = ""
+    for title, ws in (("Основные жесты", core), ("Приветствия", greet)):
+        if not ws:
+            continue
+        body += (f'<h2 class="group">{title} <span>{len(ws)}</span></h2>'
+                 + "".join(word_block(w) for w in ws))
 
     html = f"""<!doctype html>
 <html lang="ru">
@@ -135,23 +158,48 @@ def write_html(words, index):
 <title>Эталоны жестов — 24 слова</title>
 <style>
   body {{ background:#0f1014; color:#e8e9ee; font:15px/1.5 system-ui,Segoe UI,sans-serif;
-         margin:0 auto; max-width:820px; padding:24px 16px 64px; }}
+         margin:0 auto; max-width:860px; padding:24px 16px 64px; }}
   h1 {{ font-size:24px; margin:0 0 4px; }}
-  .lead {{ color:#9aa0aa; margin:0 0 28px; }}
-  section {{ border-top:1px solid #24262e; padding:20px 0 24px; }}
-  h2 {{ font-size:19px; margin:0 0 12px; text-transform:lowercase; }}
-  .count {{ font-size:12px; color:#6f7683; font-weight:400; margin-left:8px; }}
-  video {{ width:100%; max-width:720px; border-radius:8px; background:#000;
-           display:block; margin-bottom:10px; }}
-  details {{ color:#9aa0aa; font-size:13px; }}
-  .clips {{ columns:2; padding-left:18px; }}
+  .lead {{ color:#9aa0aa; margin:0 0 18px; }}
+  nav a {{ color:#7db4ff; text-decoration:none; font-size:14px; }}
+  .toolbar {{ margin:16px 0 8px; display:flex; gap:8px; }}
+  .toolbar button {{ background:#1b1d24; color:#cfd3dc; border:1px solid #2c2f39;
+                     border-radius:6px; padding:6px 12px; font:inherit; cursor:pointer; }}
+  .toolbar button:hover {{ background:#232733; }}
+  h2.group {{ font-size:14px; text-transform:uppercase; letter-spacing:.08em;
+              color:#8b93a1; margin:28px 0 4px; border-bottom:1px solid #24262e;
+              padding-bottom:6px; }}
+  h2.group span {{ color:#5f6672; font-weight:400; }}
+  details.word {{ border-bottom:1px solid #1c1e25; }}
+  details.word > summary {{ cursor:pointer; list-style:none; padding:12px 4px;
+                            display:flex; align-items:baseline; gap:12px; }}
+  details.word > summary::-webkit-details-marker {{ display:none; }}
+  details.word[open] > summary .w {{ color:#fff; }}
+  .w {{ font-size:19px; }}
+  .n {{ margin-left:auto; color:#5f6672; font-size:13px; }}
+  details.word > video {{ width:100%; max-width:720px; border-radius:8px; background:#000;
+                          display:block; margin:0 4px 10px; }}
+  details.clips {{ color:#9aa0aa; font-size:13px; padding:0 4px 16px; }}
+  details.clips summary {{ cursor:pointer; }}
+  .clips ul {{ columns:2; padding-left:18px; }}
   .clips a {{ color:#7db4ff; text-decoration:none; }}
   .meta {{ color:#5f6672; }}
+  @media (max-width:600px) {{ .clips ul {{ columns:1; }} }}
 </style>
 <h1>Эталоны жестов</h1>
 <p class="lead">24 слова модели, по 20 исполнителей из датасета Slovo.
 Каждый коллаж — все клипы слова: так жест показывают разные люди.</p>
-{''.join(rows)}
+<nav><a href="../reference_letters/index.html">Алфавит (33 буквы) →</a></nav>
+<div class="toolbar">
+  <button onclick="setAll(true)">Раскрыть все</button>
+  <button onclick="setAll(false)">Скрыть все</button>
+</div>
+{body}
+<script>
+function setAll(open) {{
+  document.querySelectorAll('details.word').forEach(d => d.open = open);
+}}
+</script>
 </html>"""
     with open(os.path.join(OUT, "index.html"), "w", encoding="utf-8") as f:
         f.write(html)
