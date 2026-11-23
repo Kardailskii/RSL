@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Справочник РЖЯ — жесты и дактиль</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="#/">
+      <span class="brand-mark">РЖЯ</span>
+      <span class="brand-text">справочник</span>
+    </a>
+
+    <label class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4.5 4.5"/></svg>
+      <input id="q" type="search" autocomplete="off" spellcheck="false"
+             placeholder="Найти слово или букву…" aria-label="Поиск по справочнику">
+      <kbd>/</kbd>
+    </label>
+
+    <div class="top-stats" id="topStats"></div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <p class="eyebrow">Русский жестовый язык · эталонные записи</p>
+    <h1>Как показывать <span class="grad">жесты</span><br>и буквы дактиля</h1>
+    <p class="lead">
+      Все 24 слова и 33 буквы, на которых обучена модель. Каждый жест показан
+      несколькими людьми — выберите карточку, чтобы посмотреть записи.
+    </p>
+  </section>
+
+  <nav class="chips" id="chips" aria-label="Категории"></nav>
+
+  <p class="result-info" id="resultInfo"></p>
+
+  <div id="content"></div>
+
+  <div class="empty" id="empty" hidden>
+    <div class="empty-icon">⌕</div>
+    <p id="emptyText">Ничего не нашлось. Попробуйте другое слово или название буквы.</p>
+    <button class="chip" id="emptyAll" hidden>Искать во всех категориях</button>
+  </div>
+</main>
+
+<footer>
+  <p>
+    Слова — датасет <b>Slovo</b>, буквы — <b>Bukva</b>. Записи предназначены
+    для изучения и разработки распознавания РЖЯ.
+  </p>
+</footer>
+
+<div class="backdrop" id="backdrop" hidden></div>
+<aside class="sheet" id="sheet" aria-hidden="true" aria-labelledby="sheetTitle">
+  <div class="sheet-head">
+    <div>
+      <h2 id="sheetTitle"></h2>
+      <p id="sheetSub"></p>
+    </div>
+    <button class="close" id="close" aria-label="Закрыть">×</button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+</aside>
+
+<script src="manifest.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

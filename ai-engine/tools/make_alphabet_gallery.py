@@ -115,7 +115,7 @@ def main():
 <h1>Алфавит РЖЯ</h1>
 <p class="lead">33 буквы дактиля. По 9 исполнителей на букву — одни и те же люди
 во всех буквах, чтобы сравнивать было проще.</p>
-<nav><a href="../reference_words/index.html">← Жесты (24 слова)</a></nav>
+<nav><a href="../../site/index.html">Справочник с поиском →</a> · <a href="../reference_words/index.html">← Жесты (24 слова)</a></nav>
 <div class="toolbar">
   <button onclick="setAll(true)">Раскрыть все</button>
   <button onclick="setAll(false)">Скрыть все</button>

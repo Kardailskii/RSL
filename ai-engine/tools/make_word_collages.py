@@ -206,7 +206,7 @@ def write_html(words, index):
 <h1>Эталоны жестов</h1>
 <p class="lead">24 слова модели, по 20 исполнителей из датасета Slovo.
 Клипы идут по четыре в видео — так людей видно крупно.</p>
-<nav><a href="../reference_letters/index.html">Алфавит (33 буквы) →</a></nav>
+<nav><a href="../../site/index.html">Справочник с поиском →</a> · <a href="../reference_letters/index.html">Алфавит (33 буквы) →</a></nav>
 <div class="toolbar">
   <button onclick="setAll(true)">Раскрыть все</button>
   <button onclick="setAll(false)">Скрыть все</button>
