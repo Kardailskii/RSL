@@ -38,13 +38,16 @@ MODEL_FILES = (
 )
 
 
-def load_group(filename, n_nets):
-    path = os.path.join(ph.MODELS_DIR, filename)
+def _load_group_at(path, n_nets):
     if not os.path.exists(path):
-        print("[!] нет модели:", filename)
+        print("[!] нет модели:", os.path.basename(path))
         return [], None, None
     models, labels, cfg = lm.load_letter_model(path, ph.LETTER_DEVICE)
     return models[:n_nets], labels, cfg
+
+
+def load_group(filename, n_nets):
+    return _load_group_at(os.path.join(ph.MODELS_DIR, filename), n_nets)
 
 
 def main(argv=None):
@@ -53,6 +56,9 @@ def main(argv=None):
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "docs"))
     ap.add_argument("--data-dir", action="append", default=None,
                     help="каталог датасета (можно несколько); по умолчанию Slovo + Bukva")
+    ap.add_argument("--override", action="append", default=None,
+                    metavar="ГРУППА=ПУТЬ",
+                    help="подменить файл группы, напр. transformer2=models/_candidate.pt")
     args = ap.parse_args(argv)
 
     data_dirs = args.data_dir or ([tr.DATA_DIR] +
@@ -61,10 +67,19 @@ def main(argv=None):
     rows, labels = tr.load_datasets(data_dirs)
     test_rows = [r for r in rows if r["split"] == "test"]
     samples, _ = tr.build_samples(test_rows)
+    overrides = {}
+    for item in args.override or []:
+        name, _, path = item.partition("=")
+        overrides[name.strip()] = path.strip()
     groups = []
     cfg = None
     for name, filename, n_nets, weight in MODEL_FILES:
-        models, glabels, gcfg = load_group(filename, n_nets)
+        filename = overrides.get(name, filename)
+        if os.sep in filename or "/" in filename:
+            models, glabels, gcfg = _load_group_at(
+                os.path.join(ROOT, filename), n_nets)
+        else:
+            models, glabels, gcfg = load_group(filename, n_nets)
         if not models:
             continue
         if labels != glabels:

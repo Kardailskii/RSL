@@ -1,5 +1,9 @@
 # Зависимости решения (pip install -r requirements.txt)
 # Для GPU нужен torch с CUDA (иначе всё поедет на CPU ~8 FPS).
+# Проверенная сборка на этой машине (RTX 3050, CUDA 13.0):
+#   uv pip install --reinstall torch==2.14.1+cu130 torchvision==0.29.1+cu130 \
+#     --index-url https://download.pytorch.org/whl/cu130
+# Проверка: python -c "import torch; print(torch.cuda.is_available())"
 
 ultralytics>=8.4.0
 opencv-python>=4.8
