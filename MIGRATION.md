@@ -73,24 +73,28 @@ signer-disjoint), плюс исходник `data/slovo_mediapipe.json` (1.2 Г�
 | `data/raw/slovo_full_landmarks` | 8.45 ГБ / 68 parquet | `tools/download_slovo_landmarks.py` (HF) |
 | `data/slovo_words_full` | 480 клипов, body 1.0, face 0.886 | `tools/import_slovo_landmarks.py --mode core` |
 | `data/slovo_words_combo` | 480 клипов | `tools/combine_word_datasets.py` |
-| `data/bukva/trimmed` | 70 видео | HF-зеркало `slpkl/bukva-trimmed` |
-| `data/bukva_dactyl` | 70 клипов (только «А») | `tools/bukva_to_dataset.py` |
-| `data/hand_crops` | train 335/638, val 84/156 | `tools/build_hand_crops.py --videos 70` |
+| `data/bukva/trimmed` | **3862 видео, 3.34 ГБ** | полный архив `bukva.zip` (Sbercloud OBS) |
+| `data/bukva_dactyl` | **3745 клипов, 33 буквы, 155 исполнителей** | `tools/bukva_to_dataset_parallel.py` (6 процессов) |
+| `data/bukva_dactyl_canon` | 2045 клипов, канонический test 303 | `metadata_full_2045.csv` + `data_metadata/bukva_dactyl` |
+| `data/hand_crops` | train 1437 рук/2778 лиц, val 360/700 | `tools/build_hand_crops.py --videos 300` |
 
 Все 13 тестов проходят — см. `TEST_REPORT.md`.
 
+Метрика ансамбля букв на каноническом протоколе (Slovo 126 + Bukva 303):
+**0.848 accuracy / 0.863 macro F1** (архив HANDOVER — 0.867 / 0.884).
+Slovo-часть воспроизводится точно (0.960 / 0.959), расхождение только в
+переизвлечённых Bukva-лэндмарках: mediapipe 1.2.3 и OpenCV 5.1 новее тех, что
+стояли на потерянном ноутбуке. T, width, height и `hand_ratio` всех 2045
+канонических клипов совпали с архивными — детекция идентична, отличаются лишь
+координаты точек.
+
 ## Чего всё ещё нет
 
-**Полная Bukva** (2045 клипов, 33 буквы) — архив `bukva.zip` на Sbercloud OBS
-с текущей сети недоступен: TLS-хендшейк рвётся на всех `.ru`-хостах (включая
-`ya.ru`), а прокси Throne отправляет `.ru` напрямую. HF-зеркало содержит лишь
-87 видео (одна буква «А»). Пока используется эта часть; для воспроизведения
-0.867 на 429 клипах нужен полный архив (VPN с выходом в РФ или другая сеть).
-
-`data/slovo_bg` (4896 клипов фона) не восстанавливался: класс «фон» удалён из
-live-кода 19.11.2026 и не используется.
-
-Также потеряна **git-история** (было 2 коммита) — каталог `.git` в Drive не попал.
-Репозиторий инициализирован заново, история начинается с этой точки.
+- **Точного совпадения Bukva-метрики с архивом** — для него нужны те же версии
+  mediapipe/OpenCV, что были на ноутбуке; requirements их не фиксировал.
+- **`data/slovo_bg`** (4896 клипов фона) не восстанавливался: класс «фон» удалён
+  из live-кода 19.11.2026 и не используется.
+- **git-история** (было 2 коммита) потеряна — каталог `.git` в Drive не попал.
+  Репозиторий инициализирован заново, история начинается с этой точки.
 
 

@@ -31,6 +31,7 @@ checks = []
 # --- 1. качество на отпечатках ---
 net = ph.get_hand_crop_net()
 checks.append(("модель загружена", net is not None))
+face_idx = hand_idx = 0
 if net is not None:
     def probs(imgs):
         x = torch.from_numpy(imgs[..., ::-1].astype(np.float32) / 255.0)
@@ -42,11 +43,15 @@ if net is not None:
     acc = ((pp > ph.HAND_CROP_THRESHOLD).mean() + (pn <= ph.HAND_CROP_THRESHOLD).mean()) / 2
     print(f"точность на val: {acc:.3f} | рука {pp.mean():.2f} | лицо {pn.mean():.2f}")
     checks.append(("точность >= 0.9", acc >= 0.9))
+    # берём медианные по уверенности кропы: результат не зависит от порядка
+    # файлов в val.npz после пересборки датасета
+    face_idx = int(np.argsort(pn)[len(pn) // 2])
+    hand_idx = int(np.argsort(pp)[len(pp) // 2])
 
 # --- 2. лицо как «рука» MediaPipe ---
 frame = np.zeros((540, 960, 3), np.uint8)
 bx = (400, 120, 560, 250)
-face_crop = cv2.resize(neg[0], (bx[2] - bx[0], bx[3] - bx[1]))
+face_crop = cv2.resize(neg[face_idx], (bx[2] - bx[0], bx[3] - bx[1]))
 frame[bx[1]:bx[3], bx[0]:bx[2]] = face_crop
 
 
@@ -64,7 +69,7 @@ print("MP-рука на лице ->", res)
 checks.append(("MediaPipe-лицо отброшено", res is None))
 
 # --- 3. настоящая рука внутри области лица ---
-hand_crop = cv2.resize(pos[0], (bx[2] - bx[0], bx[3] - bx[1]))
+hand_crop = cv2.resize(pos[hand_idx], (bx[2] - bx[0], bx[3] - bx[1]))
 frame2 = np.zeros((540, 960, 3), np.uint8)
 frame2[bx[1]:bx[3], bx[0]:bx[2]] = hand_crop
 res = ph.pick_letter_hand([hand("MP", bx)], None, faces=[bx], frame=frame2)

@@ -51,9 +51,14 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="Оценка рабочего ансамбля букв")
     ap.add_argument("--tag", default="app ensemble (no TTA)")
     ap.add_argument("--out-dir", default=os.path.join(ROOT, "docs"))
+    ap.add_argument("--data-dir", action="append", default=None,
+                    help="каталог датасета (можно несколько); по умолчанию Slovo + Bukva")
     args = ap.parse_args(argv)
 
-    rows, labels = tr.load_datasets([tr.DATA_DIR, tr.DATA_DIR_BUKVA])
+    data_dirs = args.data_dir or ([tr.DATA_DIR] +
+                                  ([tr.DATA_DIR_BUKVA] if os.path.isdir(tr.DATA_DIR_BUKVA) else []))
+    data_dirs = [d if os.path.isabs(d) else os.path.join(ROOT, d) for d in data_dirs]
+    rows, labels = tr.load_datasets(data_dirs)
     test_rows = [r for r in rows if r["split"] == "test"]
     samples, _ = tr.build_samples(test_rows)
     groups = []
