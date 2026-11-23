@@ -7,8 +7,8 @@
 # --- Крупные артефакты проекта (локально, не в git) ---
 # датасеты Slovo/Bukva/фон и свои записи (~3.2 ГБ)
 data/
-# веса моделей (~400 МБ)
-models/
+# веса моделей: в git попадают только рантайм-файлы (белый список в конце файла)
+ai-engine/models/*
 # сессии рекордера координат
 dataset/
 # локальные бэкапы и старые архивы
@@ -119,3 +119,26 @@ coverage/
 _stray/
 _import/
 .ntk/
+
+# --- Веса рантайм-моделей: осознанное исключение из правил выше ---
+# В git лежат только файлы, без которых не работает инференс и живой режим.
+# Устаревшие версии (v1..v6, *_bg, *_hard, *_v7), кандидаты (_candidate_*)
+# и models/_backup_* остаются локально.
+!ai-engine/models/
+!ai-engine/models/yolo26s-pose.pt
+!ai-engine/models/yolo26n-pose.pt
+!ai-engine/models/yolo26_hands_robust_v2.pt
+!ai-engine/models/hand_landmarker.task
+!ai-engine/models/letter_classifier_hand.pt
+!ai-engine/models/letter_classifier_body.pt
+!ai-engine/models/letter_classifier_body_hard.pt
+!ai-engine/models/letter_classifier_transformer.pt
+!ai-engine/models/letter_classifier_transformer_patch2.pt
+!ai-engine/models/unified_pose.pt
+!ai-engine/models/word_pose_classifier.pt
+!ai-engine/models/word_pose_classifier_holdout.pt
+!ai-engine/models/word_gate.pt
+!ai-engine/models/word_gate_mlp.pt
+!ai-engine/models/hand_crop_classifier.pt
+!ai-engine/models/ctc_continuous.pt
+!ai-engine/models/dynamic_model.pt
