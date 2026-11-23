@@ -30,11 +30,11 @@ WORD_ORDER = [
 GREETINGS = {"добрый", "утро", "день", "вечер"}
 
 PER = 4                     # клипов в одном видео
-TILE_W, TILE_H = 480, 640   # 3:4 — под портретные записи
+TILE_W, TILE_H = 540, 960   # 9:16 — кадр целиком, без обрезки
 COLS, ROWS = 2, 2
 FPS = 25
 DUR = 3.5
-TITLE_H = 76
+TITLE_H = 90
 W, H = TILE_W * COLS, TILE_H * ROWS + TITLE_H
 FONT_BOLD = "'C\\:/Windows/Fonts/arialbd.ttf'"
 FONT = "'C\\:/Windows/Fonts/arial.ttf'"
@@ -44,10 +44,10 @@ def build_filter(chunk_no, n, word_file, sub_file):
     parts = []
     for i in range(n):
         parts.append(
-            f"[{i}:v]scale={TILE_W}:{TILE_H}:force_original_aspect_ratio=increase,"
-            f"crop={TILE_W}:{TILE_H}:(iw-{TILE_W})/2:0,setsar=1,fps={FPS},"
+            f"[{i}:v]scale={TILE_W}:{TILE_H}:force_original_aspect_ratio=decrease,"
+            f"pad={TILE_W}:{TILE_H}:(ow-iw)/2:(oh-ih)/2:color=0x000000,setsar=1,fps={FPS},"
             f"tpad=stop_mode=clone:stop_duration=10,trim=duration={DUR},setpts=PTS-STARTPTS,"
-            f"drawtext=fontfile={FONT_BOLD}:text='{i + 1}':x=10:y=8:fontsize=26:"
+            f"drawtext=fontfile={FONT_BOLD}:text='{i + 1}':x=12:y=10:fontsize=28:"
             f"fontcolor=white:box=1:boxcolor=black@0.55:boxborderw=6[v{i}]"
         )
     parts.append(f"[v0][v1]hstack=2[r0]")
@@ -55,9 +55,9 @@ def build_filter(chunk_no, n, word_file, sub_file):
     parts.append(
         f"color=c=0x101014:s={W}x{TITLE_H}:d={DUR}:r={FPS},"
         f"drawtext=fontfile={FONT_BOLD}:textfile='{word_file}':x=(w-text_w)/2:y=8:"
-        f"fontsize=36:fontcolor=0xf2f2f5,"
-        f"drawtext=fontfile={FONT}:textfile='{sub_file}':x=(w-text_w)/2:y=50:"
-        f"fontsize=16:fontcolor=0x9aa0aa[title]"
+        f"fontsize=46:fontcolor=0xf2f2f5,"
+        f"drawtext=fontfile={FONT}:textfile='{sub_file}':x=(w-text_w)/2:y=60:"
+        f"fontsize=19:fontcolor=0x9aa0aa[title]"
     )
     parts.append("[r0][r1]vstack=2[grid]")
     parts.append("[title][grid]vstack=2[out]")
@@ -235,8 +235,8 @@ def write_readme(words, index):
 
 ## Что внутри
 
-- `collages/<слово>-01..05.mp4` — по 4 клипа в видео (сетка 2×2, 960×1356),
-  3.5 секунды, подпись со словом и номерами клипов.
+- `collages/<слово>-01..05.mp4` — по 4 клипа в видео (сетка 2×2, 1080×2010,
+  кадр 9:16 целиком, без обрезки), 3.5 секунды, подпись со словом и номерами клипов.
 - `clips/<слово>/<id>.mp4` — отдельные клипы как есть.
 - `index.json` — слово → клипы (`id`, `user_id`, `split`, `T`, путь).
 - `index.html` — галерея с раскрывающимися словами.
