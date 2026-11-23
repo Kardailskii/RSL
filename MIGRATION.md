@@ -56,28 +56,41 @@ RSL/
 Не скачались (некритично): `_stray/asm` мелочь, `.idea/inspectionProfiles`, два
 старых `backup/pose_hands_*.py`.
 
-## Чего нет
+## Что восстановлено дополнительно (23.11.2026)
 
-**Bukva и слова.** Восстановлен только **Slovo**: из `backup/deepseek_backup_20261112_084940.zip`
-распакован `ai-engine/data/slovo_dactyl` — **660 клипов** (`hands.npy` + `mask.npy`),
+**Slovo** — из `backup/deepseek_backup_20261112_084940.zip` распакован
+`ai-engine/data/slovo_dactyl`: **660 клипов** (`hands.npy` + `mask.npy`),
 `labels.json`, `metadata.csv`, `splits.json` (26 train / 4 test исполнителя,
 signer-disjoint), плюс исходник `data/slovo_mediapipe.json` (1.2 ГБ лэндмарков)
 и `data/annotations.csv`. Метаданные побайтово совпадают с каноническими из
-`data_metadata/slovo_dactyl`, то есть сплиты не разъехались.
+`data_metadata/slovo_dactyl` — сплиты не разъехались.
 
-Осталось скачать/пересобрать (~2 ГБ):
+**Остальные датасеты пересобраны скриптами проекта:**
 
-| Датасет | Клипов | Чем восстанавливать |
+| Датасет | Получилось | Чем |
 |---|---:|---|
-| `data/bukva_dactyl` | 2045 | `tools/bukva_extract.py` (HTTP Range) + `tools/bukva_to_dataset.py` |
-| `data/slovo_words` | 479 | `tools/slovo_words_to_dataset.py` из Slovo |
-| `data/slovo_words_full` / `_all` | 480 / 19 340 | `tools/download_slovo_landmarks.py` + `tools/import_slovo_landmarks.py` (HF, ~8.9 ГБ) |
-| `data/hand_crops` | ~5 тыс. | `tools/build_hand_crops.py` |
-| `data/slovo_bg` | 4896 | не используется в live (класс «фон» удалён) |
+| `data/slovo_words` | 479 клипов / 24 слова | `tools/slovo_words_to_dataset.py --mode core` |
+| `data/raw/slovo_full_landmarks` | 8.45 ГБ / 68 parquet | `tools/download_slovo_landmarks.py` (HF) |
+| `data/slovo_words_full` | 480 клипов, body 1.0, face 0.886 | `tools/import_slovo_landmarks.py --mode core` |
+| `data/slovo_words_combo` | 480 клипов | `tools/combine_word_datasets.py` |
+| `data/bukva/trimmed` | 70 видео | HF-зеркало `slpkl/bukva-trimmed` |
+| `data/bukva_dactyl` | 70 клипов (только «А») | `tools/bukva_to_dataset.py` |
+| `data/hand_crops` | train 335/638, val 84/156 | `tools/build_hand_crops.py --videos 70` |
 
-Из-за отсутствия Bukva `tools/eval_ensemble.py` (он грузит Slovo + Bukva, тест 429 клипов)
-пока не воспроизведёт 0.867 — нужен `bukva_dactyl`.
+Все 13 тестов проходят — см. `TEST_REPORT.md`.
+
+## Чего всё ещё нет
+
+**Полная Bukva** (2045 клипов, 33 буквы) — архив `bukva.zip` на Sbercloud OBS
+с текущей сети недоступен: TLS-хендшейк рвётся на всех `.ru`-хостах (включая
+`ya.ru`), а прокси Throne отправляет `.ru` напрямую. HF-зеркало содержит лишь
+87 видео (одна буква «А»). Пока используется эта часть; для воспроизведения
+0.867 на 429 клипах нужен полный архив (VPN с выходом в РФ или другая сеть).
+
+`data/slovo_bg` (4896 клипов фона) не восстанавливался: класс «фон» удалён из
+live-кода 19.11.2026 и не используется.
 
 Также потеряна **git-история** (было 2 коммита) — каталог `.git` в Drive не попал.
 Репозиторий инициализирован заново, история начинается с этой точки.
+
 
