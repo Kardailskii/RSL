@@ -33,13 +33,15 @@ ultralytics 8.4.216, mediapipe, opencv, scikit-learn, pyarrow, huggingface_hub.
 | `data/bukva_dactyl` | **3745 клипов, 33 буквы, 155 исполнителей** | `tools/bukva_to_dataset_parallel.py` |
 | `data/bukva_dactyl_canon` | 2045 клипов (канонический срез) | `metadata_full_2045.csv` + канонические labels/splits |
 | `data/slovo_words` | 479 клипов, 24 слова | `tools/slovo_words_to_dataset.py` из Slovo |
+| `data/slovo_words_v4` | 880 клипов, 44 слова (capture2) | `rsl2/extract_words_v4.py` |
 | `data/raw/slovo_full_landmarks` | 8.45 ГБ, 68 parquet | HF `karinversan/slovo-full-landmarks` |
 | `data/slovo_words_full` | 480 клипов, body 1.0, face 0.886 | `tools/import_slovo_landmarks.py --mode core` |
 | `data/slovo_words_combo` | 480 клипов (hands+body+face) | `tools/combine_word_datasets.py` |
 | `data/hand_crops` | train 1437 рук/2778 лиц, val 360/700 | `tools/build_hand_crops.py --videos 300` |
 
 Пересборка слов воспроизвела документацию один в один: 480 клипов, 24 слова,
-по 20 на слово, `body_ratio 1.0`, `face_ratio 0.886`.
+по 20 на слово, `body_ratio 1.0`, `face_ratio 0.886`. С 26.11.2026 словарь
+расширен до **44 слов / 880 клипов** (`data/slovo_words_v4`), см. README.
 
 ## Метрики ансамбля букв
 

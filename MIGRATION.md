@@ -70,6 +70,8 @@ signer-disjoint), плюс исходник `data/slovo_mediapipe.json` (1.2 Г�
 | Датасет | Получилось | Чем |
 |---|---:|---|
 | `data/slovo_words` | 479 клипов / 24 слова | `tools/slovo_words_to_dataset.py --mode core` |
+| `data/slovo_words_v4` | 880 клипов / 44 слова (capture2) | `rsl2/extract_words_v4.py` |
+| `data/reference_words/clips` | 880 mp4 / 44 слова | `tools/slovo_fetch_reference.py --workers 8` |
 | `data/raw/slovo_full_landmarks` | 8.45 ГБ / 68 parquet | `tools/download_slovo_landmarks.py` (HF) |
 | `data/slovo_words_full` | 480 клипов, body 1.0, face 0.886 | `tools/import_slovo_landmarks.py --mode core` |
 | `data/slovo_words_combo` | 480 клипов | `tools/combine_word_datasets.py` |

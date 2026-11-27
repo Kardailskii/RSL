@@ -43,6 +43,7 @@ VARIANTS = {
     "a44": {"z": "none", "face": False},
     "a44s": {"z": "none", "face": False},
     "a45": {"z": "none", "face": False},
+    "a45b": {"z": "none", "face": False},
     "a0a": {"z": "none", "face": False},
     "a0x": {"z": "none", "face": False},
     "a0r": {"z": "none", "face": False},
