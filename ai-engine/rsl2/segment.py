@@ -127,7 +127,7 @@ def _near_face(feats, thr=0.45):
     return False
 
 
-def classify(seg, reason, width, height, rec, let, args, gate=None):
+def classify(seg, reason, width, height, rec, let, args, gate=None, pair=None):
     sts = [f["st"] for f in seg]
     feats = [rec._features(st, width, height) for st in sts]
     hand_cov = float(np.mean([f.get("lm") is not None for f in seg]))
@@ -159,6 +159,15 @@ def classify(seg, reason, width, height, rec, let, args, gate=None):
     w_ok = wv != NULL and wc >= args.conf and len(feats) >= 12
     margin = lres[0][1] - (lres[1][1] if len(lres) > 1 else 0.0) if lres else 0.0
     l_ok = bool(lres) and lres[0][1] >= args.letter_conf and margin >= 0.12
+
+    if pair is not None and lres and not near:
+        pair_sum = sum(p for lab, p in lres[:2] if lab in ("Ш", "Щ"))
+        if pair_sum >= 0.55:
+            pseq = [pair.features(f["lm"], width, height) for f in seg if f["lm"] is not None]
+            pr = pair.predict_raw(pseq) if pseq else []
+            if pr and pr[0][0] == "Ш/Щ" and pr[0][1] >= 0.70:
+                return "letter", [pr[0]]
+
     if getattr(args, "debug", False):
         print(f"[cls] n={len(feats)} static={static} near={near} wc={wc:.2f} "
               f"l={lres[:2]} l_ok={l_ok}", flush=True)

@@ -24,7 +24,7 @@ from rsl2.letter_live import LetterLive
 from rsl2.word_live import WordLive
 
 NULL = "нет жеста"
-AMBIG = {"Ш": "ш(щ)", "Щ": "ш(щ)"}  # в данных неразличимы — один неоднозначный токен
+AMBIG = {"Ш": "ш(щ)", "Щ": "ш(щ)", "Ш/Щ": "ш(щ)"}  # в данных неразличимы — один неоднозначный токен
 TWIN = {"Й": "И", "Щ": "Ш", "Ъ": "Ь", "Ь": "Ъ"}  # статичный «двойник» динамической буквы
 
 
@@ -47,8 +47,10 @@ def main(argv=None):
     ap.add_argument("source", default="0", help="0/1 — камера, иначе видеофайл")
     ap.add_argument("--conf", type=float, default=0.50, help="порог слова")
     ap.add_argument("--letter-conf", type=float, default=0.35, help="порог буквы")
-    ap.add_argument("--letter-gate", action=argparse.BooleanOptionalAction, default=True,
+    ap.add_argument("--letter-gate", action=argparse.BooleanOptionalAction, default=False,
                     help="отсекать буквы моделью с классом «нет буквы»")
+    ap.add_argument("--letter-pair", default="models/rsl2_letters4.pt",
+                    help="модель со слитым классом Ш/Щ")
     ap.add_argument("--letter-vote", default="avg",
                     choices=("majority", "avg", "best"),
                     help="агрегация окон буквы")
@@ -70,6 +72,7 @@ def main(argv=None):
     rec = WordLive(model_path=args.model, window=args.window)
     let = LetterLive(model_path=args.letters)
     gate = LetterLive(model_path="models/rsl2_letters3.pt") if args.letter_gate else None
+    pair = LetterLive(model_path=args.letter_pair) if args.letter_pair else None
     segm = Segmenter()
     t_start = time.perf_counter()
 
@@ -93,7 +96,7 @@ def main(argv=None):
         if not seg:
             return
         seg, reason = seg
-        kind, top = classify(seg, reason, w, h, rec, let, args, gate=gate)
+        kind, top = classify(seg, reason, w, h, rec, let, args, gate=gate, pair=pair)
         if not top:
             return
         label, conf = top[0]
@@ -146,7 +149,7 @@ def main(argv=None):
             handle(seg)
         elif segm.still >= 4 and len(segm.frames) >= 8:
             part = segm.frames[-24:]
-            kind, top = classify(part, "still", w, h, rec, let, args, gate=gate)
+            kind, top = classify(part, "still", w, h, rec, let, args, gate=gate, pair=pair)
             if kind == "letter" and top:
                 handle((part, "still"))
         now = time.perf_counter()

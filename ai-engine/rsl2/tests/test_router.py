@@ -134,3 +134,17 @@ def test_six_frame_hold_is_letter():
     kind, top = classify(seg(n=6), "still", 960, 540,
                          Rec([0.4, 0.1]), Let([("А", 0.7)]), ARGS)
     assert kind == "letter" and top[0][0] == "А"
+
+
+class Pair:
+    def features(self, lm, w, h):
+        return None
+
+    def predict_raw(self, seq):
+        return [("Ш/Щ", 0.93)]
+
+
+def test_pair_specialist_merges_shch():
+    kind, top = classify(seg(), "still", 960, 540,
+                         Rec([0.5, 0.1]), Let([("Ш", 0.40), ("Щ", 0.35)]), ARGS, pair=Pair())
+    assert kind == "letter" and top[0][0] == "Ш/Щ", (kind, top)
