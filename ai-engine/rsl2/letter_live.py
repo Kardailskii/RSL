@@ -78,6 +78,13 @@ class LetterLive:
             return []
         return best
 
+    def predict_full(self, seq):
+        """Один проход по всему сегменту — для динамических букв."""
+        if not seq:
+            return []
+        idx = np.linspace(0, len(seq) - 1, self.frames).round().astype(int)
+        return self._predict_window([seq[i] for i in idx])
+
     def predict(self, seq):
         top = self.predict_raw(seq)
         if top and top[0][0] == "нет буквы":
@@ -106,6 +113,13 @@ class LetterLive:
                         m = max(m, max(xs) - min(xs), max(ys) - min(ys))
                 if m < best_m:
                     best_m, win = m, part
+        return self._predict_window(win)
+
+    def _predict_window(self, win):
+        if not win:
+            return []
+        if float(np.mean([float(f[1][0]) for f in win])) < 0.5:
+            return []
         hf = np.stack([f[0] for f in win])[None]
         hm = np.stack([f[1] for f in win])[None]
         bf = np.zeros((1, self.frames, pt.BODY_FEAT_DIM), np.float32)

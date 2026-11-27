@@ -25,6 +25,7 @@ from rsl2.word_live import WordLive
 
 NULL = "нет жеста"
 AMBIG = {"Ш": "ш(щ)", "Щ": "ш(щ)"}  # в данных неразличимы — один неоднозначный токен
+TWIN = {"Й": "И", "Щ": "Ш", "Ъ": "Ь", "Ь": "Ъ"}  # статичный «двойник» динамической буквы
 
 
 def draw(frame, phrase, last, conf, kind, fps, top5=()):
@@ -70,7 +71,8 @@ def main(argv=None):
 
     words = []
     letters = ""
-    last, last_conf, last_kind, top5 = "", 0.0, "", ()
+    last, last_raw, last_conf, last_kind, top5 = "", "", 0.0, "", ()
+    last_time = 0.0
     pause_until = 0.0
     t_prev = time.perf_counter()
     fps = 0.0
@@ -83,7 +85,7 @@ def main(argv=None):
         return s[0].upper() + s[1:] if s else ""
 
     def handle(seg):
-        nonlocal last, last_conf, last_kind, top5, pause_until, words, letters
+        nonlocal last, last_raw, last_conf, last_kind, top5, pause_until, words, letters, last_time
         if not seg:
             return
         seg, reason = seg
@@ -93,10 +95,24 @@ def main(argv=None):
         label, conf = top[0]
         thr = args.conf if kind == "word" else args.letter_conf
         now = time.perf_counter()
-        if label == NULL or conf < thr or now < pause_until:
+        if label == NULL or conf < thr:
             if args.debug:
                 print(f"[{kind}] отказ {label} {conf:.2f}", flush=True)
             return
+        switching = kind == "letter" and label != last_raw
+        if now < pause_until and not switching:
+            if args.debug:
+                print(f"[{kind}] пауза {label} {conf:.2f}", flush=True)
+            return
+        if kind == "letter":
+            if label == last_raw and now - last_time < 2.0:
+                if args.debug:
+                    print(f"[letter] повтор {label} — пропуск", flush=True)
+                return
+            if TWIN.get(last_raw) == label and now - last_time < 1.5:
+                if args.debug:
+                    print(f"[letter] {label} — двойник {last_raw}, пропуск", flush=True)
+                return
         if kind == "word":
             if letters:
                 words.append(letters)
@@ -105,8 +121,9 @@ def main(argv=None):
                 words = (words + [label])[-12:]
         elif len(letters) < 24:
             letters += AMBIG.get(label, label)
-        last, last_conf, last_kind, top5 = label, conf, kind, top
-        pause_until = now + args.pause
+        last, last_raw, last_conf, last_kind, top5 = label, label, conf, kind, top
+        last_time = now
+        pause_until = now + (0.25 if kind == "letter" else args.pause)
         if args.debug:
             print(f"[{kind}] {label} {conf:.2f} "
                   + " ".join(f"{a}:{b:.2f}" for a, b in top[:5]), flush=True)
@@ -134,8 +151,9 @@ def main(argv=None):
                 break
             if key == ord("c"):
                 words, letters = [], ""
-                last, last_conf, last_kind, top5 = "", 0.0, "", ()
+                last, last_raw, last_conf, last_kind, top5 = "", "", 0.0, "", ()
                 pause_until = 0.0
+                last_time = 0.0
     cap.release()
     if args.preview:
         cv2.destroyAllWindows()

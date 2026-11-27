@@ -67,3 +67,15 @@ def test_null_letter_is_rejected():
     obj.predict_raw = lambda seq: [("нет буквы", 0.99)]
     assert obj.predict_stable([None] * 10, k=3, mode="avg") == []
     assert obj.predict([None] * 10) == []
+
+
+def test_window_without_hand_is_empty():
+    obj = make(frames=4)
+    hf, hm = obj.features(None, 960, 540)
+    assert obj._predict_window([(hf, hm)] * 4) == []
+
+
+def test_full_without_hand_is_empty():
+    obj = make(frames=4)
+    hf, hm = obj.features(None, 960, 540)
+    assert obj.predict_full([(hf, hm)] * 10) == []

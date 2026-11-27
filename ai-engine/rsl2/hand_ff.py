@@ -30,13 +30,24 @@ def _landmarker():
     return _lm
 
 
-def detect(frame):
-    """Кадр BGR -> (21,3) в пикселях или None."""
+def detect(frame, min_score=0.6, min_size=0.05):
+    """Кадр BGR -> (21,3) в пикселях или None.
+
+    Отбрасывает слабые детекции и слишком маленькие «руки» — иначе MediaPipe
+    находит кисть на лице и одежде, когда рук в кадре нет.
+    """
     rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     img = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb))
     res = _landmarker().detect(img)
     if not res.hand_landmarks:
         return None
+    if res.handedness and float(res.handedness[0][0].score) < min_score:
+        return None
     h, w = frame.shape[:2]
     lm = res.hand_landmarks[0]
-    return np.array([[p.x * w, p.y * h, p.z * w] for p in lm], np.float32)
+    pts = np.array([[p.x * w, p.y * h, p.z * w] for p in lm], np.float32)
+    if (pts[:, 0].max() - pts[:, 0].min()) < min_size * w:
+        return None
+    if (pts[:, 1].max() - pts[:, 1].min()) < min_size * h:
+        return None
+    return pts

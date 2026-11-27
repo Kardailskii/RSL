@@ -86,9 +86,21 @@ def min_motion(feats, n):
     return best
 
 
+def _hand_motion(feats):
+    pts = [(f[0][0][42], f[0][0][43]) for f in feats if f[1][0] > 0.5]
+    if len(pts) < 2:
+        return 0.0
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    return max(max(xs) - min(xs), max(ys) - min(ys))
+
+
 def classify(seg, reason, width, height, rec, let, args):
     sts = [f["st"] for f in seg]
     feats = [rec._features(st, width, height) for st in sts]
+    hand_cov = float(np.mean([f.get("lm") is not None for f in seg]))
+    if hand_cov < 0.5:
+        return "none", []
     idx = np.linspace(0, len(feats) - 1, rec.frames).round().astype(int)
     rec.buf = [feats[i] for i in idx]
     rec.ema = None
@@ -96,18 +108,25 @@ def classify(seg, reason, width, height, rec, let, args):
     order = np.argsort(-wprobs)[:5]
     w_top = [(rec.labels[int(i)], float(wprobs[int(i)])) for i in order]
 
-    lres = let.predict_stable([let.features(f["lm"], width, height) for f in seg],
-                              mode=args.letter_vote)
-    if not lres:
-        return "word", w_top
-    if reason == "still" and lres[0][1] >= args.letter_conf:
-        return "letter", lres[:5]
-    w_score = -1.0 if w_top[0][0] == NULL else w_top[0][1] / max(1e-6, args.conf)
-    l_score = lres[0][1] / max(1e-6, args.letter_conf)
+    lseq = [let.features(f["lm"], width, height) for f in seg]
+    lres = let.predict_stable(lseq, mode=args.letter_vote)
+    full = getattr(let, "predict_full", None)
+    if full is not None:
+        lf = full(lseq)
+        if lf and (not lres or lf[0][1] > lres[0][1] + 0.05):
+            lres = lf
+
+    static = _hand_motion(feats) < 0.05
     wv, wc = w_top[0]
-    lv, lc = lres[0]
-    if wv != NULL and wc >= args.conf and lc < wc + 0.03:
+    w_ok = wv != NULL and wc >= args.conf and len(feats) >= 12
+    l_ok = bool(lres) and lres[0][1] >= args.letter_conf
+
+    if l_ok and (reason == "still" or static):
+        return "letter", lres[:5]
+    if l_ok and (not w_ok or lres[0][1] >= wc + 0.10):
+        return "letter", lres[:5]
+    if w_ok:
         return "word", w_top
-    if l_score > w_score:
+    if l_ok:
         return "letter", lres[:5]
     return "word", w_top
