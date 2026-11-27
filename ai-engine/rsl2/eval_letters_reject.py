@@ -12,6 +12,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 import rsl2.train_letters as tl  # noqa: E402
+import pose_tokens as pt  # noqa: E402
 from multi_task_model import UnifiedPoseModel  # noqa: E402
 
 NULL = "нет буквы"
@@ -32,12 +33,12 @@ def load_negatives(path):
     return clips
 
 
-def predict(model, clips, labels, frames, device, batch=64):
+def predict(model, clips, labels, frames, device, z_mode="none", batch=64):
     out = []
     with torch.inference_mode():
         for i in range(0, len(clips), batch):
             chunk = clips[i:i + batch]
-            arrs = [tl.sample(tl.precompute(c), frames) for c in chunk]
+            arrs = [tl.sample(tl.precompute(c, z_mode), frames) for c in chunk]
             hf = torch.from_numpy(np.stack([a[0] for a in arrs])).to(device)
             hm = torch.from_numpy(np.stack([a[1] for a in arrs])).to(device)
             bf = torch.from_numpy(np.stack([a[2] for a in arrs])).to(device)
@@ -61,6 +62,8 @@ def main():
     labels = list(ck["labels"])
     cfg = ck["config"]
     frames = int(cfg["frames"])
+    z_mode = str(cfg.get("z", "none"))
+    pt.HAND_FEAT_DIM = 48 + (21 if z_mode == "image" else 0)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     model = UnifiedPoseModel(len(labels), len(labels), d_model=192, layers=4, heads=4,
                              dropout=0.3, max_frames=frames,
@@ -84,7 +87,7 @@ def main():
             "mask": np.asarray(z["mask"], np.float32),
             "label": str(row["label"]), "split": "test",
         })
-    probs = predict(model, clips, labels, frames, device)
+    probs = predict(model, clips, labels, frames, device, z_mode)
     correct = sum(labels[int(p.argmax())] == c["label"] for p, c in zip(probs, clips))
     false_null = sum(labels[int(p.argmax())] == NULL for p in probs)
     print(f"буквы: {correct}/{len(clips)} = {correct / max(1, len(clips)):.3f}; "
@@ -92,7 +95,7 @@ def main():
 
     neg = load_negatives(args.neg)
     if neg:
-        probs = predict(model, neg, labels, frames, device)
+        probs = predict(model, neg, labels, frames, device, z_mode)
         hit = sum(labels[int(p.argmax())] == NULL for p in probs)
         other = Counter(labels[int(p.argmax())] for p in probs
                         if labels[int(p.argmax())] != NULL)

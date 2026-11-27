@@ -17,6 +17,8 @@ class LetterLive:
         self.labels = [str(x) for x in ck["labels"]]
         cfg = dict(ck.get("config") or {})
         self.frames = int(window or cfg.get("frames", 24))
+        self.z_mode = str(cfg.get("z", "none"))
+        pt.HAND_FEAT_DIM = 48 + (21 if self.z_mode == "image" else 0)
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         self.model = UnifiedPoseModel(len(self.labels), len(self.labels),
                                       d_model=192, layers=4, heads=4, dropout=0.3,
@@ -26,12 +28,20 @@ class LetterLive:
         self.model.eval()
 
     def features(self, kpts, width, height):
-        hf = np.zeros((2, 48), np.float32)
+        dim = 48 + (21 if self.z_mode == "image" else 0)
+        hf = np.zeros((2, dim), np.float32)
         hm = np.zeros(2, np.float32)
         if kpts is not None:
             f = pt.hand_features(kpts, width, height)
             if f[47] > 0.5:
-                hf[0] = f[:48]
+                f = f[:48]
+                if self.z_mode == "image":
+                    k = np.asarray(kpts, np.float32)
+                    palm = float(np.hypot(*(k[9, :2] - k[0, :2])))
+                    if palm < 1e-3:
+                        return hf, hm
+                    f = np.concatenate([f, k[:, 2] / palm])
+                hf[0] = f
                 hm[0] = 1.0
         return hf, hm
 

@@ -33,16 +33,24 @@ def load_meta():
         return {r["attachment_id"]: r for r in csv.DictReader(f)}
 
 
-def precompute(clip):
+def precompute(clip, z_mode="none"):
     t = len(clip["hands"])
     w, h = clip["w"], clip["h"]
-    hf = np.zeros((t, 2, 48), np.float32)
+    dim = 48 + (21 if z_mode == "image" else 0)
+    hf = np.zeros((t, 2, dim), np.float32)
     hm = np.zeros((t, 2), np.float32)
     for i in range(t):
         for s in range(2):
             if clip["mask"][i, s] > 0.5:
                 f = pt.hand_features(clip["hands"][i, s], w, h)
                 if f[47] > 0.5:
+                    f = f[:48]
+                    if z_mode == "image":
+                        k = clip["hands"][i, s]
+                        palm = float(np.hypot(*(k[9, :2] - k[0, :2])))
+                        if palm < 1e-3:
+                            continue
+                        f = np.concatenate([f, k[:, 2] / palm])
                     hf[i, s] = f
                     hm[i, s] = 1.0
     return {"hf": hf, "hm": hm, "T": t, "label": clip["label"], "split": clip["split"]}
@@ -76,7 +84,9 @@ def main():
     ap.add_argument("--out", default=OUT)
     ap.add_argument("--extra-data", default="", help="npz с примерами «не буква»")
     ap.add_argument("--extra-label", default="нет буквы")
+    ap.add_argument("--z", default="none", choices=("none", "image"))
     args = ap.parse_args()
+    pt.HAND_FEAT_DIM = 48 + (21 if args.z == "image" else 0)
 
     meta = load_meta()
     clips = []
@@ -111,7 +121,7 @@ def main():
             extra += 1
         labels = sorted({c["label"] for c in clips})
         print(f"extra clips: {extra}", flush=True)
-    items = [precompute(c) for c in clips]
+    items = [precompute(c, args.z) for c in clips]
     train = [it for it in items if it["split"] == "train"]
     test = [it for it in items if it["split"] == "test"]
     print(f"клипов: {len(items)}, классов: {len(labels)}, train {len(train)} / test {len(test)}",
@@ -132,6 +142,10 @@ def main():
             s = sd.get(k)
             if s is None:
                 continue
+            if k in ("letter_head.3.weight", "letter_head.3.bias") and s.shape == v.shape:
+                tgt[k] = s
+                copied += 1
+                continue
             if k in ("letter_head.3.weight", "letter_head.3.bias") and src_labels \
                     and s.shape != v.shape and s.shape[1:] == v.shape[1:]:
                 w = v.clone()
@@ -145,6 +159,14 @@ def main():
                 print(f"letter_head: {n} классов по именам", flush=True)
                 continue
             if k.startswith(("word_head", "letter_head", "word_adapter")):
+                continue
+            if k.endswith("hand_proj.weight") and s.shape[0] == v.shape[0] \
+                    and s.shape[1] < v.shape[1]:
+                w = v.clone()
+                w[:, :s.shape[1]] = s
+                tgt[k] = w
+                copied += 1
+                print(f"hand_proj: {s.shape[1]} -> {v.shape[1]}", flush=True)
                 continue
             if s.shape == v.shape:
                 tgt[k] = s
@@ -210,8 +232,8 @@ def main():
         if acc >= best:
             best = acc
             torch.save({"state_dict": model.state_dict(), "labels": labels,
-                        "config": {"frames": args.frames, "hand_dim": 48,
-                                   "z": "none", "face": False, "kind": "letters"}}, args.out)
+                        "config": {"frames": args.frames, "hand_dim": pt.HAND_FEAT_DIM,
+                                   "z": args.z, "face": False, "kind": "letters"}}, args.out)
         if ep % 5 == 0 or ep == 1:
             print(f"ep {ep:02d} loss {total / max(1, done):.3f} test top1 {acc:.3f}", flush=True)
     print(f"ИТОГ {best:.3f} -> {args.out}", flush=True)

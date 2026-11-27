@@ -44,6 +44,7 @@ class Segmenter:
         self.frames = []
         self.idle = 0
         self.still = 0
+        self.reason = ""
 
     def push(self, st, lm, has_hand, w, h):
         if has_hand:
@@ -51,12 +52,15 @@ class Segmenter:
             self.idle = 0
             self.still = self.still + 1 if self._still(w, h) else 0
             if self.still >= self.still_after:
+                self.reason = "still"
                 return self._close()
         elif self.frames:
             self.idle += 1
             if self.idle >= self.end_pause:
+                self.reason = "pause"
                 return self._close()
         if self.frames and len(self.frames) >= self.max_len:
+            self.reason = "max_len"
             return self._close()
         return None
 
@@ -80,10 +84,12 @@ class Segmenter:
 
     def _close(self):
         seg = self.frames
+        reason = self.reason
         self.frames = []
         self.idle = 0
         self.still = 0
-        return seg if len(seg) >= self.min_len else None
+        self.reason = ""
+        return (seg, reason) if len(seg) >= self.min_len else None
 
 
 def motion_of(feats):
@@ -108,7 +114,7 @@ def min_motion(feats, n):
     return best
 
 
-def classify(seg, width, height, rec, let, args):
+def classify(seg, reason, width, height, rec, let, args):
     sts = [f["st"] for f in seg]
     feats = [rec._features(st, width, height) for st in sts]
     idx = np.linspace(0, len(feats) - 1, rec.frames).round().astype(int)
@@ -121,6 +127,8 @@ def classify(seg, width, height, rec, let, args):
     lres = let.predict_stable([let.features(f["lm"], width, height) for f in seg])
     if not lres:
         return "word", w_top
+    if reason == "still" and lres[0][1] >= args.letter_conf:
+        return "letter", lres[:5]
     w_score = -1.0 if w_top[0][0] == NULL else w_top[0][1] / max(1e-6, args.conf)
     l_score = lres[0][1] / max(1e-6, args.letter_conf)
     wv, wc = w_top[0]
@@ -156,7 +164,7 @@ def main(argv=None):
     ap.add_argument("--preview", action=argparse.BooleanOptionalAction, default=True)
     ap.add_argument("--window", type=int, default=0, help="окно слов (0 = из чекпоинта)")
     ap.add_argument("--model", default="models/rsl2_words_a45.pt")
-    ap.add_argument("--letters", default="models/rsl2_letters2.pt")
+    ap.add_argument("--letters", default="models/rsl2_letters3.pt")
     ap.add_argument("--pause", type=float, default=0.6)
     ap.add_argument("--debug", action="store_true")
     args = ap.parse_args(argv)
@@ -188,7 +196,8 @@ def main(argv=None):
         nonlocal last, last_conf, last_kind, top5, pause_until, words, letters
         if not seg:
             return
-        kind, top = classify(seg, w, h, rec, let, args)
+        seg, reason = seg
+        kind, top = classify(seg, reason, w, h, rec, let, args)
         if not top:
             return
         label, conf = top[0]

@@ -70,7 +70,8 @@ class WordLive:
         return (world[:, 2] / palm).astype(np.float32)
 
     def _features(self, st, width, height):
-        hf = np.zeros((2, pt.HAND_FEAT_DIM), np.float32)
+        dim = 48 if self.z_mode == "none" else 69
+        hf = np.zeros((2, dim), np.float32)
         hm = np.zeros(2, np.float32)
         for s in range(2):
             if st["present"][s] > 0.5:
