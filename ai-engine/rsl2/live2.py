@@ -124,7 +124,8 @@ def classify(seg, reason, width, height, rec, let, args):
     order = np.argsort(-wprobs)[:5]
     w_top = [(rec.labels[int(i)], float(wprobs[int(i)])) for i in order]
 
-    lres = let.predict_stable([let.features(f["lm"], width, height) for f in seg])
+    lres = let.predict_stable([let.features(f["lm"], width, height) for f in seg],
+                              mode=args.letter_vote)
     if not lres:
         return "word", w_top
     if reason == "still" and lres[0][1] >= args.letter_conf:
@@ -159,6 +160,9 @@ def main(argv=None):
     ap.add_argument("source", default="0", help="0/1 — камера, иначе видеофайл")
     ap.add_argument("--conf", type=float, default=0.50, help="порог слова")
     ap.add_argument("--letter-conf", type=float, default=0.40, help="порог буквы")
+    ap.add_argument("--letter-vote", default="avg",
+                    choices=("majority", "avg", "best"),
+                    help="агрегация окон буквы")
     ap.add_argument("--motion", type=float, default=0.06,
                     help="ниже этого разброса запястья — буква, выше — слово")
     ap.add_argument("--preview", action=argparse.BooleanOptionalAction, default=True)

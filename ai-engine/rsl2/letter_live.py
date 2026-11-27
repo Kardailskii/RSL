@@ -45,25 +45,46 @@ class LetterLive:
                 hm[0] = 1.0
         return hf, hm
 
-    def predict_stable(self, seq, k=3):
+    def predict_stable(self, seq, k=3, mode="majority"):
         if not seq:
             return []
         n = self.frames
         if len(seq) <= n:
             return self.predict(seq)
         starts = np.linspace(0, len(seq) - n, k).round().astype(int)
-        votes = [self.predict(seq[s:s + n]) for s in starts]
-        labels = [v[0][0] for v in votes if v]
-        if not labels:
+        raw = [self.predict_raw(seq[s:s + n]) for s in starts]
+        raw = [v for v in raw if v]
+        if not raw:
             return []
+        if mode == "avg":
+            acc = {}
+            for v in raw:
+                for lab, c in v:
+                    acc[lab] = acc.get(lab, 0.0) + c
+            top = sorted(acc.items(), key=lambda x: -x[1])[:5]
+            top = [(lab, c / len(raw)) for lab, c in top]
+            if top[0][0] == "нет буквы":
+                return []
+            return top
+        if mode == "best":
+            best = max(raw, key=lambda v: v[0][1])
+            return [] if best[0][0] == "нет буквы" else best
+        labels = [v[0][0] for v in raw]
         top_label, count = Counter(labels).most_common(1)[0]
         if count < 2:
             return []
-        best = max((v for v in votes if v and v[0][0] == top_label),
-                   key=lambda v: v[0][1])
+        best = max((v for v in raw if v[0][0] == top_label), key=lambda v: v[0][1])
+        if best[0][0] == "нет буквы":
+            return []
         return best
 
     def predict(self, seq):
+        top = self.predict_raw(seq)
+        if top and top[0][0] == "нет буквы":
+            return []
+        return top
+
+    def predict_raw(self, seq):
         if not seq:
             return []
         n = self.frames
@@ -102,7 +123,4 @@ class LetterLive:
             logits = self.model(hf_t, hm_t, bf_t, bm_t, ff_t, fm_t, task)["letter"]
             probs = torch.softmax(logits, 1)[0].cpu().numpy()
         order = np.argsort(-probs)[:5]
-        top = [(self.labels[int(i)], float(probs[int(i)])) for i in order]
-        if top and top[0][0] == "нет буквы":
-            return []
-        return top
+        return [(self.labels[int(i)], float(probs[int(i)])) for i in order]
