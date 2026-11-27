@@ -1,9 +1,9 @@
 window.RSL_MANIFEST = {
- "generated": "2026-11-23",
+ "generated": "2026-11-26",
  "source": "Slovo (слова) и Bukva (буквы)",
  "counts": {
-  "words": 24,
-  "core": 20,
+  "words": 44,
+  "core": 40,
   "greeting": 4,
   "letters": 33
  },
@@ -3196,6 +3196,2666 @@ window.RSL_MANIFEST = {
      "src": "../data/reference_words/clips/вечер/94488ea1-662d-4d6c-b003-d54cb7b3d6fb.mp4",
      "id": "94488ea1-662d-4d6c-b003-d54cb7b3d6fb",
      "user": "e516b355dc74b56809e6231bc55cee7d",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "брат",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/брат-01.mp4",
+    "../data/reference_words/collages/брат-02.mp4",
+    "../data/reference_words/collages/брат-03.mp4",
+    "../data/reference_words/collages/брат-04.mp4",
+    "../data/reference_words/collages/брат-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/брат/1b12096b-64a5-4558-9d45-1938f186c986.mp4",
+     "id": "1b12096b-64a5-4558-9d45-1938f186c986",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/4453fd33-3895-43c8-884c-848faf8cf39b.mp4",
+     "id": "4453fd33-3895-43c8-884c-848faf8cf39b",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/9d89a3ee-7ed7-4e01-aa01-1881a036364b.mp4",
+     "id": "9d89a3ee-7ed7-4e01-aa01-1881a036364b",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/d9f0cb5b-6a34-4dba-a480-66a9fa14770f.mp4",
+     "id": "d9f0cb5b-6a34-4dba-a480-66a9fa14770f",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/fed1a5ce-bf89-49cf-9ae8-b1553b694576.mp4",
+     "id": "fed1a5ce-bf89-49cf-9ae8-b1553b694576",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/17150858-3cc3-4ca9-8f06-b438bd36901c.mp4",
+     "id": "17150858-3cc3-4ca9-8f06-b438bd36901c",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/50791823-69d1-4b0a-9c44-bba0dc67e580.mp4",
+     "id": "50791823-69d1-4b0a-9c44-bba0dc67e580",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/66b3c8c2-0bd8-4b20-b293-9857f63b1f52.mp4",
+     "id": "66b3c8c2-0bd8-4b20-b293-9857f63b1f52",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/c8d48a89-dfe1-4630-a0e3-9d439e0b1cd5.mp4",
+     "id": "c8d48a89-dfe1-4630-a0e3-9d439e0b1cd5",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/5d7cb3db-0b02-4edd-8238-be0706020cba.mp4",
+     "id": "5d7cb3db-0b02-4edd-8238-be0706020cba",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/dedc6665-0754-4ad0-8426-473486cd3fe4.mp4",
+     "id": "dedc6665-0754-4ad0-8426-473486cd3fe4",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/3f6df472-acc0-48da-a2e3-d7ca8ae0289e.mp4",
+     "id": "3f6df472-acc0-48da-a2e3-d7ca8ae0289e",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/599cba06-cdf3-436b-8ac7-2bb74896d83a.mp4",
+     "id": "599cba06-cdf3-436b-8ac7-2bb74896d83a",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/cdc17bab-52e1-419a-806c-b0de0a5907d2.mp4",
+     "id": "cdc17bab-52e1-419a-806c-b0de0a5907d2",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/dbe9906a-8773-40be-acf5-02923161aca9.mp4",
+     "id": "dbe9906a-8773-40be-acf5-02923161aca9",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/36513a32-3b8f-4624-aca7-ca8275e066de.mp4",
+     "id": "36513a32-3b8f-4624-aca7-ca8275e066de",
+     "user": "0ceb69ca37aa3e44528c7ce03c329479",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/a68ec41b-55f3-4d38-8c56-49b9061fa42a.mp4",
+     "id": "a68ec41b-55f3-4d38-8c56-49b9061fa42a",
+     "user": "2e900e56b0b0d7fe1c3978e6391fbc91",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/f795c4fa-7e7c-45d6-8737-0ae617eb7c7d.mp4",
+     "id": "f795c4fa-7e7c-45d6-8737-0ae617eb7c7d",
+     "user": "68f27043789bb049757486b0ed1cbaab",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/5aa3251e-0e65-467c-82a6-a7067b26a60d.mp4",
+     "id": "5aa3251e-0e65-467c-82a6-a7067b26a60d",
+     "user": "7c989fdb633be7453228f7c650097205",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/брат/835bb281-cfbf-45ad-9308-aa8861174bd8.mp4",
+     "id": "835bb281-cfbf-45ad-9308-aa8861174bd8",
+     "user": "a2d3f7227726ed3846d9bac38734e85b",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "вода",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/вода-01.mp4",
+    "../data/reference_words/collages/вода-02.mp4",
+    "../data/reference_words/collages/вода-03.mp4",
+    "../data/reference_words/collages/вода-04.mp4",
+    "../data/reference_words/collages/вода-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/вода/05c7ea2d-de18-44c2-820a-8ebe5d237742.mp4",
+     "id": "05c7ea2d-de18-44c2-820a-8ebe5d237742",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/65414da1-268a-47d0-8f36-cf83cd9de28a.mp4",
+     "id": "65414da1-268a-47d0-8f36-cf83cd9de28a",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/765cc763-6bcd-4605-aa96-05cfb03bc71f.mp4",
+     "id": "765cc763-6bcd-4605-aa96-05cfb03bc71f",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/b361b61d-0453-4e6b-b9ba-ddc78df5959b.mp4",
+     "id": "b361b61d-0453-4e6b-b9ba-ddc78df5959b",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/4a88b13e-e7f5-4af6-a751-05cfcceedc92.mp4",
+     "id": "4a88b13e-e7f5-4af6-a751-05cfcceedc92",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/7c1afa37-087c-4503-8695-4ea83cc9789f.mp4",
+     "id": "7c1afa37-087c-4503-8695-4ea83cc9789f",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/8b5fb5a7-c980-4f00-b48a-24f38ab8fdf1.mp4",
+     "id": "8b5fb5a7-c980-4f00-b48a-24f38ab8fdf1",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/fd3c9a75-e3ed-4463-a6d6-0a12167162d6.mp4",
+     "id": "fd3c9a75-e3ed-4463-a6d6-0a12167162d6",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/5da64d7c-2131-4b7a-ae00-728d8b8dda5d.mp4",
+     "id": "5da64d7c-2131-4b7a-ae00-728d8b8dda5d",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/9b372e89-331c-47e4-971f-fe067444ac6b.mp4",
+     "id": "9b372e89-331c-47e4-971f-fe067444ac6b",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/d2bf591b-f747-4b4e-998e-f471a02774bf.mp4",
+     "id": "d2bf591b-f747-4b4e-998e-f471a02774bf",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/63cfc54c-c910-4ea0-8615-fe9848ab63a0.mp4",
+     "id": "63cfc54c-c910-4ea0-8615-fe9848ab63a0",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/90db4617-5a96-41d4-9a56-39048956e8f2.mp4",
+     "id": "90db4617-5a96-41d4-9a56-39048956e8f2",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/9ca0e017-dc8d-496f-97d2-0f9082e7e521.mp4",
+     "id": "9ca0e017-dc8d-496f-97d2-0f9082e7e521",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/d1601b8d-742c-4fe5-926c-6df504622064.mp4",
+     "id": "d1601b8d-742c-4fe5-926c-6df504622064",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/41877695-8a95-473f-8216-0521652f01f5.mp4",
+     "id": "41877695-8a95-473f-8216-0521652f01f5",
+     "user": "1860c7f3605089bf0eff0c4e72c7add4",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/404190d7-df76-4b6f-9c89-7e42a2fa784e.mp4",
+     "id": "404190d7-df76-4b6f-9c89-7e42a2fa784e",
+     "user": "bd0fc003c736968ada3652aad29907dc",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/9c8de018-bc7a-436a-81f2-480e443be82f.mp4",
+     "id": "9c8de018-bc7a-436a-81f2-480e443be82f",
+     "user": "c944a2645f4f5ba346538db04df659c6",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/d11cad4b-bd68-40d6-b3fa-9be1bf877cb5.mp4",
+     "id": "d11cad4b-bd68-40d6-b3fa-9be1bf877cb5",
+     "user": "cb53e1b60ed438a7164ddea33f4381b4",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/вода/08cecd00-1e84-4316-a2f4-488ff22b805c.mp4",
+     "id": "08cecd00-1e84-4316-a2f4-488ff22b805c",
+     "user": "e516b355dc74b56809e6231bc55cee7d",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "город",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/город-01.mp4",
+    "../data/reference_words/collages/город-02.mp4",
+    "../data/reference_words/collages/город-03.mp4",
+    "../data/reference_words/collages/город-04.mp4",
+    "../data/reference_words/collages/город-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/город/24491c1c-fc65-4fa9-9f20-047fcd4f44e0.mp4",
+     "id": "24491c1c-fc65-4fa9-9f20-047fcd4f44e0",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/6a5bb05f-f1c9-444d-9888-090b368bea8b.mp4",
+     "id": "6a5bb05f-f1c9-444d-9888-090b368bea8b",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/6f7dff67-d723-4748-b6d8-5b0bcdd7e309.mp4",
+     "id": "6f7dff67-d723-4748-b6d8-5b0bcdd7e309",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/9c40828a-75a4-44e9-bfb6-074ed4f5f6a1.mp4",
+     "id": "9c40828a-75a4-44e9-bfb6-074ed4f5f6a1",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/f7f27201-37fc-4a9f-9fc8-4cfeb71716e8.mp4",
+     "id": "f7f27201-37fc-4a9f-9fc8-4cfeb71716e8",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/fbf5a28b-503e-4a22-9dfa-bb840d444b11.mp4",
+     "id": "fbf5a28b-503e-4a22-9dfa-bb840d444b11",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/3e44cb4a-7b62-498e-980f-dffaf48b210c.mp4",
+     "id": "3e44cb4a-7b62-498e-980f-dffaf48b210c",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/51e94394-c8cf-4e1f-846a-6c786485a28c.mp4",
+     "id": "51e94394-c8cf-4e1f-846a-6c786485a28c",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/bc7549b9-b05b-49f1-b49b-28d148065ed0.mp4",
+     "id": "bc7549b9-b05b-49f1-b49b-28d148065ed0",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/577fd62a-6151-4dd5-aa56-a42f5cae6954.mp4",
+     "id": "577fd62a-6151-4dd5-aa56-a42f5cae6954",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/615cc768-933a-44b7-8bc2-2e272905c6f0.mp4",
+     "id": "615cc768-933a-44b7-8bc2-2e272905c6f0",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/8aca4734-9f91-4367-82c9-979110a8b908.mp4",
+     "id": "8aca4734-9f91-4367-82c9-979110a8b908",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/97d3b112-eaba-47c4-be78-6b623df03ec7.mp4",
+     "id": "97d3b112-eaba-47c4-be78-6b623df03ec7",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/c896fe51-33c3-4b74-a3b1-ed6358bbeef4.mp4",
+     "id": "c896fe51-33c3-4b74-a3b1-ed6358bbeef4",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/d02125f9-79e8-4d0b-891d-d29035770d3d.mp4",
+     "id": "d02125f9-79e8-4d0b-891d-d29035770d3d",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/город/dd090122-42f6-4c6a-847a-9350f9987956.mp4",
+     "id": "dd090122-42f6-4c6a-847a-9350f9987956",
+     "user": "63db05b188249dbd9ce7cc98fe205e1f",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/город/e2fa477e-f90a-495b-a9ef-a127c0bc0e69.mp4",
+     "id": "e2fa477e-f90a-495b-a9ef-a127c0bc0e69",
+     "user": "63db05b188249dbd9ce7cc98fe205e1f",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/город/3a5abcea-c10b-4d38-9028-f162f442d497.mp4",
+     "id": "3a5abcea-c10b-4d38-9028-f162f442d497",
+     "user": "68f27043789bb049757486b0ed1cbaab",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/город/7b9c34e8-a8bd-4f4a-ad2e-05befc12ea1d.mp4",
+     "id": "7b9c34e8-a8bd-4f4a-ad2e-05befc12ea1d",
+     "user": "7c989fdb633be7453228f7c650097205",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/город/6f1cf4f0-ee44-4b04-8454-386744e91f5c.mp4",
+     "id": "6f1cf4f0-ee44-4b04-8454-386744e91f5c",
+     "user": "f2dc6eab563f93d86629c1cfe479f09d",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "деньги",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/деньги-01.mp4",
+    "../data/reference_words/collages/деньги-02.mp4",
+    "../data/reference_words/collages/деньги-03.mp4",
+    "../data/reference_words/collages/деньги-04.mp4",
+    "../data/reference_words/collages/деньги-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/деньги/1ad9354d-aec0-4e91-b0ee-f36df1ef989c.mp4",
+     "id": "1ad9354d-aec0-4e91-b0ee-f36df1ef989c",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/206e8673-689f-4d1b-9d10-41ff1fe2064a.mp4",
+     "id": "206e8673-689f-4d1b-9d10-41ff1fe2064a",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/f1f01057-19c3-46da-afdc-ba5de5a14693.mp4",
+     "id": "f1f01057-19c3-46da-afdc-ba5de5a14693",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/f9bb50db-5a72-4133-be30-363323b69650.mp4",
+     "id": "f9bb50db-5a72-4133-be30-363323b69650",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/56245c88-3b9b-4307-8241-b084c7da4a64.mp4",
+     "id": "56245c88-3b9b-4307-8241-b084c7da4a64",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/9159531a-f689-4aa5-9931-b514044161f7.mp4",
+     "id": "9159531a-f689-4aa5-9931-b514044161f7",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/ac457d37-0f8a-4fa7-b889-1ae75fed9fba.mp4",
+     "id": "ac457d37-0f8a-4fa7-b889-1ae75fed9fba",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/fcd269ef-dd9d-4ef6-88fc-2c6f0f29583a.mp4",
+     "id": "fcd269ef-dd9d-4ef6-88fc-2c6f0f29583a",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/321fafa3-93d1-434d-bd98-50afb0ca2299.mp4",
+     "id": "321fafa3-93d1-434d-bd98-50afb0ca2299",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/5ff89a59-e736-412a-bcae-74770fb2d2fb.mp4",
+     "id": "5ff89a59-e736-412a-bcae-74770fb2d2fb",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/813e6246-c6c4-4125-a779-a2395f2065bb.mp4",
+     "id": "813e6246-c6c4-4125-a779-a2395f2065bb",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/5fb2ff90-422c-4689-932a-f2f0d7354aed.mp4",
+     "id": "5fb2ff90-422c-4689-932a-f2f0d7354aed",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/635d2465-6b62-409a-b798-2540870bbaa3.mp4",
+     "id": "635d2465-6b62-409a-b798-2540870bbaa3",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/e561d342-ffb1-4319-a3db-4a15e6aa19cc.mp4",
+     "id": "e561d342-ffb1-4319-a3db-4a15e6aa19cc",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/efd5bbf3-c3a0-4883-8367-48d1b6cb91b0.mp4",
+     "id": "efd5bbf3-c3a0-4883-8367-48d1b6cb91b0",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/8019287b-c840-45f1-8697-20c1355657fe.mp4",
+     "id": "8019287b-c840-45f1-8697-20c1355657fe",
+     "user": "0a11105fbfa6d452b86187db53b753e2",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/df16e3ee-8963-489e-9da2-768d0f5509af.mp4",
+     "id": "df16e3ee-8963-489e-9da2-768d0f5509af",
+     "user": "1860c7f3605089bf0eff0c4e72c7add4",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/99bafe08-3c4f-49e1-a173-090fa098c097.mp4",
+     "id": "99bafe08-3c4f-49e1-a173-090fa098c097",
+     "user": "2987f0ebb62c980d913d2d9ad1acab1e",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/59001476-a6d2-42fd-8916-a2ca04d3315e.mp4",
+     "id": "59001476-a6d2-42fd-8916-a2ca04d3315e",
+     "user": "bd0fc003c736968ada3652aad29907dc",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/деньги/cc9df37d-c977-4820-b652-ac7860000403.mp4",
+     "id": "cc9df37d-c977-4820-b652-ac7860000403",
+     "user": "cb53e1b60ed438a7164ddea33f4381b4",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "дом",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/дом-01.mp4",
+    "../data/reference_words/collages/дом-02.mp4",
+    "../data/reference_words/collages/дом-03.mp4",
+    "../data/reference_words/collages/дом-04.mp4",
+    "../data/reference_words/collages/дом-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/дом/812e9061-537c-47a1-b2ec-070ba55aed25.mp4",
+     "id": "812e9061-537c-47a1-b2ec-070ba55aed25",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/9a7e41a8-a2de-421e-8d22-0e7616ac1715.mp4",
+     "id": "9a7e41a8-a2de-421e-8d22-0e7616ac1715",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/e0376afb-411a-4403-8b53-4aed040d7a55.mp4",
+     "id": "e0376afb-411a-4403-8b53-4aed040d7a55",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/3466bc28-b8b0-4f06-82a6-ba3fab21740c.mp4",
+     "id": "3466bc28-b8b0-4f06-82a6-ba3fab21740c",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/36f0f51f-156b-42fe-a7cb-919bc500cd18.mp4",
+     "id": "36f0f51f-156b-42fe-a7cb-919bc500cd18",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/b047f8c8-9b3e-4873-851e-2738517ef94e.mp4",
+     "id": "b047f8c8-9b3e-4873-851e-2738517ef94e",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/d1974df9-7187-4d80-82de-bb80cdd9782c.mp4",
+     "id": "d1974df9-7187-4d80-82de-bb80cdd9782c",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/51f7585e-3542-4909-8870-5e2f0148f298.mp4",
+     "id": "51f7585e-3542-4909-8870-5e2f0148f298",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/6c51f3b3-12bc-4665-9fd2-aad6f1c9d0f3.mp4",
+     "id": "6c51f3b3-12bc-4665-9fd2-aad6f1c9d0f3",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/b5f305c7-55b5-4f5a-85ce-058a415e7ac5.mp4",
+     "id": "b5f305c7-55b5-4f5a-85ce-058a415e7ac5",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/da1f960f-0746-4982-9c53-acd4fda1ae3b.mp4",
+     "id": "da1f960f-0746-4982-9c53-acd4fda1ae3b",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/4f114fdb-b53d-49ef-8317-eaec142f0462.mp4",
+     "id": "4f114fdb-b53d-49ef-8317-eaec142f0462",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/4f5b372d-ebdb-4a82-8977-88e6cdf12623.mp4",
+     "id": "4f5b372d-ebdb-4a82-8977-88e6cdf12623",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/524d6b8f-c631-4d81-a4bb-9692fadde6c8.mp4",
+     "id": "524d6b8f-c631-4d81-a4bb-9692fadde6c8",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/e78a79b9-499e-4244-aa85-f4a861944f07.mp4",
+     "id": "e78a79b9-499e-4244-aa85-f4a861944f07",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/5ba073a9-306d-43ff-a8f8-8688d248b90f.mp4",
+     "id": "5ba073a9-306d-43ff-a8f8-8688d248b90f",
+     "user": "0a11105fbfa6d452b86187db53b753e2",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/9ecb7848-47be-41f9-93b2-1eada790fbee.mp4",
+     "id": "9ecb7848-47be-41f9-93b2-1eada790fbee",
+     "user": "1860c7f3605089bf0eff0c4e72c7add4",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/124d90be-15d7-43d0-afd1-b9d6d84c18cb.mp4",
+     "id": "124d90be-15d7-43d0-afd1-b9d6d84c18cb",
+     "user": "bcf5a67e65444f6c1d3119b5d6c3558b",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/c4bc79ef-2594-4148-af70-c57e2a8dff85.mp4",
+     "id": "c4bc79ef-2594-4148-af70-c57e2a8dff85",
+     "user": "bcf5a67e65444f6c1d3119b5d6c3558b",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/дом/34642453-0a9c-4a59-9919-1841d44cd32e.mp4",
+     "id": "34642453-0a9c-4a59-9919-1841d44cd32e",
+     "user": "bd0fc003c736968ada3652aad29907dc",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "дочь",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/дочь-01.mp4",
+    "../data/reference_words/collages/дочь-02.mp4",
+    "../data/reference_words/collages/дочь-03.mp4",
+    "../data/reference_words/collages/дочь-04.mp4",
+    "../data/reference_words/collages/дочь-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/дочь/d0e5f3fc-7c01-4c59-95bb-324c80dd6b8a.mp4",
+     "id": "d0e5f3fc-7c01-4c59-95bb-324c80dd6b8a",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/dd76538d-a028-43a4-ba99-81a6f3632372.mp4",
+     "id": "dd76538d-a028-43a4-ba99-81a6f3632372",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/ed3d3536-eacc-494c-8380-c0b7caa5e3c5.mp4",
+     "id": "ed3d3536-eacc-494c-8380-c0b7caa5e3c5",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/fca97bcd-53ef-4900-8a22-07300e74ee91.mp4",
+     "id": "fca97bcd-53ef-4900-8a22-07300e74ee91",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/f66391c4-9464-4beb-b856-a7882b9e2c5e.mp4",
+     "id": "f66391c4-9464-4beb-b856-a7882b9e2c5e",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/6c7d80f0-e435-487e-a2bc-31bdaaa4d788.mp4",
+     "id": "6c7d80f0-e435-487e-a2bc-31bdaaa4d788",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/83c7be58-1892-45ba-aa36-85769182b22c.mp4",
+     "id": "83c7be58-1892-45ba-aa36-85769182b22c",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/ec9f50c3-cb69-4eb1-acfd-067d73d4531a.mp4",
+     "id": "ec9f50c3-cb69-4eb1-acfd-067d73d4531a",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/0fc29ad9-9937-4100-8340-30eed23be2b6.mp4",
+     "id": "0fc29ad9-9937-4100-8340-30eed23be2b6",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/2b69351c-3d22-4165-abcf-f91c0569be42.mp4",
+     "id": "2b69351c-3d22-4165-abcf-f91c0569be42",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/31802458-6839-4534-87a7-d5dc1dce0588.mp4",
+     "id": "31802458-6839-4534-87a7-d5dc1dce0588",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/3ea356a6-78a0-42a9-a057-4f6342af18ac.mp4",
+     "id": "3ea356a6-78a0-42a9-a057-4f6342af18ac",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/22e0c5e2-6a0c-4c3b-98f3-ff943f059b6c.mp4",
+     "id": "22e0c5e2-6a0c-4c3b-98f3-ff943f059b6c",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/797f03c1-1833-41ac-b634-408477aeb8d9.mp4",
+     "id": "797f03c1-1833-41ac-b634-408477aeb8d9",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/cb0ed65b-3072-4503-85fe-32674b10dc87.mp4",
+     "id": "cb0ed65b-3072-4503-85fe-32674b10dc87",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/dc22a3c5-2114-4415-aebe-5af42693fa04.mp4",
+     "id": "dc22a3c5-2114-4415-aebe-5af42693fa04",
+     "user": "76aa633fcb2bec4e6b0852635a8af57c",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/3a157e0d-7626-4b76-b4d6-8af5bebcb051.mp4",
+     "id": "3a157e0d-7626-4b76-b4d6-8af5bebcb051",
+     "user": "bcf5a67e65444f6c1d3119b5d6c3558b",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/a4768e39-acc6-488b-a4a2-1ec7f14132b4.mp4",
+     "id": "a4768e39-acc6-488b-a4a2-1ec7f14132b4",
+     "user": "cb53e1b60ed438a7164ddea33f4381b4",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/f23348d1-32e1-4105-9179-4ed0c070684e.mp4",
+     "id": "f23348d1-32e1-4105-9179-4ed0c070684e",
+     "user": "d2b4042ec6d8505a41b809e64d5adb7c",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/дочь/ec6f78ad-798c-460b-abd3-a9894224b9cd.mp4",
+     "id": "ec6f78ad-798c-460b-abd3-a9894224b9cd",
+     "user": "e516b355dc74b56809e6231bc55cee7d",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "думать",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/думать-01.mp4",
+    "../data/reference_words/collages/думать-02.mp4",
+    "../data/reference_words/collages/думать-03.mp4",
+    "../data/reference_words/collages/думать-04.mp4",
+    "../data/reference_words/collages/думать-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/думать/066640c0-9cc7-4c1c-8d4f-1bcdc415a798.mp4",
+     "id": "066640c0-9cc7-4c1c-8d4f-1bcdc415a798",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/ce105c39-ce1c-498b-b668-68a50d2f6a2c.mp4",
+     "id": "ce105c39-ce1c-498b-b668-68a50d2f6a2c",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/ddf44e98-e42b-4767-a478-9bfd8fafd3e9.mp4",
+     "id": "ddf44e98-e42b-4767-a478-9bfd8fafd3e9",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/32655819-706d-4302-bfa4-475233d995ff.mp4",
+     "id": "32655819-706d-4302-bfa4-475233d995ff",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/d8326c48-f788-4e5c-bff2-838e61630061.mp4",
+     "id": "d8326c48-f788-4e5c-bff2-838e61630061",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/2504d591-849b-4e6d-b4df-80b0f2379248.mp4",
+     "id": "2504d591-849b-4e6d-b4df-80b0f2379248",
+     "user": "2d84da20c251acaeb3186642fcb04f2e",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/6729319f-4226-43c2-ace2-c0f8a0857e84.mp4",
+     "id": "6729319f-4226-43c2-ace2-c0f8a0857e84",
+     "user": "7c989fdb633be7453228f7c650097205",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/7645b620-e361-47c9-a897-a638cb21595f.mp4",
+     "id": "7645b620-e361-47c9-a897-a638cb21595f",
+     "user": "8fe40f6fd9510b901edd9e64641d8618",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/a7db07d7-5b55-4596-ab06-1e7f1c497016.mp4",
+     "id": "a7db07d7-5b55-4596-ab06-1e7f1c497016",
+     "user": "95af8e702c909eee7145c6dc1a3d756b",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/33138de5-912b-4d79-82bb-d8173a5d37bb.mp4",
+     "id": "33138de5-912b-4d79-82bb-d8173a5d37bb",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/b3b6bd7b-b2f6-4b47-898c-e8b68ec23d88.mp4",
+     "id": "b3b6bd7b-b2f6-4b47-898c-e8b68ec23d88",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/06fd3a8c-eb27-48d7-a670-f210597ba52a.mp4",
+     "id": "06fd3a8c-eb27-48d7-a670-f210597ba52a",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/1ddb1938-35a7-4626-9d20-372fdb9c637a.mp4",
+     "id": "1ddb1938-35a7-4626-9d20-372fdb9c637a",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/660b4296-5367-4fdf-9a9c-3224cb6c857f.mp4",
+     "id": "660b4296-5367-4fdf-9a9c-3224cb6c857f",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/e441d1fa-6390-48cc-8ebf-c32f9c14c69a.mp4",
+     "id": "e441d1fa-6390-48cc-8ebf-c32f9c14c69a",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/bfdcbdbb-136b-4250-81e1-5581c132fe12.mp4",
+     "id": "bfdcbdbb-136b-4250-81e1-5581c132fe12",
+     "user": "0c51143375644025ccda56fdfbc4ba06",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/30d23ada-ae69-4f87-92db-62a1d37e8eb0.mp4",
+     "id": "30d23ada-ae69-4f87-92db-62a1d37e8eb0",
+     "user": "ab460ff83e8c5b13a705a9e2081023c2",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/187ad025-5899-4371-858e-b42f6ac9cf7d.mp4",
+     "id": "187ad025-5899-4371-858e-b42f6ac9cf7d",
+     "user": "d4b56cd94433bc6d7a16a27411ac1a3c",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/45d0fc11-7da4-4a26-92d0-055501d8c673.mp4",
+     "id": "45d0fc11-7da4-4a26-92d0-055501d8c673",
+     "user": "d4b56cd94433bc6d7a16a27411ac1a3c",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/думать/948d6d0b-b886-4b6b-bfe5-b418729b6a52.mp4",
+     "id": "948d6d0b-b886-4b6b-bfe5-b418729b6a52",
+     "user": "f2c679303d968c0b8e02dc100b8acfa6",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "жить",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/жить-01.mp4",
+    "../data/reference_words/collages/жить-02.mp4",
+    "../data/reference_words/collages/жить-03.mp4",
+    "../data/reference_words/collages/жить-04.mp4",
+    "../data/reference_words/collages/жить-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/жить/b1d5c308-1300-43e7-ab23-07a612f7b630.mp4",
+     "id": "b1d5c308-1300-43e7-ab23-07a612f7b630",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/bd2f4f34-b455-4332-9d6c-a0429acb4c95.mp4",
+     "id": "bd2f4f34-b455-4332-9d6c-a0429acb4c95",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/c446142c-6b6c-47fc-a9c3-553da3fd4389.mp4",
+     "id": "c446142c-6b6c-47fc-a9c3-553da3fd4389",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/0148bb16-4360-40ce-bca1-47b19d5ffd09.mp4",
+     "id": "0148bb16-4360-40ce-bca1-47b19d5ffd09",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/1aa9b7d6-a935-4c8a-a088-21045944d1be.mp4",
+     "id": "1aa9b7d6-a935-4c8a-a088-21045944d1be",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/00692a7b-940d-434d-8d04-87939bb1093e.mp4",
+     "id": "00692a7b-940d-434d-8d04-87939bb1093e",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/49181fdf-2d72-4b15-8a0e-ad7bb17e5d4d.mp4",
+     "id": "49181fdf-2d72-4b15-8a0e-ad7bb17e5d4d",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/65c00b09-513d-4026-aafb-4e045a4e7d40.mp4",
+     "id": "65c00b09-513d-4026-aafb-4e045a4e7d40",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/e29297d1-6305-4b83-84cd-15f81c03d272.mp4",
+     "id": "e29297d1-6305-4b83-84cd-15f81c03d272",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/c888d53e-7454-4463-96ab-e4c5e85add3f.mp4",
+     "id": "c888d53e-7454-4463-96ab-e4c5e85add3f",
+     "user": "7952357552e3ebb6e9cb4866a2a955e3",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/07933773-6979-44a5-a73d-08ce10a5bf6a.mp4",
+     "id": "07933773-6979-44a5-a73d-08ce10a5bf6a",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/6e271e3f-304c-42ac-9fec-a7faab8286e5.mp4",
+     "id": "6e271e3f-304c-42ac-9fec-a7faab8286e5",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/411bc716-edf5-4878-a3f3-0e57b49be540.mp4",
+     "id": "411bc716-edf5-4878-a3f3-0e57b49be540",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/ab343e7d-0248-46ff-abed-7398e80b900f.mp4",
+     "id": "ab343e7d-0248-46ff-abed-7398e80b900f",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/e85c88a4-11c3-4025-a42e-15fb9726e28f.mp4",
+     "id": "e85c88a4-11c3-4025-a42e-15fb9726e28f",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/ab48d60d-947f-4a2b-8259-9f24d869bf0a.mp4",
+     "id": "ab48d60d-947f-4a2b-8259-9f24d869bf0a",
+     "user": "232719b160f5951ee2c80613d367dc17",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/48eeb56d-a949-42f9-bf8c-11e838990e3a.mp4",
+     "id": "48eeb56d-a949-42f9-bf8c-11e838990e3a",
+     "user": "472fb939766ece63eb06e2d0e10eb679",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/7f0ae740-e725-45bf-9c1b-010de80ef0c3.mp4",
+     "id": "7f0ae740-e725-45bf-9c1b-010de80ef0c3",
+     "user": "7952357552e3ebb6e9cb4866a2a955e3",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/36a30781-ca55-4cdf-b3b2-c9dd6dc17a54.mp4",
+     "id": "36a30781-ca55-4cdf-b3b2-c9dd6dc17a54",
+     "user": "d4b56cd94433bc6d7a16a27411ac1a3c",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/жить/2cb35b54-2ef5-441c-908d-890eb902f497.mp4",
+     "id": "2cb35b54-2ef5-441c-908d-890eb902f497",
+     "user": "feea6c22175f962ab28452f7314d1bc0",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "знать",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/знать-01.mp4",
+    "../data/reference_words/collages/знать-02.mp4",
+    "../data/reference_words/collages/знать-03.mp4",
+    "../data/reference_words/collages/знать-04.mp4",
+    "../data/reference_words/collages/знать-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/знать/be40292d-c0f4-41a0-ad78-b34318a00b2c.mp4",
+     "id": "be40292d-c0f4-41a0-ad78-b34318a00b2c",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/53b0e64e-6019-40d1-a441-2a5e95193bbb.mp4",
+     "id": "53b0e64e-6019-40d1-a441-2a5e95193bbb",
+     "user": "12c7911f38c7113ce13c71dbd785ce22",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/115459f2-06d6-4cbb-bd27-80131c449ef2.mp4",
+     "id": "115459f2-06d6-4cbb-bd27-80131c449ef2",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/4e97a5bb-5bf3-4a34-a927-f1fdfb1525c2.mp4",
+     "id": "4e97a5bb-5bf3-4a34-a927-f1fdfb1525c2",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/d08aa0b2-5e11-4896-a8ec-ef18c45dfdee.mp4",
+     "id": "d08aa0b2-5e11-4896-a8ec-ef18c45dfdee",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/e62f9973-c7f0-45b6-a200-2568a3b3d4e0.mp4",
+     "id": "e62f9973-c7f0-45b6-a200-2568a3b3d4e0",
+     "user": "2d84da20c251acaeb3186642fcb04f2e",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/2b287f30-bb17-4e0c-b1fa-07f938685e78.mp4",
+     "id": "2b287f30-bb17-4e0c-b1fa-07f938685e78",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/c7395373-770f-4fc9-aa18-b79f06d3ce77.mp4",
+     "id": "c7395373-770f-4fc9-aa18-b79f06d3ce77",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/c2cf2c76-0c40-4f44-aa8b-3f7339c0c197.mp4",
+     "id": "c2cf2c76-0c40-4f44-aa8b-3f7339c0c197",
+     "user": "95af8e702c909eee7145c6dc1a3d756b",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/844ba88c-19a7-4a8c-937d-04266bca84fd.mp4",
+     "id": "844ba88c-19a7-4a8c-937d-04266bca84fd",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/b317f860-4b7c-478b-b689-95a1c8faa831.mp4",
+     "id": "b317f860-4b7c-478b-b689-95a1c8faa831",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/271281ba-cf89-4187-a66d-f8a412d2610b.mp4",
+     "id": "271281ba-cf89-4187-a66d-f8a412d2610b",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/301e9743-de4a-4ca7-a17c-d6f2f610d9f0.mp4",
+     "id": "301e9743-de4a-4ca7-a17c-d6f2f610d9f0",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/620a9fc5-4b35-4cfc-864a-8385dd8b74c3.mp4",
+     "id": "620a9fc5-4b35-4cfc-864a-8385dd8b74c3",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/707541c1-c618-42b3-8b41-975306821f6b.mp4",
+     "id": "707541c1-c618-42b3-8b41-975306821f6b",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/3ab1fea3-889e-4ae3-8791-0dee1113b87f.mp4",
+     "id": "3ab1fea3-889e-4ae3-8791-0dee1113b87f",
+     "user": "6520ea9b92b24339fb538be29b315e0b",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/cf36761d-516d-4c97-954b-2a4bb2d0a01f.mp4",
+     "id": "cf36761d-516d-4c97-954b-2a4bb2d0a01f",
+     "user": "7c989fdb633be7453228f7c650097205",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/b87f33e9-8402-4bfe-a8ce-6613bd800e31.mp4",
+     "id": "b87f33e9-8402-4bfe-a8ce-6613bd800e31",
+     "user": "ab460ff83e8c5b13a705a9e2081023c2",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/b900988d-856b-4c68-aba3-8d8bb4a05c9a.mp4",
+     "id": "b900988d-856b-4c68-aba3-8d8bb4a05c9a",
+     "user": "ab460ff83e8c5b13a705a9e2081023c2",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/знать/974bb8ba-db24-4f7e-96c1-6f2c992514ad.mp4",
+     "id": "974bb8ba-db24-4f7e-96c1-6f2c992514ad",
+     "user": "d4b56cd94433bc6d7a16a27411ac1a3c",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "имя",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/имя-01.mp4",
+    "../data/reference_words/collages/имя-02.mp4",
+    "../data/reference_words/collages/имя-03.mp4",
+    "../data/reference_words/collages/имя-04.mp4",
+    "../data/reference_words/collages/имя-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/имя/69d6dcdb-f1f6-4efc-b0bf-7f75d6ebdfd4.mp4",
+     "id": "69d6dcdb-f1f6-4efc-b0bf-7f75d6ebdfd4",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/728c296d-1cc6-4475-865b-8a3396221970.mp4",
+     "id": "728c296d-1cc6-4475-865b-8a3396221970",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/77637f9d-c047-4726-84da-e4061caaaba9.mp4",
+     "id": "77637f9d-c047-4726-84da-e4061caaaba9",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/ecde025e-fb92-48b2-bb39-2f3ea4687d87.mp4",
+     "id": "ecde025e-fb92-48b2-bb39-2f3ea4687d87",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/0183f4ad-44ba-4c75-9caa-e90d373e3057.mp4",
+     "id": "0183f4ad-44ba-4c75-9caa-e90d373e3057",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/2aaf5ee0-093c-4c63-a859-263ef08bb40f.mp4",
+     "id": "2aaf5ee0-093c-4c63-a859-263ef08bb40f",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/5d9c0613-a213-4da8-862b-398a9e7ef2b2.mp4",
+     "id": "5d9c0613-a213-4da8-862b-398a9e7ef2b2",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/d3c362e9-5d35-48ea-b3c1-8312408d5ff0.mp4",
+     "id": "d3c362e9-5d35-48ea-b3c1-8312408d5ff0",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/5d847e11-2256-4b7b-aa40-c2c6ec737414.mp4",
+     "id": "5d847e11-2256-4b7b-aa40-c2c6ec737414",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/6c27a27e-63d6-416e-bef8-c2f0c6977f6e.mp4",
+     "id": "6c27a27e-63d6-416e-bef8-c2f0c6977f6e",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/6f772fb3-6ed2-437e-913f-f31601ad7985.mp4",
+     "id": "6f772fb3-6ed2-437e-913f-f31601ad7985",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/0c3a65e2-e575-4c04-9105-39ba9a92824f.mp4",
+     "id": "0c3a65e2-e575-4c04-9105-39ba9a92824f",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/6206481a-acdb-4d35-90a1-1ed85220af3d.mp4",
+     "id": "6206481a-acdb-4d35-90a1-1ed85220af3d",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/d615d018-265d-47bb-be33-76859bc42f33.mp4",
+     "id": "d615d018-265d-47bb-be33-76859bc42f33",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/e233883f-28f7-43c7-a874-63d83a902abd.mp4",
+     "id": "e233883f-28f7-43c7-a874-63d83a902abd",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/581a824e-0ab7-4e42-b59b-ef395bb41b2d.mp4",
+     "id": "581a824e-0ab7-4e42-b59b-ef395bb41b2d",
+     "user": "0ceb69ca37aa3e44528c7ce03c329479",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/bf9aafac-c3b9-4e23-997b-8f0254cc0e21.mp4",
+     "id": "bf9aafac-c3b9-4e23-997b-8f0254cc0e21",
+     "user": "0ceb69ca37aa3e44528c7ce03c329479",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/4acc726a-5d02-41b6-a053-a802b08c56a1.mp4",
+     "id": "4acc726a-5d02-41b6-a053-a802b08c56a1",
+     "user": "2e900e56b0b0d7fe1c3978e6391fbc91",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/1bb3ed7d-ea03-48ca-ab03-dd6c00ce4b5e.mp4",
+     "id": "1bb3ed7d-ea03-48ca-ab03-dd6c00ce4b5e",
+     "user": "bcf5a67e65444f6c1d3119b5d6c3558b",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/имя/e8c4a21b-dce1-483a-9915-577fc794e2c0.mp4",
+     "id": "e8c4a21b-dce1-483a-9915-577fc794e2c0",
+     "user": "dafc9199ae89ce804544a352d215a7e0",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "писать",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/писать-01.mp4",
+    "../data/reference_words/collages/писать-02.mp4",
+    "../data/reference_words/collages/писать-03.mp4",
+    "../data/reference_words/collages/писать-04.mp4",
+    "../data/reference_words/collages/писать-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/писать/113337cb-54ac-4274-8e36-e78d1cada681.mp4",
+     "id": "113337cb-54ac-4274-8e36-e78d1cada681",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/7ed5a295-82b7-4bef-8204-b6177a1bc50e.mp4",
+     "id": "7ed5a295-82b7-4bef-8204-b6177a1bc50e",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/82699021-b3b0-4756-a307-636c9872b76d.mp4",
+     "id": "82699021-b3b0-4756-a307-636c9872b76d",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/89ac206b-e86c-4a48-9127-a4e2ddf57092.mp4",
+     "id": "89ac206b-e86c-4a48-9127-a4e2ddf57092",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/9766be96-1004-4a2e-a4a7-846a2ef07b24.mp4",
+     "id": "9766be96-1004-4a2e-a4a7-846a2ef07b24",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/3d7e498c-feed-4cfb-bcb9-624ef427fda8.mp4",
+     "id": "3d7e498c-feed-4cfb-bcb9-624ef427fda8",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/5587442b-1f06-4fac-bbf9-4578b939872e.mp4",
+     "id": "5587442b-1f06-4fac-bbf9-4578b939872e",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/a62b0402-cf81-4e7f-9545-b6c0506f9fea.mp4",
+     "id": "a62b0402-cf81-4e7f-9545-b6c0506f9fea",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/c586fd9f-3e97-4582-992c-2b0dd29d3fc9.mp4",
+     "id": "c586fd9f-3e97-4582-992c-2b0dd29d3fc9",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/c8743eac-0de4-4fba-a910-2cc991e58e09.mp4",
+     "id": "c8743eac-0de4-4fba-a910-2cc991e58e09",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/1e491f0b-ea48-4bc3-8a72-be2673faadcf.mp4",
+     "id": "1e491f0b-ea48-4bc3-8a72-be2673faadcf",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/57a690c2-5564-4fac-a704-2d20352806af.mp4",
+     "id": "57a690c2-5564-4fac-a704-2d20352806af",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/75b5f6e2-5b5f-469d-bb11-57d76fd4107c.mp4",
+     "id": "75b5f6e2-5b5f-469d-bb11-57d76fd4107c",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/f57af521-0515-4746-bacb-6550dd043f89.mp4",
+     "id": "f57af521-0515-4746-bacb-6550dd043f89",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/ff454bdd-0b10-4680-99ad-3ece3cd7f9ad.mp4",
+     "id": "ff454bdd-0b10-4680-99ad-3ece3cd7f9ad",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/3b855bb5-730c-4186-ac6b-7e6ab26df204.mp4",
+     "id": "3b855bb5-730c-4186-ac6b-7e6ab26df204",
+     "user": "0ceb69ca37aa3e44528c7ce03c329479",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/d944db5b-f910-46d5-8819-9bdbfe777ef4.mp4",
+     "id": "d944db5b-f910-46d5-8819-9bdbfe777ef4",
+     "user": "2e900e56b0b0d7fe1c3978e6391fbc91",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/dc968715-3c8d-40d6-bf97-2568716723f8.mp4",
+     "id": "dc968715-3c8d-40d6-bf97-2568716723f8",
+     "user": "bcf5a67e65444f6c1d3119b5d6c3558b",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/e410a297-7ee5-4f40-b573-1a0281b51489.mp4",
+     "id": "e410a297-7ee5-4f40-b573-1a0281b51489",
+     "user": "bd0fc003c736968ada3652aad29907dc",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/писать/d1eaa8ae-564e-47c7-8a0e-cf0862911a53.mp4",
+     "id": "d1eaa8ae-564e-47c7-8a0e-cf0862911a53",
+     "user": "cb53e1b60ed438a7164ddea33f4381b4",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "ребёнок",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/ребёнок-01.mp4",
+    "../data/reference_words/collages/ребёнок-02.mp4",
+    "../data/reference_words/collages/ребёнок-03.mp4",
+    "../data/reference_words/collages/ребёнок-04.mp4",
+    "../data/reference_words/collages/ребёнок-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/ребёнок/0b100034-a7d3-4c11-aea2-16135808079c.mp4",
+     "id": "0b100034-a7d3-4c11-aea2-16135808079c",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/1f507fcc-adf3-4524-9afd-41f2126153f9.mp4",
+     "id": "1f507fcc-adf3-4524-9afd-41f2126153f9",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/6159f875-c7ce-4695-a09f-deab4a49c7ce.mp4",
+     "id": "6159f875-c7ce-4695-a09f-deab4a49c7ce",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/ded3df27-70b1-4b7f-a1f7-67de4584bd5d.mp4",
+     "id": "ded3df27-70b1-4b7f-a1f7-67de4584bd5d",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/04f0e17c-8f7e-4d7d-b061-94c5789bbbde.mp4",
+     "id": "04f0e17c-8f7e-4d7d-b061-94c5789bbbde",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/43568c87-f9b3-4d2b-a3c9-17cb566a0064.mp4",
+     "id": "43568c87-f9b3-4d2b-a3c9-17cb566a0064",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/9450bdb3-26d2-4e53-8a3b-ba0abb656495.mp4",
+     "id": "9450bdb3-26d2-4e53-8a3b-ba0abb656495",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/e11a453c-e02b-4429-87f1-d4f94111c399.mp4",
+     "id": "e11a453c-e02b-4429-87f1-d4f94111c399",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/37781eee-0fe7-46e8-9748-811d90720665.mp4",
+     "id": "37781eee-0fe7-46e8-9748-811d90720665",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/69586c66-7348-4881-8390-b56dbca08817.mp4",
+     "id": "69586c66-7348-4881-8390-b56dbca08817",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/ea97da29-d8cc-4546-b995-ac1770308563.mp4",
+     "id": "ea97da29-d8cc-4546-b995-ac1770308563",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/2fb4cbda-556c-464d-ba60-8fb986d0a34e.mp4",
+     "id": "2fb4cbda-556c-464d-ba60-8fb986d0a34e",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/4a25e1c1-ede8-4689-b101-488f608a741c.mp4",
+     "id": "4a25e1c1-ede8-4689-b101-488f608a741c",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/9a4247fd-da65-45a1-8622-adfe52c2f5a7.mp4",
+     "id": "9a4247fd-da65-45a1-8622-adfe52c2f5a7",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/fad61994-f381-49de-951e-b3125f49506f.mp4",
+     "id": "fad61994-f381-49de-951e-b3125f49506f",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/6a4b7e9a-4a7e-47c8-ac9e-f50b73f3c839.mp4",
+     "id": "6a4b7e9a-4a7e-47c8-ac9e-f50b73f3c839",
+     "user": "0a11105fbfa6d452b86187db53b753e2",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/363a2eb4-914a-4cc2-af5d-6250e1e8e697.mp4",
+     "id": "363a2eb4-914a-4cc2-af5d-6250e1e8e697",
+     "user": "1860c7f3605089bf0eff0c4e72c7add4",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/040b1667-cf16-4bc4-89e6-42ff59a67c4b.mp4",
+     "id": "040b1667-cf16-4bc4-89e6-42ff59a67c4b",
+     "user": "2e900e56b0b0d7fe1c3978e6391fbc91",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/d31f6124-75dc-4dfd-a2cb-552a1639999e.mp4",
+     "id": "d31f6124-75dc-4dfd-a2cb-552a1639999e",
+     "user": "bcf5a67e65444f6c1d3119b5d6c3558b",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/ребёнок/c45d3199-4c37-4a75-a089-8b7a6406bc4c.mp4",
+     "id": "c45d3199-4c37-4a75-a089-8b7a6406bc4c",
+     "user": "bd0fc003c736968ada3652aad29907dc",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "сестра",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/сестра-01.mp4",
+    "../data/reference_words/collages/сестра-02.mp4",
+    "../data/reference_words/collages/сестра-03.mp4",
+    "../data/reference_words/collages/сестра-04.mp4",
+    "../data/reference_words/collages/сестра-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/сестра/22f60354-befe-442f-9017-c6f28d160825.mp4",
+     "id": "22f60354-befe-442f-9017-c6f28d160825",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/75bf723f-b6fd-46f6-9395-f272412ad7c7.mp4",
+     "id": "75bf723f-b6fd-46f6-9395-f272412ad7c7",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/90dd9ad1-a28b-417b-82ba-587b497b428f.mp4",
+     "id": "90dd9ad1-a28b-417b-82ba-587b497b428f",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/ddaca643-8248-4d95-b9eb-d65c673ec188.mp4",
+     "id": "ddaca643-8248-4d95-b9eb-d65c673ec188",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/65e33caf-aa0e-4db3-8f46-23f6ffaf7238.mp4",
+     "id": "65e33caf-aa0e-4db3-8f46-23f6ffaf7238",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/c8a7cea5-c81a-4c88-b703-56ee3f56b532.mp4",
+     "id": "c8a7cea5-c81a-4c88-b703-56ee3f56b532",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/fb49f834-a388-43fc-bfd4-d6964c88d9ff.mp4",
+     "id": "fb49f834-a388-43fc-bfd4-d6964c88d9ff",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/25ee4a86-14bf-4a43-9352-4ddda47a6bea.mp4",
+     "id": "25ee4a86-14bf-4a43-9352-4ddda47a6bea",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/82320ebb-7a28-4e4f-ab9b-6956b4e861aa.mp4",
+     "id": "82320ebb-7a28-4e4f-ab9b-6956b4e861aa",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/9d544b77-9466-4045-94df-faeecbdab296.mp4",
+     "id": "9d544b77-9466-4045-94df-faeecbdab296",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/aaa89be0-4521-4de8-b1dc-bda4f2ec9945.mp4",
+     "id": "aaa89be0-4521-4de8-b1dc-bda4f2ec9945",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/1fd8be75-4c28-48a5-9687-519f87f7af7c.mp4",
+     "id": "1fd8be75-4c28-48a5-9687-519f87f7af7c",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/22acac70-0772-4137-8f8b-6b7e1715d0be.mp4",
+     "id": "22acac70-0772-4137-8f8b-6b7e1715d0be",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/b49052be-2474-4a1e-86ee-cd9cff5c5727.mp4",
+     "id": "b49052be-2474-4a1e-86ee-cd9cff5c5727",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/f8b41ccf-7f2a-42d5-85bb-b19719c2d9a9.mp4",
+     "id": "f8b41ccf-7f2a-42d5-85bb-b19719c2d9a9",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/d11f4161-f0a8-4284-a056-1559fce81d84.mp4",
+     "id": "d11f4161-f0a8-4284-a056-1559fce81d84",
+     "user": "0a11105fbfa6d452b86187db53b753e2",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/88ced4ba-0cec-4226-b688-f4329f5c1680.mp4",
+     "id": "88ced4ba-0cec-4226-b688-f4329f5c1680",
+     "user": "1860c7f3605089bf0eff0c4e72c7add4",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/231c67f1-5fb2-4746-a28f-f33e41e1ade9.mp4",
+     "id": "231c67f1-5fb2-4746-a28f-f33e41e1ade9",
+     "user": "7c989fdb633be7453228f7c650097205",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/77df0ebc-61cb-40ed-8e87-4024663659a1.mp4",
+     "id": "77df0ebc-61cb-40ed-8e87-4024663659a1",
+     "user": "ba230d5b794c9a7350356eddd3e9929c",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/сестра/e201e89d-9042-4e2c-ae78-fb4dd61360a3.mp4",
+     "id": "e201e89d-9042-4e2c-ae78-fb4dd61360a3",
+     "user": "ca6b767f0cccf093ba737ae2fc4fec3d",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "слушать",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/слушать-01.mp4",
+    "../data/reference_words/collages/слушать-02.mp4",
+    "../data/reference_words/collages/слушать-03.mp4",
+    "../data/reference_words/collages/слушать-04.mp4",
+    "../data/reference_words/collages/слушать-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/слушать/1ad9b8e8-ae7e-4120-9f7c-32b266ec351c.mp4",
+     "id": "1ad9b8e8-ae7e-4120-9f7c-32b266ec351c",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/3088c135-67a9-4d20-89d4-fc7bd91613ad.mp4",
+     "id": "3088c135-67a9-4d20-89d4-fc7bd91613ad",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/409cc789-4588-4194-981c-9df272b2924e.mp4",
+     "id": "409cc789-4588-4194-981c-9df272b2924e",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/6911f183-7abe-4505-a770-b48a1db994b5.mp4",
+     "id": "6911f183-7abe-4505-a770-b48a1db994b5",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/a9d6d49f-22f8-480b-809d-301fa0040453.mp4",
+     "id": "a9d6d49f-22f8-480b-809d-301fa0040453",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/4c514cda-2a5d-44c8-b515-34aa327c211a.mp4",
+     "id": "4c514cda-2a5d-44c8-b515-34aa327c211a",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/75673dc0-26ec-45ae-807e-d6e47007c9fa.mp4",
+     "id": "75673dc0-26ec-45ae-807e-d6e47007c9fa",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/ad5f421c-701a-4d91-977d-e385e2240b2c.mp4",
+     "id": "ad5f421c-701a-4d91-977d-e385e2240b2c",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/c69c447d-8b98-49e2-b4ed-0c5b91eb1548.mp4",
+     "id": "c69c447d-8b98-49e2-b4ed-0c5b91eb1548",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/238aa7fb-ac17-4247-b387-616ad3cf9b64.mp4",
+     "id": "238aa7fb-ac17-4247-b387-616ad3cf9b64",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/27ef2f54-23c7-49f8-a491-40de7dbab9c9.mp4",
+     "id": "27ef2f54-23c7-49f8-a491-40de7dbab9c9",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/5974f27b-85b5-4934-8df0-ffbad8e4a625.mp4",
+     "id": "5974f27b-85b5-4934-8df0-ffbad8e4a625",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/82c9cd0c-12f9-4f60-9ec3-d3a0fb9b36bb.mp4",
+     "id": "82c9cd0c-12f9-4f60-9ec3-d3a0fb9b36bb",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/b5eecdeb-10db-4f2b-ad4c-4668a13fead2.mp4",
+     "id": "b5eecdeb-10db-4f2b-ad4c-4668a13fead2",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/c20b099d-7e82-440d-af09-a0af24fce438.mp4",
+     "id": "c20b099d-7e82-440d-af09-a0af24fce438",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/e0fdbd30-7d8a-4a7f-a782-086428aaca71.mp4",
+     "id": "e0fdbd30-7d8a-4a7f-a782-086428aaca71",
+     "user": "0ceb69ca37aa3e44528c7ce03c329479",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/38befec9-957a-431a-895c-5927caa737a1.mp4",
+     "id": "38befec9-957a-431a-895c-5927caa737a1",
+     "user": "63db05b188249dbd9ce7cc98fe205e1f",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/0079ffa2-50a3-4d83-80b0-b29bd4d69b93.mp4",
+     "id": "0079ffa2-50a3-4d83-80b0-b29bd4d69b93",
+     "user": "68f27043789bb049757486b0ed1cbaab",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/30a5dc17-bace-47eb-b1c4-45ba33353f4c.mp4",
+     "id": "30a5dc17-bace-47eb-b1c4-45ba33353f4c",
+     "user": "a2d3f7227726ed3846d9bac38734e85b",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/слушать/bdb55596-da5e-4cc2-b4ca-8b87cfff2908.mp4",
+     "id": "bdb55596-da5e-4cc2-b4ca-8b87cfff2908",
+     "user": "a2d3f7227726ed3846d9bac38734e85b",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "смотреть",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/смотреть-01.mp4",
+    "../data/reference_words/collages/смотреть-02.mp4",
+    "../data/reference_words/collages/смотреть-03.mp4",
+    "../data/reference_words/collages/смотреть-04.mp4",
+    "../data/reference_words/collages/смотреть-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/смотреть/b58b7f9b-fde5-45d5-b41b-b3ebeef68a41.mp4",
+     "id": "b58b7f9b-fde5-45d5-b41b-b3ebeef68a41",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/b5d19f11-5c96-48e7-b94e-6fd5f6533ac8.mp4",
+     "id": "b5d19f11-5c96-48e7-b94e-6fd5f6533ac8",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/c096fd36-eaac-4681-8e32-0d8033be5d8d.mp4",
+     "id": "c096fd36-eaac-4681-8e32-0d8033be5d8d",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/fc63eb62-d30f-440b-bade-505def36b07e.mp4",
+     "id": "fc63eb62-d30f-440b-bade-505def36b07e",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/37c9ae96-cb38-46f7-b0d7-8d18faa361dc.mp4",
+     "id": "37c9ae96-cb38-46f7-b0d7-8d18faa361dc",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/3a0110cd-fc7e-4dab-88f6-9973d724cdf8.mp4",
+     "id": "3a0110cd-fc7e-4dab-88f6-9973d724cdf8",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/4494b12c-f1c5-4451-979f-1a9072893b5f.mp4",
+     "id": "4494b12c-f1c5-4451-979f-1a9072893b5f",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/85675511-eda7-414d-a230-0304655b212c.mp4",
+     "id": "85675511-eda7-414d-a230-0304655b212c",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/dd616430-9b42-47ce-9535-ca9433ef8f52.mp4",
+     "id": "dd616430-9b42-47ce-9535-ca9433ef8f52",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/ed5f1088-fcb5-479d-95e9-86a87eb7a7c0.mp4",
+     "id": "ed5f1088-fcb5-479d-95e9-86a87eb7a7c0",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/5c38287c-c193-4998-8f9d-36ed2734aacd.mp4",
+     "id": "5c38287c-c193-4998-8f9d-36ed2734aacd",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/723873ce-74a1-4a80-86a5-1ab45164ff8d.mp4",
+     "id": "723873ce-74a1-4a80-86a5-1ab45164ff8d",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/7ac1bd5f-6172-4521-9d53-bda89b298c11.mp4",
+     "id": "7ac1bd5f-6172-4521-9d53-bda89b298c11",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/9664a6ff-da04-42d4-a2a3-b55a81abac80.mp4",
+     "id": "9664a6ff-da04-42d4-a2a3-b55a81abac80",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/b8a631f2-50b8-40d1-949a-7448ecb01926.mp4",
+     "id": "b8a631f2-50b8-40d1-949a-7448ecb01926",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/8c2f3535-ec03-406d-bb57-21661ec90ba1.mp4",
+     "id": "8c2f3535-ec03-406d-bb57-21661ec90ba1",
+     "user": "0ceb69ca37aa3e44528c7ce03c329479",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/34f2c411-e299-4113-915f-366531de337b.mp4",
+     "id": "34f2c411-e299-4113-915f-366531de337b",
+     "user": "68f27043789bb049757486b0ed1cbaab",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/70b781e0-699b-46fe-a32b-635c67304438.mp4",
+     "id": "70b781e0-699b-46fe-a32b-635c67304438",
+     "user": "a2d3f7227726ed3846d9bac38734e85b",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/8dbffcb6-b5a1-4c6e-83c8-7012f7d6f5b1.mp4",
+     "id": "8dbffcb6-b5a1-4c6e-83c8-7012f7d6f5b1",
+     "user": "ba230d5b794c9a7350356eddd3e9929c",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/смотреть/9f517238-661b-4d87-a35d-31d7da2a3aad.mp4",
+     "id": "9f517238-661b-4d87-a35d-31d7da2a3aad",
+     "user": "d2b4042ec6d8505a41b809e64d5adb7c",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "сын",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/сын-01.mp4",
+    "../data/reference_words/collages/сын-02.mp4",
+    "../data/reference_words/collages/сын-03.mp4",
+    "../data/reference_words/collages/сын-04.mp4",
+    "../data/reference_words/collages/сын-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/сын/8fa4aff9-6109-4818-a2bf-5909495440ce.mp4",
+     "id": "8fa4aff9-6109-4818-a2bf-5909495440ce",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/b958f3a6-9e6c-4c46-a335-f0715cd7d5db.mp4",
+     "id": "b958f3a6-9e6c-4c46-a335-f0715cd7d5db",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/be28b6af-defd-46e4-a21e-b0a0334fea59.mp4",
+     "id": "be28b6af-defd-46e4-a21e-b0a0334fea59",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/f88230eb-bc2a-4499-9adb-0e45ca881137.mp4",
+     "id": "f88230eb-bc2a-4499-9adb-0e45ca881137",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/5e2a3b79-b4c3-4553-ba52-63fc5c794bda.mp4",
+     "id": "5e2a3b79-b4c3-4553-ba52-63fc5c794bda",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/63759dbf-3ebb-4fb2-8568-b92d849293dd.mp4",
+     "id": "63759dbf-3ebb-4fb2-8568-b92d849293dd",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/870cd533-731d-4edf-812c-d62e66586a3e.mp4",
+     "id": "870cd533-731d-4edf-812c-d62e66586a3e",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/96212358-7963-4b9a-a5f2-4ded68af8699.mp4",
+     "id": "96212358-7963-4b9a-a5f2-4ded68af8699",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/994ac079-005d-4279-82cd-d71bdf1b929f.mp4",
+     "id": "994ac079-005d-4279-82cd-d71bdf1b929f",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/e70249e5-9f41-433c-8b3a-108ebda1012b.mp4",
+     "id": "e70249e5-9f41-433c-8b3a-108ebda1012b",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/0afa8b40-57d7-4b2e-9347-4523cc487273.mp4",
+     "id": "0afa8b40-57d7-4b2e-9347-4523cc487273",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/c3c7ac06-90ae-4bcf-bb4b-6d12db9cb696.mp4",
+     "id": "c3c7ac06-90ae-4bcf-bb4b-6d12db9cb696",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/2cce4829-14a6-4db3-8baf-8a44675674ce.mp4",
+     "id": "2cce4829-14a6-4db3-8baf-8a44675674ce",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/407b20a3-8e3f-4289-ab32-7845e5f606f2.mp4",
+     "id": "407b20a3-8e3f-4289-ab32-7845e5f606f2",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/c84a031b-8807-4ef7-acfd-e864ff62ad36.mp4",
+     "id": "c84a031b-8807-4ef7-acfd-e864ff62ad36",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/1f00e5c3-3668-4d2a-935b-423c06ede901.mp4",
+     "id": "1f00e5c3-3668-4d2a-935b-423c06ede901",
+     "user": "0a11105fbfa6d452b86187db53b753e2",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/310d0d2e-eb3d-4cc8-9024-0a19d3dfe092.mp4",
+     "id": "310d0d2e-eb3d-4cc8-9024-0a19d3dfe092",
+     "user": "1860c7f3605089bf0eff0c4e72c7add4",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/c737c4ad-3232-4a96-a814-53c8f4ffa6ce.mp4",
+     "id": "c737c4ad-3232-4a96-a814-53c8f4ffa6ce",
+     "user": "2e900e56b0b0d7fe1c3978e6391fbc91",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/83d4c513-68ea-4cca-b7a1-e5a19a17b901.mp4",
+     "id": "83d4c513-68ea-4cca-b7a1-e5a19a17b901",
+     "user": "bd0fc003c736968ada3652aad29907dc",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/сын/c8f870f9-65fd-4b71-8c9a-6c331538b175.mp4",
+     "id": "c8f870f9-65fd-4b71-8c9a-6c331538b175",
+     "user": "cb53e1b60ed438a7164ddea33f4381b4",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "улица",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/улица-01.mp4",
+    "../data/reference_words/collages/улица-02.mp4",
+    "../data/reference_words/collages/улица-03.mp4",
+    "../data/reference_words/collages/улица-04.mp4",
+    "../data/reference_words/collages/улица-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/улица/1416e766-dddf-4338-8539-bad0a0a4e890.mp4",
+     "id": "1416e766-dddf-4338-8539-bad0a0a4e890",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/8629dbf3-727d-450b-aeac-dfbe0a8c3e96.mp4",
+     "id": "8629dbf3-727d-450b-aeac-dfbe0a8c3e96",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/c7022a4b-a27f-4d73-995b-2dae595e8ca2.mp4",
+     "id": "c7022a4b-a27f-4d73-995b-2dae595e8ca2",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/dd298417-2081-4c15-8ea8-da98ed27428d.mp4",
+     "id": "dd298417-2081-4c15-8ea8-da98ed27428d",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/f8ff6bc7-5750-4565-b058-d16050b0d00e.mp4",
+     "id": "f8ff6bc7-5750-4565-b058-d16050b0d00e",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/0aeeee16-2557-48c7-9d5a-2f9533956f3e.mp4",
+     "id": "0aeeee16-2557-48c7-9d5a-2f9533956f3e",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/7d2f235c-d059-43fb-bde2-d7f83378376d.mp4",
+     "id": "7d2f235c-d059-43fb-bde2-d7f83378376d",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/88bce327-7a25-4f89-aa05-967956c81353.mp4",
+     "id": "88bce327-7a25-4f89-aa05-967956c81353",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/e3da7b63-b4ba-4b28-a827-cc8b046515c6.mp4",
+     "id": "e3da7b63-b4ba-4b28-a827-cc8b046515c6",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/e68a8adf-867c-4358-8706-350b0d2b8244.mp4",
+     "id": "e68a8adf-867c-4358-8706-350b0d2b8244",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/1ee96e58-1f4f-4b70-8be8-d83087812f43.mp4",
+     "id": "1ee96e58-1f4f-4b70-8be8-d83087812f43",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/80cf1dae-d52e-402a-bdb3-04ca425ca712.mp4",
+     "id": "80cf1dae-d52e-402a-bdb3-04ca425ca712",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/908f133b-6aeb-49fc-8d56-d3c9db391734.mp4",
+     "id": "908f133b-6aeb-49fc-8d56-d3c9db391734",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/a728cafd-cc68-40a7-b439-87e50702fafd.mp4",
+     "id": "a728cafd-cc68-40a7-b439-87e50702fafd",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/f6d23f72-c9c1-40d3-9bee-399c72a38d24.mp4",
+     "id": "f6d23f72-c9c1-40d3-9bee-399c72a38d24",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/c5e34fa4-f792-4f6e-9c1c-b1b59c65daac.mp4",
+     "id": "c5e34fa4-f792-4f6e-9c1c-b1b59c65daac",
+     "user": "2e900e56b0b0d7fe1c3978e6391fbc91",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/88c9204f-65ed-47cd-8ad4-43a39ec0288c.mp4",
+     "id": "88c9204f-65ed-47cd-8ad4-43a39ec0288c",
+     "user": "63db05b188249dbd9ce7cc98fe205e1f",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/a1faec84-1eef-4f37-a6ef-d5712c10333f.mp4",
+     "id": "a1faec84-1eef-4f37-a6ef-d5712c10333f",
+     "user": "bcf5a67e65444f6c1d3119b5d6c3558b",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/4198ce18-16a9-48a3-8b39-45a2c733b6cc.mp4",
+     "id": "4198ce18-16a9-48a3-8b39-45a2c733b6cc",
+     "user": "bd0fc003c736968ada3652aad29907dc",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/улица/a6c319ec-3351-4111-8cd4-77fb24cb4d6d.mp4",
+     "id": "a6c319ec-3351-4111-8cd4-77fb24cb4d6d",
+     "user": "f2dc6eab563f93d86629c1cfe479f09d",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "хлеб",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/хлеб-01.mp4",
+    "../data/reference_words/collages/хлеб-02.mp4",
+    "../data/reference_words/collages/хлеб-03.mp4",
+    "../data/reference_words/collages/хлеб-04.mp4",
+    "../data/reference_words/collages/хлеб-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/хлеб/506516b3-4ef8-43f3-9e66-9fa0b635ff08.mp4",
+     "id": "506516b3-4ef8-43f3-9e66-9fa0b635ff08",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/7105e616-0f9b-481d-a31c-ae403928b51a.mp4",
+     "id": "7105e616-0f9b-481d-a31c-ae403928b51a",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/b93577b4-4ab9-4be5-8c02-5cb9394c88b1.mp4",
+     "id": "b93577b4-4ab9-4be5-8c02-5cb9394c88b1",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/b9b8c099-1580-461d-a91a-9874623423b3.mp4",
+     "id": "b9b8c099-1580-461d-a91a-9874623423b3",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/3eccaa2d-ba0b-49bb-b39e-3db358ddd6e4.mp4",
+     "id": "3eccaa2d-ba0b-49bb-b39e-3db358ddd6e4",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/5e0cb298-4bd6-430f-abe0-fe01b140e65d.mp4",
+     "id": "5e0cb298-4bd6-430f-abe0-fe01b140e65d",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/9b325970-0439-4a99-b11b-1431f09c5b39.mp4",
+     "id": "9b325970-0439-4a99-b11b-1431f09c5b39",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/ccef7e4c-f584-4b90-8b6a-73b8abc0cb23.mp4",
+     "id": "ccef7e4c-f584-4b90-8b6a-73b8abc0cb23",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/22717935-329f-47fc-9830-617e21ba7ec2.mp4",
+     "id": "22717935-329f-47fc-9830-617e21ba7ec2",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/6d2dc221-cae1-47a6-9aab-f1d83356a3b3.mp4",
+     "id": "6d2dc221-cae1-47a6-9aab-f1d83356a3b3",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/2d53b894-9fb7-4b8a-bcc2-cd3c6fbe78a1.mp4",
+     "id": "2d53b894-9fb7-4b8a-bcc2-cd3c6fbe78a1",
+     "user": "b07a773bcb10b4f14f33d2b0e8ec58ba",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/53868a09-e001-4b3b-a1c2-ada0c302719c.mp4",
+     "id": "53868a09-e001-4b3b-a1c2-ada0c302719c",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/546e1caf-6694-4dbf-8181-831de772b7db.mp4",
+     "id": "546e1caf-6694-4dbf-8181-831de772b7db",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/633a9f42-8a1e-4f1d-8962-73300e31e2d6.mp4",
+     "id": "633a9f42-8a1e-4f1d-8962-73300e31e2d6",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/8d5d595b-fc44-4190-80dd-8accc87fc067.mp4",
+     "id": "8d5d595b-fc44-4190-80dd-8accc87fc067",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/ea4a230a-bd22-4065-b4c0-2c6c4a80f179.mp4",
+     "id": "ea4a230a-bd22-4065-b4c0-2c6c4a80f179",
+     "user": "0a11105fbfa6d452b86187db53b753e2",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/8eadd08c-3981-49ad-b457-cd96a88c41cc.mp4",
+     "id": "8eadd08c-3981-49ad-b457-cd96a88c41cc",
+     "user": "14b58133e7dd643c07abda9ef7f51175",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/9b92b656-54f1-422e-bc18-aa91df839068.mp4",
+     "id": "9b92b656-54f1-422e-bc18-aa91df839068",
+     "user": "1860c7f3605089bf0eff0c4e72c7add4",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/2602656c-b661-48fb-9bad-df2c52572a53.mp4",
+     "id": "2602656c-b661-48fb-9bad-df2c52572a53",
+     "user": "2e900e56b0b0d7fe1c3978e6391fbc91",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/хлеб/3d27d50b-eaf1-4767-aa4d-6f6a5e5afb52.mp4",
+     "id": "3d27d50b-eaf1-4767-aa4d-6f6a5e5afb52",
+     "user": "ca6b767f0cccf093ba737ae2fc4fec3d",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "читать",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/читать-01.mp4",
+    "../data/reference_words/collages/читать-02.mp4",
+    "../data/reference_words/collages/читать-03.mp4",
+    "../data/reference_words/collages/читать-04.mp4",
+    "../data/reference_words/collages/читать-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/читать/542b93a5-b251-4899-92ba-e836da1e6ec4.mp4",
+     "id": "542b93a5-b251-4899-92ba-e836da1e6ec4",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/599df5af-e629-4fd6-b53e-29f3e44170fd.mp4",
+     "id": "599df5af-e629-4fd6-b53e-29f3e44170fd",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/66eff318-61b2-46f5-8aac-9996e05d0cd7.mp4",
+     "id": "66eff318-61b2-46f5-8aac-9996e05d0cd7",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/a4784e08-f058-43ff-9fd7-9810361baff6.mp4",
+     "id": "a4784e08-f058-43ff-9fd7-9810361baff6",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/763fcf4a-6d94-43b4-b9d6-12120bb6fcea.mp4",
+     "id": "763fcf4a-6d94-43b4-b9d6-12120bb6fcea",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/aaa69dd0-cdf9-4e80-9b51-845c6efbba1c.mp4",
+     "id": "aaa69dd0-cdf9-4e80-9b51-845c6efbba1c",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/b844a56e-d1a1-4924-a4c4-cf4fd3b3351f.mp4",
+     "id": "b844a56e-d1a1-4924-a4c4-cf4fd3b3351f",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/e4cb7320-f5dc-480f-a6b0-ce97cbf58edc.mp4",
+     "id": "e4cb7320-f5dc-480f-a6b0-ce97cbf58edc",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/d242f350-2fc2-435b-b97a-fa551ba15166.mp4",
+     "id": "d242f350-2fc2-435b-b97a-fa551ba15166",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/e8657ae2-e1a9-499d-a532-4e650be44853.mp4",
+     "id": "e8657ae2-e1a9-499d-a532-4e650be44853",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/fbd27115-dce0-43be-b262-572cd13c5636.mp4",
+     "id": "fbd27115-dce0-43be-b262-572cd13c5636",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/28806a82-37c5-491d-a0fc-5a599b47495f.mp4",
+     "id": "28806a82-37c5-491d-a0fc-5a599b47495f",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/8825e42c-865c-48b6-a5f3-9353516b325b.mp4",
+     "id": "8825e42c-865c-48b6-a5f3-9353516b325b",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/e422a41a-6be0-4172-a818-bd984de1972e.mp4",
+     "id": "e422a41a-6be0-4172-a818-bd984de1972e",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/e5cc2254-7e16-49cc-bf08-59f09358d0f2.mp4",
+     "id": "e5cc2254-7e16-49cc-bf08-59f09358d0f2",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/15743e97-9cb0-4969-840c-f024dfdc878a.mp4",
+     "id": "15743e97-9cb0-4969-840c-f024dfdc878a",
+     "user": "0a11105fbfa6d452b86187db53b753e2",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/114e4097-0e71-4040-9964-92e13005bc24.mp4",
+     "id": "114e4097-0e71-4040-9964-92e13005bc24",
+     "user": "2e900e56b0b0d7fe1c3978e6391fbc91",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/0dc13104-acb7-4509-8f44-2be4e3f4e485.mp4",
+     "id": "0dc13104-acb7-4509-8f44-2be4e3f4e485",
+     "user": "ba230d5b794c9a7350356eddd3e9929c",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/e2f574c5-113a-4eec-94ef-06e8655401a7.mp4",
+     "id": "e2f574c5-113a-4eec-94ef-06e8655401a7",
+     "user": "bd0fc003c736968ada3652aad29907dc",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/читать/7d065430-d556-49ee-884f-89aa2dd241cd.mp4",
+     "id": "7d065430-d556-49ee-884f-89aa2dd241cd",
+     "user": "cb53e1b60ed438a7164ddea33f4381b4",
+     "split": "test"
+    }
+   ]
+  },
+  {
+   "label": "школа",
+   "category": "core",
+   "videos": [
+    "../data/reference_words/collages/школа-01.mp4",
+    "../data/reference_words/collages/школа-02.mp4",
+    "../data/reference_words/collages/школа-03.mp4",
+    "../data/reference_words/collages/школа-04.mp4",
+    "../data/reference_words/collages/школа-05.mp4"
+   ],
+   "clips": [
+    {
+     "src": "../data/reference_words/clips/школа/6a2d01fd-1428-48a3-a218-252b79b21426.mp4",
+     "id": "6a2d01fd-1428-48a3-a218-252b79b21426",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/b2ba9e71-af75-4517-9dfb-263e8dc205b1.mp4",
+     "id": "b2ba9e71-af75-4517-9dfb-263e8dc205b1",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/c5b5922b-43ba-410f-9815-1b96d1812a34.mp4",
+     "id": "c5b5922b-43ba-410f-9815-1b96d1812a34",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/fa2b3a74-9691-47ed-ab2e-d8b397f3602d.mp4",
+     "id": "fa2b3a74-9691-47ed-ab2e-d8b397f3602d",
+     "user": "0211b488644476dd0fec656ccb9b74fc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/37225a9a-874d-4966-b3a3-e4845fec4276.mp4",
+     "id": "37225a9a-874d-4966-b3a3-e4845fec4276",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/903a1394-3bb1-48a6-b017-4322ae05b08c.mp4",
+     "id": "903a1394-3bb1-48a6-b017-4322ae05b08c",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/91fd307e-1ffb-4532-9776-0b997f703f62.mp4",
+     "id": "91fd307e-1ffb-4532-9776-0b997f703f62",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/bf768330-c7aa-4a4c-a38b-d76c2ba68bb3.mp4",
+     "id": "bf768330-c7aa-4a4c-a38b-d76c2ba68bb3",
+     "user": "185bd3a81d9d618518d10abebf0d17a8",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/6cb84eb4-aae3-4a56-b7e6-fdfd4b10b767.mp4",
+     "id": "6cb84eb4-aae3-4a56-b7e6-fdfd4b10b767",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/827fa8c1-e2a7-49f4-ad4c-ccfb8b8af661.mp4",
+     "id": "827fa8c1-e2a7-49f4-ad4c-ccfb8b8af661",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/915b9f9b-d1a1-4b40-aa46-f32d0051df72.mp4",
+     "id": "915b9f9b-d1a1-4b40-aa46-f32d0051df72",
+     "user": "46dd04a1caa75ed3082b573cb5a3ad26",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/6387a5f5-ee50-4301-bdb2-9606ab0b7e80.mp4",
+     "id": "6387a5f5-ee50-4301-bdb2-9606ab0b7e80",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/b540f768-ce78-452f-ad7c-4c2a9511723e.mp4",
+     "id": "b540f768-ce78-452f-ad7c-4c2a9511723e",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/e3bde0a8-4c58-4c81-bce5-79476e8fa9b7.mp4",
+     "id": "e3bde0a8-4c58-4c81-bce5-79476e8fa9b7",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/e556110f-ef0d-4d7c-8940-346227d30d96.mp4",
+     "id": "e556110f-ef0d-4d7c-8940-346227d30d96",
+     "user": "db573f94204e56e0cf3fc2ea000e5bdc",
+     "split": "train"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/3b6a7008-06e4-42db-b3d3-ecdbb6f44b74.mp4",
+     "id": "3b6a7008-06e4-42db-b3d3-ecdbb6f44b74",
+     "user": "0a11105fbfa6d452b86187db53b753e2",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/ccd989f1-1f04-4d82-afc9-53a337bfb54d.mp4",
+     "id": "ccd989f1-1f04-4d82-afc9-53a337bfb54d",
+     "user": "2e900e56b0b0d7fe1c3978e6391fbc91",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/94a88c21-81dc-4527-be1e-6e25aa6e4207.mp4",
+     "id": "94a88c21-81dc-4527-be1e-6e25aa6e4207",
+     "user": "7c989fdb633be7453228f7c650097205",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/67e55567-a2ed-499a-af2f-1dc44970e131.mp4",
+     "id": "67e55567-a2ed-499a-af2f-1dc44970e131",
+     "user": "bd0fc003c736968ada3652aad29907dc",
+     "split": "test"
+    },
+    {
+     "src": "../data/reference_words/clips/школа/fe17278e-1357-4800-b7b6-084458adb224.mp4",
+     "id": "fe17278e-1357-4800-b7b6-084458adb224",
+     "user": "d2b4042ec6d8505a41b809e64d5adb7c",
      "split": "test"
     }
    ]

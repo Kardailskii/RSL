@@ -48,20 +48,27 @@ def stretch(raw, n, rng):
     return lf.resample(raw, n, rng=rng)
 
 
+def letter_duration(rng):
+    """Длительность буквы как в реальных клипах (T median 44, p10 30, p90 64)."""
+    if rng.random() < 0.15:
+        return int(rng.integers(18, 30))
+    return int(np.clip(rng.normal(44, 10), 24, 72))
+
+
 def make_sequence(pool, rng, vocab, letters_idx, augment=True):
     """Собрать непрерывную последовательность кадров и метки (буквы/пробел)."""
     n_words = int(rng.integers(1, 3))
     frames, targets = [], []
     letter_ids = list(letters_idx)
     for w in range(n_words):
-        n_letters = int(rng.integers(2, 5))
+        n_letters = int(rng.integers(1, 5))
         for k in range(n_letters):
             lid = int(rng.choice(letter_ids))
             clips = pool.get(lid)
             if not clips:
                 continue
             raw = clips[int(rng.integers(0, len(clips)))]
-            seg = stretch(raw, int(rng.integers(16, 28)), rng)
+            seg = stretch(raw, letter_duration(rng), rng)
             if augment:
                 seg = lf.augment(seg, rng, noise=0.008, max_rot_deg=8,
                                  max_scale=0.05, drop=0.02)
@@ -69,11 +76,11 @@ def make_sequence(pool, rng, vocab, letters_idx, augment=True):
             targets.append(lid)
             # пауза между буквами внутри слова (blank-кадры)
             if k < n_letters - 1:
-                gap = int(rng.integers(2, 5))
+                gap = int(rng.integers(2, 7))
                 frames.append(np.repeat(seg[-1:], gap, axis=0))
         # пауза между словами и метка «пробел»
         if w < n_words - 1:
-            gap = int(rng.integers(5, 10))
+            gap = int(rng.integers(5, 13))
             frames.append(np.repeat(frames[-1][-1:], gap, axis=0))
             targets.append(vocab["space"])
     if not frames:
@@ -133,31 +140,71 @@ class CTCNet(nn.Module):
         return self.head(h)
 
 
-def greedy_decode(logits, lengths, blank, min_run=1):
+def peak_times(logits, lengths, blank, th=0.5, refractory=3):
+    """Позиции пиков (индексы шагов модели) для спайковой CTC."""
+    probs = logits.softmax(-1)
+    pred = probs.argmax(-1)
+    out = []
+    for i in range(pred.shape[0]):
+        L = int(lengths[i])
+        pn = (1.0 - probs[i, :L, blank]).cpu().numpy()
+        pr = pred[i, :L].cpu().numpy()
+        peaks = []
+        for t in range(L):
+            if pn[t] < th or pr[t] == blank:
+                continue
+            lo, hi = max(0, t - refractory), min(L, t + refractory + 1)
+            if pn[t] < pn[lo:hi].max():
+                continue
+            if peaks and t - peaks[-1] <= refractory and pr[t] == pr[peaks[-1]]:
+                if pn[t] > pn[peaks[-1]]:
+                    peaks[-1] = t
+                continue
+            peaks.append(t)
+        out.append(peaks)
+    return out
+
+
+def peak_decode(logits, lengths, blank, th=0.5, refractory=3):
+    """Декодер для «спайковой» CTC: буква = локальный пик не-blank.
+
+    Модель обучена выдавать один кадр на букву (blank 94-98%), поэтому
+    run-length декодер теряет буквы. Здесь: берём p(не blank), оставляем
+    локальные максимумы выше th с подавлением в окне +-refractory кадров.
+    """
+    probs = logits.softmax(-1)
+    pred = probs.argmax(-1)
+    peaks = peak_times(logits, lengths, blank, th, refractory)
+    return [[int(pred[i, t]) for t in pk] for i, pk in enumerate(peaks)]
+
+
+def greedy_decode(logits, lengths, blank, min_run=1, min_prob=0.90):
     """logits (B,T,C) -> строки (буквы/пробел).
 
     Склеиваем повторы и выбрасываем blank; буква засчитывается, только если
-    держится min_run кадров подряд — так одиночные ложные всплески на «тишине»
-    не превращаются в буквы.
+    держится min_run кадров подряд и средняя уверенность по run не ниже
+    min_prob — так одиночные ложные всплески на «тишине» не превращаются
+    в буквы, а настоящая одиночная буква проходит.
     """
+    probs = logits.softmax(-1)
     pred = logits.argmax(-1)
     out = []
     for i in range(pred.shape[0]):
         ids = []
-        run_k, run_n = -1, 0
+        run_k, run_n, run_p = -1, 0, 0.0
         for t in range(int(lengths[i])):
             k = int(pred[i, t])
             if k == run_k:
                 run_n += 1
+                run_p += float(probs[i, t, k])
             else:
-                if run_k != blank and run_k != -1 and run_n >= min_run:
+                if (run_k != blank and run_k != -1 and run_n >= min_run
+                        and run_p / run_n >= min_prob):
                     ids.append(run_k)
-                run_k, run_n = k, 1
-        if run_k != blank and run_k != -1 and run_n >= min_run:
+                run_k, run_n, run_p = k, 1, float(probs[i, t, k])
+        if (run_k != blank and run_k != -1 and run_n >= min_run
+                and run_p / run_n >= min_prob):
             ids.append(run_k)
-        # «тишина»: одиночный всплеск буквы (1 токен) — это не речь, а blank
-        if len(ids) < 2:
-            ids = []
         out.append(ids)
     return out
 
@@ -217,7 +264,7 @@ def main(argv=None):
             train_set.append(make_silence(pool, rng))
             continue
         s = make_sequence(pool, rng, vocab, list(pool.keys()))
-        if s is not None and len(s[1]) >= 3:
+        if s is not None and len(s[1]) >= 1:
             train_set.append(s)
     print(f"train последовательностей: {len(train_set)}")
 

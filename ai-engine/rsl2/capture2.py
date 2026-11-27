@@ -154,14 +154,17 @@ class PersonCapture:
                 kept = [max(kept, key=lambda x: x["score"])]
         return kept
 
-    def _pack(self, hands):
+    def _pack(self, hands, center_x):
         xyz = np.zeros((2, HAND_POINTS, 3), np.float32)
         world = np.zeros((2, HAND_POINTS, 3), np.float32)
         present = np.zeros(2, np.float32)
         score = np.zeros(2, np.float32)
         side = ["", ""]
         if len(hands) == 1:
-            order = [(0, hands[0])]
+            # Слот по стороне тела, а не «первая свободная»: иначе одна и та же
+            # рука прыгает между 0 и 1 в зависимости от видимости второй.
+            slot = 0 if float(hands[0]["kpts"][0, 0]) < center_x else 1
+            order = [(slot, hands[0])]
         else:
             order = list(enumerate(sorted(hands, key=lambda h: float(h["kpts"][0, 0]))))
         for slot, h in order:
@@ -241,7 +244,8 @@ class PersonCapture:
             hands = self._filter_hands(full, box) if box is not None else full
             if len(hands) > 2:
                 hands = sorted(hands, key=lambda h: h["score"], reverse=True)[:2]
-        xyz, world, present, score, side = self._pack(hands)
+        center_x = float(body[0, 0]) if person is not None else fw / 2.0
+        xyz, world, present, score, side = self._pack(hands, center_x)
         face = self._face_pts if person is not None else None
         self.frame_i += 1
         return {

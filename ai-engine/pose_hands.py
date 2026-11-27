@@ -1674,6 +1674,8 @@ def parse_args(argv=None):
                         default=COORD_PREVIEW, help="писать превью-видео в папку сессии")
     parser.add_argument("--letters", action=argparse.BooleanOptionalAction,
                         default=LETTER_ENABLED, help="распознавать дактильные буквы РЖЯ")
+    parser.add_argument("--ctc-hybrid", action="store_true", default=False,
+                        help="непрерывный дактиль: пики CTC + ансамбль букв")
     parser.add_argument("--words", action=argparse.BooleanOptionalAction,
                         default=WORD_ENABLED,
                         help="распознавать слова-жесты (pose-модель 24 слова)")
@@ -1781,6 +1783,16 @@ def main(argv=None):
 
     # --- состояние распознавания букв ---
     show_letters = bool(args.letters) and letter_cfg is not None
+    ctc_mode = bool(getattr(args, "ctc_hybrid", False))
+    hybrid = None
+    ctc_text = []
+    ctc_last = ("—", 0.0)
+    if ctc_mode:
+        from ctc_live import CtcLive
+        print("[CTC] загрузка гибрида (CTC + ансамбль букв)...")
+        hybrid = CtcLive()
+        print(f"[CTC] готово: {len(hybrid.labels)} классов, "
+              f"{sum(len(g[1]) for g in hybrid.groups)} сетей")
     if not show_letters:
         LETTER_LAST = ("—", 0.0)
         LETTER_TOP3 = []
@@ -2013,10 +2025,27 @@ def main(argv=None):
                                            "assembling": "",
                                            "final": final_word})
 
+        # --- НЕПРЕРЫВНЫЙ ДАКТИЛЬ: пики CTC + ансамбль букв ---
+        if ctc_mode and hybrid is not None:
+            if FACE_VETO and frame_i % FACE_CHECK_EVERY == 0:
+                face_boxes = detect_faces(img)
+            candidates = letter_hand_candidates(
+                hands, body=body, faces=face_boxes, frame=img,
+                keep_box=hand_tracker.locked_box)
+            letter_hand, _ = hand_tracker.update(candidates, img.shape)
+            if letter_hand is not None and letter_hand.get("kpts") is not None:
+                hybrid.push(lf.frame_feature(letter_hand["kpts"], body=body))
+            else:
+                hybrid.push(np.zeros(lf.FRAME_DIM, np.float32))
+            for _gp, _ch, _pp in hybrid.poll():
+                ctc_text.append(_ch)
+                ctc_last = (_ch, _pp)
+                print(f"[CTC] {_ch} ({_pp:.2f})")
+
         # --- РАСПОЗНАВАНИЕ БУКВ (дактиль) ---
         # Признаки берём с СЫРЫХ точек (до сглаживания) и с зафиксированной
         # «рабочей» руки: трекер не даёт переключиться на вторую руку от движения.
-        if show_letters:
+        if show_letters and not ctc_mode:
             if FACE_VETO and frame_i % FACE_CHECK_EVERY == 0:
                 face_boxes = detect_faces(img)
             candidates = letter_hand_candidates(
@@ -2392,7 +2421,13 @@ def main(argv=None):
                 for hand in hands:
                     draw_hand(img, hand)
             draw_hud(img, fps, len(hands), "MP" if MP_OK else "YOLO", coord_text)
-            if show_letters:
+            if ctc_mode:
+                _txt = "".join(ctc_text[-40:]) or "…"
+                blit_text(img, _txt,
+                          center=(img.shape[1] // 2, int(img.shape[0] * 0.16)),
+                          size=34, color=(235, 235, 235))
+                draw_letters_hud(img, ctc_last[0], ctc_last[1])
+            if show_letters and not ctc_mode:
                 # при динамической букве показываем засчитанную (а не «хвост»
                 # модели, который может выглядеть как другая буква)
                 if dynamic_guard and cur_letter is not None:
@@ -2403,7 +2438,7 @@ def main(argv=None):
                                  pending=LETTER_PENDING[0])
                 cv2.putText(img, f"pause {input_speed:.1f}x  [/]", (18, img.shape[0] - 18),
                             cv2.FONT_HERSHEY_SIMPLEX, 0.55, (200, 230, 255), 1, cv2.LINE_AA)
-            if show_letters or word_recognizer is not None:
+            if (show_letters and not ctc_mode) or word_recognizer is not None:
                 draw_word_hud(img, " ".join(msg_tokens), assembling,
                               final_word, time.perf_counter() - final_ts,
                               pending=LETTER_PENDING[0] if show_letters else "")
@@ -2509,6 +2544,12 @@ def main(argv=None):
                 LETTER_TOP3 = []
                 LETTER_PENDING = ("", 0.0)
             print("[LETTERS] распознавание букв", "включено" if show_letters else "выключено")
+        elif key == ord("c") and ctc_mode:
+            ctc_text.clear()
+            ctc_last = ("—", 0.0)
+            if hybrid is not None:
+                hybrid.reset()
+            print("[CTC] строка очищена")
         elif key == ord("l"):
             if coord is not None and not recording_active():
                 new_label = ask_label(current_label)

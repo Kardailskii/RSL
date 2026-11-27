@@ -24,6 +24,8 @@ BODY_DIM = 9                 # тело/лицо относительно кис
 BASE_DIM = 2 * 21 + 2 + 2 + BODY_DIM   # 55 (без presence)
 FRAME_DIM = BASE_DIM + 1     # 56
 FEATURE_DIM = 2 * BASE_DIM + 1   # 111
+HAND_FEATURE_DIM = 2 * 46 + 1    # 93 (без признаков тела)
+_VERSION = "v1"
 HAND_POINTS = 21
 WRIST, MIDDLE_MCP = 0, 9
 NOSE, L_SHOULDER, R_SHOULDER = 0, 5, 6
@@ -85,7 +87,7 @@ def body_block(kpts_body, wrist, palm):
 
 
 def frame_feature(kpts, body=None):
-    """(21,3) + поза тела (17,3) -> (56,)."""
+    """(21,3) + поза тела (17,3) -> (56,) для v1, (108,) для v2."""
     out = np.zeros(FRAME_DIM, np.float32)
     pres = BASE_DIM
     feat = canonical_hand(kpts)
@@ -105,16 +107,77 @@ def frame_feature(kpts, body=None):
     blk = body_block(body, wrist, palm)
     if blk is not None:
         out[46:46 + BODY_DIM] = blk
+    if _VERSION == "v2":
+        out[55:55 + EXTRA_DIM] = _extra_hand(k, palm)
     out[pres] = 1.0
     return out
 
 
-HAND_FEATURE_DIM = 2 * 46 + 1   # окно модели без признаков тела = 93
+def _cos3(a, b):
+    na = float(np.linalg.norm(a))
+    nb = float(np.linalg.norm(b))
+    if na < 1e-6 or nb < 1e-6:
+        return 0.0
+    return float(np.clip(np.dot(a, b) / (na * nb), -1.0, 1.0))
+
+
+FINGERS = ((1, 2, 3, 4), (5, 6, 7, 8), (9, 10, 11, 12),
+           (13, 14, 15, 16), (17, 18, 19, 20))
+TIPS = (4, 8, 12, 16, 20)
+EXTRA_DIM = 21 + 15 + 13 + 3     # z, углы суставов, расстояния, нормаль ладони
+
+
+def _extra_hand(k, palm):
+    """(21,3) -> (52,): глубина, изгибы пальцев, расстояния, нормаль ладони."""
+    out = np.zeros(EXTRA_DIM, np.float32)
+    wrist = k[WRIST]
+    out[0:21] = (k[:, 2] - wrist[2]) / palm          # z относительно запястья
+    j = 21
+    for a, b, c, d in FINGERS:                       # 3 угла на палец
+        out[j] = _cos3(k[a] - k[b], k[c] - k[b])
+        out[j + 1] = _cos3(k[b] - k[c], k[d] - k[c])
+        out[j + 2] = _cos3(wrist - k[a], k[b] - k[a])
+        j += 3
+    for t in TIPS:                                   # кончик -> запястье
+        out[j] = float(np.linalg.norm(k[t] - wrist)) / palm
+        j += 1
+    for p, q in zip(TIPS[:-1], TIPS[1:]):            # соседние кончики
+        out[j] = float(np.linalg.norm(k[p] - k[q])) / palm
+        j += 1
+    for t in TIPS[1:]:                               # большой -> остальные
+        out[j] = float(np.linalg.norm(k[4] - k[t])) / palm
+        j += 1
+    n = np.cross(k[5] - wrist, k[17] - wrist)        # нормаль ладони
+    nn = float(np.linalg.norm(n))
+    out[j:j + 3] = n / nn if nn > 1e-6 else 0.0
+    return out
+
+
+def set_version(name):
+    """Переключить набор признаков: 'v1' (56/111) или 'v2' (108/215)."""
+    global _VERSION, BASE_DIM, FRAME_DIM, FEATURE_DIM, HAND_FEATURE_DIM
+    if name not in ("v1", "v2"):
+        raise ValueError(f"неизвестная версия признаков: {name}")
+    _VERSION = name
+    if name == "v2":
+        BASE_DIM, FRAME_DIM = 107, 108
+        FEATURE_DIM, HAND_FEATURE_DIM = 215, 197
+    else:
+        BASE_DIM, FRAME_DIM = 55, 56
+        FEATURE_DIM, HAND_FEATURE_DIM = 111, 93
+
+
+def version():
+    return _VERSION
 
 
 def to_hand_window(win):
-    """(T,111) -> (T,93): выкидываем блок тела, оставляя канон/ориентацию/скорости."""
+    """Убрать блок тела: v1 (T,111)->(T,93), v2 (T,215)->(T,197)."""
     w = np.asarray(win, np.float32)
+    if _VERSION == "v2":
+        return np.concatenate([w[:, :46], w[:, 55:107],
+                               w[:, 107:153], w[:, 162:214],
+                               w[:, 214:215]], axis=1)
     return np.concatenate([w[:, :46], w[:, 55:101], w[:, 110:111]], axis=1)
 
 

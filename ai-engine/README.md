@@ -44,9 +44,13 @@ python ai-engine/pose_hands.py video.mp4  # видеофайл
 `--unified`), `word_gate_mlp.pt` (основной word-vs-letter gate) и
 `word_gate.pt` (линейный fallback).
 
-## Слова-жесты (24 слова)
+## Слова-жесты (44 слова)
 
-- `data/slovo_words`: 479 клипов, 24 слова из `WORDS.md`; у «идти» 19 клипов.
+- `data/slovo_words`: 479 клипов, первые 24 слова (исторический набор).
+- `data/slovo_words_v4`: 880 клипов, все 44 слова; признаки `capture2`
+  (YOLO-поза + MediaPipe, person-locked, world landmarks). Модель
+  `models/rsl2_words_a44s.pt` (окно 32): **0.750 top-1 / 0.932 top-5**
+  оффлайн, live 0.673 (stride 2, conf 0.5).
 - `tools/download_slovo_landmarks.py` + `tools/import_slovo_landmarks.py`:
   публичный **Slovo Full Landmarks** (Hugging Face, ~8.94 ГБ) даёт body и face
   (мимику) для слов; лицензия CC BY-SA 4.0, см. `NOTICE.md`.

@@ -281,6 +281,8 @@ def main(argv=None):
     ap.add_argument("--data-dir", action="append", default=None,
                     help="датасет (можно несколько; по умолчанию Slovo + Bukva)")
     ap.add_argument("--frames", type=int, default=64)
+    ap.add_argument("--features", choices=("v1", "v2"), default="v1",
+                    help="v1: x,y (111); v2: +z, углы, расстояния (215)")
     ap.add_argument("--epochs", type=int, default=150)
     ap.add_argument("--batch", type=int, default=32)
     ap.add_argument("--lr", type=float, default=1e-3)
@@ -314,6 +316,7 @@ def main(argv=None):
     ap.add_argument("--extend-from", default="",
                     help="дообучение с добавлением новых классов: расширить голову старой модели")
     args = ap.parse_args(argv)
+    lf.set_version(args.features)
 
     data_dirs = args.data_dir or ([DATA_DIR] +
                                   ([DATA_DIR_BUKVA] if os.path.isdir(DATA_DIR_BUKVA) else []))
@@ -484,6 +487,7 @@ def main(argv=None):
         "labels": labels,
         "config": {"frames": args.frames, "hidden": args.hidden, "layers": args.layers,
                    "dropout": args.dropout, "feature_dim": feature_dim,
+                   "features": lf.version(),
                    "arch": args.arch, "heads": args.heads, "patch": args.patch,
                    "normalization": "wrist+palm+rotation+velocity+body", "seeds": seeds},
         "metrics": {"val_acc": float(np.mean(val_accs)), "test_acc": test_acc,

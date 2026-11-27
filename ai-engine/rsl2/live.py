@@ -18,7 +18,7 @@ import numpy as np
 import pose_hands as ph
 from rsl2 import sentence
 from rsl2.capture2 import PersonCapture
-from word_infer import UnifiedWordRecognizer
+from rsl2.word_live import WordLive
 
 
 def parse_args(argv=None):
@@ -26,7 +26,13 @@ def parse_args(argv=None):
     ap.add_argument("source", default="0", help="0/1 — камера, иначе видеофайл")
     ap.add_argument("--conf", type=float, default=0.50, help="порог слова")
     ap.add_argument("--preview", action=argparse.BooleanOptionalAction, default=True)
-    ap.add_argument("--window", type=int, default=96, help="окно unified (кадров)")
+    ap.add_argument("--window", type=int, default=0,
+                    help="окно модели (0 = взять из чекпоинта)")
+    ap.add_argument("--model", default="models/rsl2_words_a44s.pt",
+                    help="чекпоинт слов (v4, capture2)")
+    ap.add_argument("--pause", type=float, default=1.2,
+                    help="пауза после слова, сек (блокирует следующие слова)")
+    ap.add_argument("--debug", action="store_true", help="печатать распознавания")
     return ap.parse_args(argv)
 
 
@@ -50,9 +56,11 @@ def main(argv=None):
         print(f"не открылся источник: {args.source}")
         return 1
     capture = PersonCapture()
-    rec = UnifiedWordRecognizer(window=args.window, conf_threshold=args.conf)
+    rec = WordLive(model_path=args.model, window=args.window, conf_threshold=args.conf,
+                   stride=2, stable=2, pad="end")
     tokens = []
     last_word, last_conf, top5 = "", 0.0, ()
+    pause_until = 0.0
     t_prev = time.perf_counter()
     fps = 0.0
     while True:
@@ -60,14 +68,17 @@ def main(argv=None):
         if not ok:
             break
         st = capture.step(frame)
-        body = st["body"] if st["body_present"] > 0.5 else None
-        hands = [{"kpts": st["hands"][i]} for i in range(2) if st["present"][i] > 0.5]
-        res = rec.update(hands, body=body, face=st["face"],
-                         width=frame.shape[1], height=frame.shape[0])
+        res = rec.update_frame(st, frame.shape[1], frame.shape[0])
         if res:
-            tokens = sentence.add(tokens, res["word"])
-            last_word, last_conf = res["word"], float(res.get("conf", 0.0))
-            top5 = tuple(res.get("top5") or ())
+            now_emit = time.perf_counter()
+            if now_emit >= pause_until:
+                tokens = sentence.add(tokens, res["word"])
+                last_word, last_conf = res["word"], float(res.get("conf", 0.0))
+                top5 = tuple(res.get("top5") or ())
+                pause_until = now_emit + args.pause
+                if args.debug:
+                    print(f"[word] {last_word} {last_conf:.2f} "
+                          + " ".join(f"{w_}:{p:.2f}" for w_, p in top5[:5]), flush=True)
         now = time.perf_counter()
         dt = now - t_prev
         t_prev = now
@@ -81,6 +92,7 @@ def main(argv=None):
                 break
             if key == ord("c"):
                 tokens, last_word, last_conf, top5 = [], "", 0.0, ()
+                pause_until = 0.0
                 rec.reset()
     cap.release()
     if args.preview:

@@ -52,10 +52,7 @@ def parse_words_md(path):
     in_words = False
     with open(path, encoding="utf-8") as f:
         for line in f:
-            if line.startswith("## 1. Основные 20 слов"):
-                in_words = True
-                continue
-            if line.startswith("## 2. Приветствия из Slovo"):
+            if line.startswith(("## 1.", "## 2.")):
                 in_words = True
                 continue
             if line.startswith("## 3."):

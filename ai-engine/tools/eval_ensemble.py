@@ -59,6 +59,10 @@ def main(argv=None):
     ap.add_argument("--override", action="append", default=None,
                     metavar="ГРУППА=ПУТЬ",
                     help="подменить файл группы, напр. transformer2=models/_candidate.pt")
+    ap.add_argument("--tta", type=int, default=1,
+                    help="усреднить вероятности по N случайным временным окнам")
+    ap.add_argument("--only", default=None, metavar="ГРУППА",
+                    help="считать только одну группу (для per-family замера)")
     args = ap.parse_args(argv)
 
     data_dirs = args.data_dir or ([tr.DATA_DIR] +
@@ -66,7 +70,6 @@ def main(argv=None):
     data_dirs = [d if os.path.isabs(d) else os.path.join(ROOT, d) for d in data_dirs]
     rows, labels = tr.load_datasets(data_dirs)
     test_rows = [r for r in rows if r["split"] == "test"]
-    samples, _ = tr.build_samples(test_rows)
     overrides = {}
     for item in args.override or []:
         name, _, path = item.partition("=")
@@ -74,6 +77,8 @@ def main(argv=None):
     groups = []
     cfg = None
     for name, filename, n_nets, weight in MODEL_FILES:
+        if args.only and name != args.only:
+            continue
         filename = overrides.get(name, filename)
         if os.sep in filename or "/" in filename:
             models, glabels, gcfg = _load_group_at(
@@ -91,24 +96,34 @@ def main(argv=None):
         print("нет моделей для оценки")
         return 1
     n_frames = cfg["frames"]
+    feat_ver = cfg.get("features", "v1")
+    if feat_ver != lf.version():
+        lf.set_version(feat_ver)
+    samples, _ = tr.build_samples(test_rows)
     print(f"групп: {len(groups)}, сетей: {sum(len(m) for _, m, _ in groups)}, "
-          f"окно: {n_frames}, тест: {len(samples)}")
+          f"окно: {n_frames}, признаки: {feat_ver}, тест: {len(samples)}")
 
     all_true, all_pred = [], []
     t0 = time.perf_counter()
     with torch.inference_mode():
         for i, (raw, y, _u, _vid, _ds) in enumerate(samples):
-            x = lf.with_velocity(lf.resample(raw, n_frames))
-            probs = None
-            wsum = 0.0
-            for name, models, weight in groups:
-                xs = lf.to_hand_window(x) if name == "hand" else x
-                xb = torch.from_numpy(np.ascontiguousarray(xs))[None]
-                p = np.mean([torch.softmax(m(xb), 1)[0].cpu().numpy() for m in models],
-                            axis=0)
-                probs = p * weight if probs is None else probs + p * weight
-                wsum += weight
-            probs = probs / wsum
+            n_tta = max(1, int(args.tta))
+            acc_p = None
+            for k in range(n_tta):
+                rng = np.random.default_rng(1000 + k) if n_tta > 1 else None
+                x = lf.with_velocity(lf.resample(raw, n_frames, rng=rng))
+                probs = None
+                wsum = 0.0
+                for name, models, weight in groups:
+                    xs = lf.to_hand_window(x) if name == "hand" else x
+                    xb = torch.from_numpy(np.ascontiguousarray(xs))[None]
+                    p = np.mean([torch.softmax(m(xb), 1)[0].cpu().numpy() for m in models],
+                                axis=0)
+                    probs = p * weight if probs is None else probs + p * weight
+                    wsum += weight
+                pk = probs / wsum
+                acc_p = pk if acc_p is None else acc_p + pk
+            probs = acc_p / n_tta
             all_pred.append(int(probs.argmax()))
             all_true.append(y)
             if (i + 1) % 100 == 0:
