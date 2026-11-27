@@ -83,7 +83,10 @@ class LetterLive:
         if not seq:
             return []
         idx = np.linspace(0, len(seq) - 1, self.frames).round().astype(int)
-        return self._predict_window([seq[i] for i in idx])
+        top = self._predict_window([seq[i] for i in idx])
+        if top and top[0][0] == "нет буквы":
+            return []
+        return top
 
     def predict(self, seq):
         top = self.predict_raw(seq)

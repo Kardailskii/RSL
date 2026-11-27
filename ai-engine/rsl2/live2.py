@@ -46,7 +46,7 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description="RSL-2: буквы и слова одним потоком")
     ap.add_argument("source", default="0", help="0/1 — камера, иначе видеофайл")
     ap.add_argument("--conf", type=float, default=0.50, help="порог слова")
-    ap.add_argument("--letter-conf", type=float, default=0.40, help="порог буквы")
+    ap.add_argument("--letter-conf", type=float, default=0.35, help="порог буквы")
     ap.add_argument("--letter-vote", default="avg",
                     choices=("majority", "avg", "best"),
                     help="агрегация окон буквы")
@@ -55,7 +55,7 @@ def main(argv=None):
     ap.add_argument("--preview", action=argparse.BooleanOptionalAction, default=True)
     ap.add_argument("--window", type=int, default=0, help="окно слов (0 = из чекпоинта)")
     ap.add_argument("--model", default="models/rsl2_words_a45.pt")
-    ap.add_argument("--letters", default="models/rsl2_letters3.pt")
+    ap.add_argument("--letters", default="models/rsl2_letters.pt")
     ap.add_argument("--pause", type=float, default=0.6)
     ap.add_argument("--debug", action="store_true")
     args = ap.parse_args(argv)

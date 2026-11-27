@@ -8,7 +8,7 @@ NULL = "нет жеста"
 
 
 class Segmenter:
-    def __init__(self, min_len=6, end_pause=6, max_len=120, still_after=3):
+    def __init__(self, min_len=6, end_pause=6, max_len=120, still_after=8):
         self.min_len = int(min_len)
         self.end_pause = int(end_pause)
         self.max_len = int(max_len)
@@ -37,19 +37,24 @@ class Segmenter:
         return None
 
     def _still(self, w, h):
-        seg = [f["st"] for f in self.frames[-8:]]
-        if sum(1 for st in seg if np.any(st["present"] > 0.5)) < 3:
-            return False
-        best = 0.0
-        for s in range(2):
-            pts = [(float(st["hands"][s][0][0]) / w, float(st["hands"][s][0][1]) / h)
-                   for st in seg if st["present"][s] > 0.5]
-            if len(pts) < 2:
+        seg = self.frames[-8:]
+        pts = []
+        for f in seg:
+            lm = f.get("lm")
+            if lm is not None:
+                pts.append((float(lm[0][0]) / w, float(lm[0][1]) / h))
                 continue
-            xs = [p[0] for p in pts]
-            ys = [p[1] for p in pts]
-            best = max(best, max(xs) - min(xs), max(ys) - min(ys))
-        return best < 0.012
+            st = f["st"]
+            for s in range(2):
+                if st["present"][s] > 0.5:
+                    pts.append((float(st["hands"][s][0][0]) / w,
+                                float(st["hands"][s][0][1]) / h))
+                    break
+        if len(pts) < 3:
+            return False
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        return max(max(xs) - min(xs), max(ys) - min(ys)) < 0.022
 
     def flush(self):
         return self._close() if self.frames else None
@@ -95,6 +100,16 @@ def _hand_motion(feats):
     return max(max(xs) - min(xs), max(ys) - min(ys))
 
 
+def _hand_path(feats):
+    """Сумма перемещений запястья — буква почти не двигается, слово проходит путь."""
+    total = 0.0
+    for side in range(2):
+        pts = [(f[0][side][42], f[0][side][43]) for f in feats if f[1][side] > 0.5]
+        for a, b in zip(pts, pts[1:]):
+            total += float(np.hypot(b[0] - a[0], b[1] - a[1]))
+    return total
+
+
 def classify(seg, reason, width, height, rec, let, args):
     sts = [f["st"] for f in seg]
     feats = [rec._features(st, width, height) for st in sts]
@@ -116,17 +131,15 @@ def classify(seg, reason, width, height, rec, let, args):
         if lf and (not lres or lf[0][1] > lres[0][1] + 0.05):
             lres = lf
 
-    static = _hand_motion(feats) < 0.05
+    static = _hand_path(feats) < 0.06
     wv, wc = w_top[0]
     w_ok = wv != NULL and wc >= args.conf and len(feats) >= 12
-    l_ok = bool(lres) and lres[0][1] >= args.letter_conf
+    margin = lres[0][1] - (lres[1][1] if len(lres) > 1 else 0.0) if lres else 0.0
+    l_ok = bool(lres) and lres[0][1] >= args.letter_conf and margin >= 0.12
 
-    if l_ok and (reason == "still" or static):
-        return "letter", lres[:5]
-    if l_ok and (not w_ok or lres[0][1] >= wc + 0.10):
+    if l_ok and static and len(feats) >= 8 and len(feats) <= 48 \
+            and (not w_ok or lres[0][1] >= wc - 0.05):
         return "letter", lres[:5]
     if w_ok:
         return "word", w_top
-    if l_ok:
-        return "letter", lres[:5]
     return "word", w_top

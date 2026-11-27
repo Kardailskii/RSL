@@ -61,14 +61,20 @@ def test_pause_moving_prefers_word():
     assert kind == "word" and top[0][0] == "слово"
 
 
-def test_static_letter_beats_confident_word():
+def test_static_letter_beats_weak_word():
     kind, top = classify(seg(), "pause", 960, 540,
-                         Rec([0.9, 0.05]), Let([("С", 0.8)]), ARGS)
+                         Rec([0.5, 0.1]), Let([("С", 0.8)]), ARGS)
     assert kind == "letter" and top[0][0] == "С"
 
 
+def test_confident_word_beats_weak_static_letter():
+    kind, top = classify(seg(), "pause", 960, 540,
+                         Rec([0.9, 0.05]), Let([("С", 0.6)]), ARGS)
+    assert kind == "word" and top[0][0] == "слово"
+
+
 def test_null_word_gives_letter():
-    kind, top = classify(seg(moving=True), "max_len", 960, 540,
+    kind, top = classify(seg(), "max_len", 960, 540,
                          Rec([0.05, 0.9]), Let([("Ж", 0.7)]), ARGS)
     assert kind == "letter" and top[0][0] == "Ж"
 
