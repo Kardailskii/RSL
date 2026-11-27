@@ -24,6 +24,7 @@ from rsl2.letter_live import LetterLive
 from rsl2.word_live import WordLive
 
 NULL = "нет жеста"
+AMBIG = {"Ш": "ш(щ)", "Щ": "ш(щ)"}  # в данных неразличимы — один неоднозначный токен
 
 
 def draw(frame, phrase, last, conf, kind, fps, top5=()):
@@ -103,7 +104,7 @@ def main(argv=None):
             if not words or words[-1].lower() != label.lower():
                 words = (words + [label])[-12:]
         elif len(letters) < 24:
-            letters += label
+            letters += AMBIG.get(label, label)
         last, last_conf, last_kind, top5 = label, conf, kind, top
         pause_until = now + args.pause
         if args.debug:
