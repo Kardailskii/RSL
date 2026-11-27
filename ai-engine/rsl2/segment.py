@@ -8,7 +8,7 @@ NULL = "нет жеста"
 
 
 class Segmenter:
-    def __init__(self, min_len=6, end_pause=6, max_len=120, still_after=8):
+    def __init__(self, min_len=6, end_pause=6, max_len=120, still_after=5):
         self.min_len = int(min_len)
         self.end_pause = int(end_pause)
         self.max_len = int(max_len)
@@ -110,7 +110,24 @@ def _hand_path(feats):
     return total
 
 
-def classify(seg, reason, width, height, rec, let, args):
+def _near_face(feats, thr=0.45):
+    """Рука у лица/шеи — это жест-слово (слышать, слушать, говорить, пить), не буква."""
+    for hf, hm, bf, bm, _ff, _fm in feats:
+        if bm < 0.5:
+            continue
+        nose = np.array([bf[0], bf[1]], np.float32)
+        span = float(np.linalg.norm(bf[10:12] - bf[12:14]))
+        if span < 1e-3:
+            continue
+        for s in range(2):
+            if hm[s] > 0.5:
+                wrist = np.array([hf[s][42], hf[s][43]], np.float32)
+                if float(np.linalg.norm(wrist - nose)) / span < thr:
+                    return True
+    return False
+
+
+def classify(seg, reason, width, height, rec, let, args, gate=None):
     sts = [f["st"] for f in seg]
     feats = [rec._features(st, width, height) for st in sts]
     hand_cov = float(np.mean([f.get("lm") is not None for f in seg]))
@@ -130,14 +147,25 @@ def classify(seg, reason, width, height, rec, let, args):
         lf = full(lseq)
         if lf and (not lres or lf[0][1] > lres[0][1] + 0.05):
             lres = lf
+    if gate is not None and lres:
+        gseq = [gate.features(f["lm"], width, height) for f in seg if f["lm"] is not None]
+        g = gate.predict_raw(gseq) if gseq else []
+        if g and g[0][0] == "нет буквы" and g[0][1] >= 0.5:
+            lres = []
 
+    near = _near_face(feats)
     static = _hand_path(feats) < 0.06
     wv, wc = w_top[0]
     w_ok = wv != NULL and wc >= args.conf and len(feats) >= 12
     margin = lres[0][1] - (lres[1][1] if len(lres) > 1 else 0.0) if lres else 0.0
     l_ok = bool(lres) and lres[0][1] >= args.letter_conf and margin >= 0.12
+    if getattr(args, "debug", False):
+        print(f"[cls] n={len(feats)} static={static} near={near} wc={wc:.2f} "
+              f"l={lres[:2]} l_ok={l_ok}", flush=True)
 
-    if l_ok and static and len(feats) >= 8 and len(feats) <= 48 \
+    if near:
+        return "word", w_top
+    if l_ok and (static or reason == "still") and len(feats) >= 6 and len(feats) <= 48 \
             and (not w_ok or lres[0][1] >= wc - 0.05):
         return "letter", lres[:5]
     if w_ok:

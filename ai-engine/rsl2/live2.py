@@ -47,6 +47,8 @@ def main(argv=None):
     ap.add_argument("source", default="0", help="0/1 — камера, иначе видеофайл")
     ap.add_argument("--conf", type=float, default=0.50, help="порог слова")
     ap.add_argument("--letter-conf", type=float, default=0.35, help="порог буквы")
+    ap.add_argument("--letter-gate", action=argparse.BooleanOptionalAction, default=True,
+                    help="отсекать буквы моделью с классом «нет буквы»")
     ap.add_argument("--letter-vote", default="avg",
                     choices=("majority", "avg", "best"),
                     help="агрегация окон буквы")
@@ -67,7 +69,9 @@ def main(argv=None):
     capture = PersonCapture()
     rec = WordLive(model_path=args.model, window=args.window)
     let = LetterLive(model_path=args.letters)
+    gate = LetterLive(model_path="models/rsl2_letters3.pt") if args.letter_gate else None
     segm = Segmenter()
+    t_start = time.perf_counter()
 
     words = []
     letters = ""
@@ -89,7 +93,7 @@ def main(argv=None):
         if not seg:
             return
         seg, reason = seg
-        kind, top = classify(seg, reason, w, h, rec, let, args)
+        kind, top = classify(seg, reason, w, h, rec, let, args, gate=gate)
         if not top:
             return
         label, conf = top[0]
@@ -125,7 +129,7 @@ def main(argv=None):
         last_time = now
         pause_until = now + (0.25 if kind == "letter" else args.pause)
         if args.debug:
-            print(f"[{kind}] {label} {conf:.2f} "
+            print(f"[{kind}] {label} {conf:.2f} t={now - t_start:.2f}s "
                   + " ".join(f"{a}:{b:.2f}" for a, b in top[:5]), flush=True)
 
     while True:
@@ -137,7 +141,14 @@ def main(argv=None):
         h, w = frame.shape[:2]
         lm = hand_ff.detect(frame)
         has_hand = lm is not None or bool(np.any(st["present"] > 0.5))
-        handle(segm.push(st, lm, has_hand, w, h))
+        seg = segm.push(st, lm, has_hand, w, h)
+        if seg:
+            handle(seg)
+        elif segm.still >= 4 and len(segm.frames) >= 8:
+            part = segm.frames[-24:]
+            kind, top = classify(part, "still", w, h, rec, let, args, gate=gate)
+            if kind == "letter" and top:
+                handle((part, "still"))
         now = time.perf_counter()
         dt = now - t_prev
         t_prev = now

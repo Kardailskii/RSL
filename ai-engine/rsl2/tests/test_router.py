@@ -96,3 +96,41 @@ def test_no_hand_returns_none():
     kind, top = classify(frames, "still", 960, 540,
                          Rec([0.9, 0.05]), Let([("Б", 0.9)]), ARGS)
     assert kind == "none" and top == []
+
+
+class RecFace(Rec):
+    def _features(self, st, w, h):
+        hf, hm, bf, bm, ff, fm = super()._features(st, w, h)
+        bf = np.zeros(35, np.float32)
+        bf[0], bf[1] = 0.5, 0.10        # нос
+        bf[10], bf[11] = 0.4, 0.30      # плечо L
+        bf[12], bf[13] = 0.6, 0.30      # плечо R
+        hf = hf.copy()
+        hf[0, 43] = 0.11                # запястье у лица
+        return (hf, hm, bf, 1.0, ff, fm)
+
+
+class Gate:
+    def features(self, lm, w, h):
+        return None
+
+    def predict_raw(self, seq):
+        return [("нет буквы", 0.9)]
+
+
+def test_near_face_forces_word():
+    kind, top = classify(seg(), "still", 960, 540,
+                         RecFace([0.85, 0.02]), Let([("С", 0.9)]), ARGS)
+    assert kind == "word" and top[0][0] == "слово"
+
+
+def test_gate_blocks_letter():
+    kind, top = classify(seg(), "still", 960, 540,
+                         Rec([0.5, 0.1]), Let([("С", 0.8)]), ARGS, gate=Gate())
+    assert kind == "word", (kind, top)
+
+
+def test_six_frame_hold_is_letter():
+    kind, top = classify(seg(n=6), "still", 960, 540,
+                         Rec([0.4, 0.1]), Let([("А", 0.7)]), ARGS)
+    assert kind == "letter" and top[0][0] == "А"
