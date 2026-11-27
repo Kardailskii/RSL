@@ -85,6 +85,8 @@ def main():
     ap.add_argument("--extra-data", default="", help="npz с примерами «не буква»")
     ap.add_argument("--extra-label", default="нет буквы")
     ap.add_argument("--z", default="none", choices=("none", "image"))
+    ap.add_argument("--merge-shch", action="store_true",
+                    help="объединить Щ и Ш в один класс «Ш/Щ»")
     args = ap.parse_args()
     pt.HAND_FEAT_DIM = 48 + (21 if args.z == "image" else 0)
 
@@ -121,6 +123,14 @@ def main():
             extra += 1
         labels = sorted({c["label"] for c in clips})
         print(f"extra clips: {extra}", flush=True)
+    if args.merge_shch:
+        merged = 0
+        for c in clips:
+            if c["label"] in ("Ш", "Щ"):
+                c["label"] = "Ш/Щ"
+                merged += 1
+        labels = sorted({c["label"] for c in clips})
+        print(f"Щ/Ш объединены ({merged} клипов), классов {len(labels)}", flush=True)
     items = [precompute(c, args.z) for c in clips]
     train = [it for it in items if it["split"] == "train"]
     test = [it for it in items if it["split"] == "test"]
@@ -153,6 +163,11 @@ def main():
                 for j, lab in enumerate(src_labels):
                     if lab in label_index:
                         w[label_index[lab]] = s[j]
+                        n += 1
+                if "Ш/Щ" in label_index:
+                    pair = [j for j, lab in enumerate(src_labels) if lab in ("Ш", "Щ")]
+                    if pair:
+                        w[label_index["Ш/Щ"]] = torch.stack([s[j] for j in pair]).mean(0)
                         n += 1
                 tgt[k] = w
                 copied += 1

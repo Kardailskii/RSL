@@ -19,8 +19,9 @@ import os
 import cv2
 import mediapipe as mp
 import numpy as np
+import torch
+from ultralytics import YOLO
 
-import pose_hands as ph
 from mediapipe.tasks.python import BaseOptions
 from mediapipe.tasks.python import vision as mp_vision
 
@@ -28,6 +29,32 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODELS = os.path.join(ROOT, "models")
 HAND_TASK = os.path.join(MODELS, "hand_landmarker.task")
 FACE_TASK = os.path.join(MODELS, "face_landmarker.task")
+
+POSE_MODEL = os.path.join(MODELS, "yolo26s-pose.pt")
+POSE_IMGSZ = 480
+POSE_CONF = 0.30
+DEVICE = 0 if torch.cuda.is_available() else "cpu"
+
+_pose = None
+
+
+def _pose_model():
+    global _pose
+    if _pose is None:
+        _pose = YOLO(POSE_MODEL)
+    return _pose
+
+
+def _half():
+    if DEVICE == "cpu":
+        return {}
+    try:
+        from ultralytics.cfg import DEFAULT_CFG_DICT
+        if "quantize" in DEFAULT_CFG_DICT:
+            return {"quantize": 16}
+    except Exception:
+        pass
+    return {"half": True}
 
 HAND_POINTS = 21
 BODY_POINTS = 17
@@ -61,6 +88,7 @@ class PersonCapture:
     """Один кадр -> главный человек + его руки + лицо."""
 
     def __init__(self, hand_conf=0.20, face_conf=0.30, pose_every=3, face_every=6):
+        self.pose = _pose_model()
         self.pose_every = max(1, int(pose_every))
         self.face_stride = max(1, int(face_every) // max(1, int(pose_every)))
         self.frame_i = 0
@@ -85,8 +113,8 @@ class PersonCapture:
 
     # ---------- люди ----------
     def _people(self, frame):
-        res = ph.pose_model(frame, imgsz=ph.POSE_IMGSZ, conf=ph.POSE_CONF, max_det=4,
-                            verbose=False, device=ph.DEVICE, **ph.half_kwargs())[0]
+        res = self.pose(frame, imgsz=POSE_IMGSZ, conf=POSE_CONF, max_det=4,
+                        verbose=False, device=DEVICE, **_half())[0]
         people = []
         if res.boxes is None:
             return people

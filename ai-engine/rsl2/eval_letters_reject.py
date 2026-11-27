@@ -60,6 +60,10 @@ def main():
 
     ck = torch.load(args.ckpt, map_location="cpu", weights_only=False)
     labels = list(ck["labels"])
+    merged = "Ш/Щ" in labels
+
+    def norm(lab):
+        return "Ш/Щ" if merged and lab in ("Ш", "Щ") else lab
     cfg = ck["config"]
     frames = int(cfg["frames"])
     z_mode = str(cfg.get("z", "none"))
@@ -88,7 +92,7 @@ def main():
             "label": str(row["label"]), "split": "test",
         })
     probs = predict(model, clips, labels, frames, device, z_mode)
-    correct = sum(labels[int(p.argmax())] == c["label"] for p, c in zip(probs, clips))
+    correct = sum(labels[int(p.argmax())] == norm(c["label"]) for p, c in zip(probs, clips))
     false_null = sum(labels[int(p.argmax())] == NULL for p in probs)
     print(f"буквы: {correct}/{len(clips)} = {correct / max(1, len(clips)):.3f}; "
           f"ложно «{NULL}»: {false_null}", flush=True)
