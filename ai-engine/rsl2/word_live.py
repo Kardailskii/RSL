@@ -164,6 +164,10 @@ class WordLive:
         if len(self.hist) > self.stable:
             self.hist = self.hist[-self.stable:]
         top5 = tuple((self.labels[int(i)], float(probs[int(i)])) for i in order)
+        if self.labels[top1] == "нет жеста":
+            self.hist = []
+            self.ema = None
+            return None
         if conf < self.conf_threshold:
             return None
         if len(self.hist) < self.stable or len(set(self.hist)) != 1:

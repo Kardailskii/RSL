@@ -42,6 +42,7 @@ VARIANTS = {
     "a3": {"z": "world", "face": True},
     "a44": {"z": "none", "face": False},
     "a44s": {"z": "none", "face": False},
+    "a45": {"z": "none", "face": False},
     "a0a": {"z": "none", "face": False},
     "a0x": {"z": "none", "face": False},
     "a0r": {"z": "none", "face": False},
@@ -193,9 +194,23 @@ def run_variant(name, items, labels, args, device):
         tgt = model.state_dict()
         merged = dict(tgt)
         copied = 0
+        src_labels = [str(x) for x in (ck.get("labels") or [])]
+        label_index = {lab: i for i, lab in enumerate(labels)}
         for k, v in tgt.items():
             s = src.get(k)
             if s is None:
+                continue
+            if k in ("word_head.3.weight", "word_head.3.bias") and src_labels \
+                    and s.shape != v.shape and s.shape[1:] == v.shape[1:]:
+                w = v.clone()
+                n = 0
+                for j, lab in enumerate(src_labels):
+                    if lab in label_index:
+                        w[label_index[lab]] = s[j]
+                        n += 1
+                merged[k] = w
+                copied += 1
+                print(f"[{name}] word_head: {n} классов по именам", flush=True)
                 continue
             if s.shape == v.shape:
                 merged[k] = s

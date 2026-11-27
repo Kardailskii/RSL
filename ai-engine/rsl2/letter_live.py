@@ -1,0 +1,98 @@
+"""Буквы в live: одна модель на 48-мерных признаках кистей."""
+
+from __future__ import annotations
+
+from collections import Counter
+
+import numpy as np
+import torch
+
+import pose_tokens as pt
+from multi_task_model import UnifiedPoseModel
+
+
+class LetterLive:
+    def __init__(self, model_path="models/rsl2_letters.pt", window=None, device=None):
+        ck = torch.load(model_path, map_location="cpu", weights_only=False)
+        self.labels = [str(x) for x in ck["labels"]]
+        cfg = dict(ck.get("config") or {})
+        self.frames = int(window or cfg.get("frames", 24))
+        self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
+        self.model = UnifiedPoseModel(len(self.labels), len(self.labels),
+                                      d_model=192, layers=4, heads=4, dropout=0.3,
+                                      max_frames=self.frames, body_coef_word=0.5,
+                                      body_coef_letter=1.0).to(self.device)
+        self.model.load_state_dict(ck["state_dict"], strict=False)
+        self.model.eval()
+
+    def features(self, kpts, width, height):
+        hf = np.zeros((2, 48), np.float32)
+        hm = np.zeros(2, np.float32)
+        if kpts is not None:
+            f = pt.hand_features(kpts, width, height)
+            if f[47] > 0.5:
+                hf[0] = f[:48]
+                hm[0] = 1.0
+        return hf, hm
+
+    def predict_stable(self, seq, k=3):
+        if not seq:
+            return []
+        n = self.frames
+        if len(seq) <= n:
+            return self.predict(seq)
+        starts = np.linspace(0, len(seq) - n, k).round().astype(int)
+        votes = [self.predict(seq[s:s + n]) for s in starts]
+        labels = [v[0][0] for v in votes if v]
+        if not labels:
+            return []
+        top_label, count = Counter(labels).most_common(1)[0]
+        if count < 2:
+            return []
+        best = max((v for v in votes if v and v[0][0] == top_label),
+                   key=lambda v: v[0][1])
+        return best
+
+    def predict(self, seq):
+        if not seq:
+            return []
+        n = self.frames
+        if len(seq) <= n:
+            idx = np.linspace(0, len(seq) - 1, n).round().astype(int)
+            win = [seq[i] for i in idx]
+        else:
+            win, best_m = seq[:n], 1e9
+            step = max(1, (len(seq) - n) // 8)
+            for s in range(0, len(seq) - n + 1, step):
+                part = seq[s:s + n]
+                m = 0.0
+                for side in range(2):
+                    pts = [(f[0][side][42], f[0][side][43])
+                           for f in part if f[1][side] > 0.5]
+                    if len(pts) > 1:
+                        xs = [p[0] for p in pts]
+                        ys = [p[1] for p in pts]
+                        m = max(m, max(xs) - min(xs), max(ys) - min(ys))
+                if m < best_m:
+                    best_m, win = m, part
+        hf = np.stack([f[0] for f in win])[None]
+        hm = np.stack([f[1] for f in win])[None]
+        bf = np.zeros((1, self.frames, pt.BODY_FEAT_DIM), np.float32)
+        bm = np.zeros((1, self.frames), np.float32)
+        ff = np.zeros((1, self.frames, pt.FACE_FEAT_DIM), np.float32)
+        fm = np.zeros((1, self.frames), np.float32)
+        with torch.inference_mode():
+            hf_t = torch.from_numpy(hf).to(self.device)
+            hm_t = torch.from_numpy(hm).to(self.device)
+            bf_t = torch.from_numpy(bf).to(self.device)
+            bm_t = torch.from_numpy(bm).to(self.device)
+            ff_t = torch.from_numpy(ff).to(self.device)
+            fm_t = torch.from_numpy(fm).to(self.device)
+            task = torch.ones(1, dtype=torch.long, device=self.device)
+            logits = self.model(hf_t, hm_t, bf_t, bm_t, ff_t, fm_t, task)["letter"]
+            probs = torch.softmax(logits, 1)[0].cpu().numpy()
+        order = np.argsort(-probs)[:5]
+        top = [(self.labels[int(i)], float(probs[int(i)])) for i in order]
+        if top and top[0][0] == "нет буквы":
+            return []
+        return top
