@@ -181,13 +181,23 @@ def startup_dialog(args):
             return rows
         for d in sorted(os.listdir(sessions_root), reverse=True):
             p = os.path.join(sessions_root, d)
-            sj = os.path.join(p, "session.json")
-            if not os.path.isdir(p) or not os.path.isfile(sj):
+            if not os.path.isdir(p):
                 continue
-            try:
-                with open(sj, encoding="utf-8-sig") as f:
-                    data = json.load(f)
-            except (OSError, ValueError):
+            sj = os.path.join(p, "session.json")
+            data = {}
+            if os.path.isfile(sj):
+                try:
+                    with open(sj, encoding="utf-8-sig") as f:
+                        data = json.load(f)
+                except (OSError, ValueError):
+                    data = {}
+            if not data:
+                name, mode = d, "all"
+                for m in ("words", "letters", "all"):
+                    if d.endswith("_" + m):
+                        name, mode = d[: -(len(m) + 1)], m
+                        break
+                rows.append((d, name, mode, 0, 0, True))
                 continue
             mode = data.get("mode", "all")
             reps = int(data.get("reps", 3) or 3)
@@ -195,15 +205,16 @@ def startup_dialog(args):
             n_items += len(list_refs(args.refs, "letters")) if mode in ("letters", "all") else 0
             done = data.get("done") or {}
             rows.append((d, data.get("name") or d, mode,
-                         sum(len(v) for v in done.values()), n_items * reps))
+                         sum(len(v) for v in done.values()), n_items * reps, False))
         return rows
 
     def refresh():
         box.delete(0, "end")
         rows = session_rows()
         box.rows = rows
-        for _d, name, mode, got, total in rows:
-            box.insert("end", f"{name:<14} {mode_ru.get(mode, mode):<14} {got}/{total}")
+        for _d, name, mode, got, total, orphan in rows:
+            prog = "нет session.json" if orphan else f"{got}/{total}"
+            box.insert("end", f"{name:<14} {mode_ru.get(mode, mode):<14} {prog}")
 
     def delete_selected():
         from tkinter import messagebox
@@ -211,21 +222,46 @@ def startup_dialog(args):
         rows = getattr(box, "rows", [])
         if not sel or sel[0] >= len(rows):
             return
-        d, name, mode, got, total = rows[sel[0]]
+        d, name, mode, got, total, orphan = rows[sel[0]]
+        note = "\n\nВ папке нет session.json — это остаток, он тоже будет удалён." if orphan else ""
         if not messagebox.askyesno(
                 "Удалить сессию",
                 f"Удалить сессию «{name}» ({mode_ru.get(mode, mode)})?\n"
-                f"Прогресс {got}/{total} и все записи будут удалены."):
+                f"Прогресс {got}/{total} и все записи будут удалены.{note}"):
             return
-        shutil.rmtree(os.path.join(sessions_root, d), ignore_errors=True)
+        errors = []
+
+        def onerr(func, p, exc):
+            errors.append(f"{p}: {exc[1]}")
+
+        path = os.path.join(sessions_root, d)
+        shutil.rmtree(path, onerror=onerr)
+        safe = d[: -(len(mode) + 1)] if d.endswith("_" + mode) else d
+        removed_zips = 0
+        try:
+            for fn in os.listdir(sessions_root):
+                if fn.startswith("session_") and fn.endswith(f"_{safe}.zip"):
+                    try:
+                        os.remove(os.path.join(sessions_root, fn))
+                        removed_zips += 1
+                    except OSError as exc:
+                        errors.append(f"{fn}: {exc}")
+        except OSError as exc:
+            errors.append(str(exc))
         refresh()
+        if errors:
+            messagebox.showerror("Не удалось удалить",
+                                 "Не удалось удалить:\n" + "\n".join(errors[:5]))
+        else:
+            tail = f"\nАрхивов удалено: {removed_zips}." if removed_zips else ""
+            messagebox.showinfo("Готово", f"Сессия «{name}» удалена.{tail}")
 
     def use_selected(_event=None):
         sel = box.curselection()
         rows = getattr(box, "rows", [])
         if not sel or sel[0] >= len(rows):
             return
-        _d, name, mode, _got, _total = rows[sel[0]]
+        _d, name, mode, _got, _total, _orphan = rows[sel[0]]
         name_var.set(name)
         words_var.set(mode in ("words", "all"))
         letters_var.set(mode in ("letters", "all"))
