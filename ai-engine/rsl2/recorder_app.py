@@ -345,6 +345,7 @@ class Recorder:
                         return
                     if k == ord("d"):
                         self.delete_last()
+                        return
                     if k == 32:
                         demo_paused = not demo_paused
                     if not demo_paused:
@@ -391,6 +392,7 @@ class Recorder:
             left = max(0.0, 1.0 - (time.time() - t0) / self.a.seconds)
             cv2.rectangle(img, (40, 660), (1240, 690), (50, 50, 50), -1)
             cv2.rectangle(img, (40, 660), (40 + int(1200 * (1 - left)), 690), (0, 200, 80), -1)
+            self.last_frame = img.copy()
             cv2.imshow(self.win, img)
             if self.key() == "skip":
                 self.skip_item = True
@@ -403,6 +405,32 @@ class Recorder:
                 pass
             return None
         return path
+
+    def review(self, item, rep, idx):
+        """После записи: y — сохранить, n — переснять (с повтором примеров)."""
+        base = getattr(self, "last_frame", None)
+        while True:
+            if base is not None:
+                img = cv2.resize(base, (1280, 720))
+            else:
+                img = np.zeros((720, 1280, 3), np.uint8)
+            img = cv2.addWeighted(img, 0.45, np.zeros_like(img), 0.55, 0)
+            img = put(img, "Сохранить запись?", (640, 230), 46, (255, 255, 255), anchor="ma")
+            img = put(img, f"{item['label']} — повтор {rep}/{self.a.reps}",
+                      (640, 310), 30, (200, 220, 255), anchor="ma")
+            img = put(img, "Y — сохранить      N — переснять с примерами",
+                      (640, 420), 30, (90, 255, 140), anchor="ma")
+            img = put(img, "y / Enter / space — сохранить,  n — переснять,  q — выход",
+                      (640, 480), 22, (170, 170, 170), anchor="ma")
+            cv2.imshow(self.win, img)
+            k = cv2.waitKey(30) & 0xFF
+            if k in (ord("y"), 13, 32):
+                return "keep"
+            if k in (ord("n"), 8, 127):
+                return "retry"
+            if k in (27, ord("q")):
+                self.quit = True
+                return "quit"
 
     def show_help(self):
         """Инструкция по клавишам перед началом записи."""
@@ -476,14 +504,36 @@ class Recorder:
                     self.countdown(idx)
                     if self.quit:
                         break
-                    path = self.record(item, rep, idx)
-                    if path is None:
+                    first_take = True
+                    while not self.quit:
+                        if not first_take:
+                            self.play_demo(item, idx)
+                            if self.jump_to is not None or self.skip_item or self.quit:
+                                break
+                            self.countdown(idx)
+                            if self.quit:
+                                break
+                        first_take = False
+                        path = self.record(item, rep, idx)
+                        if path is None:
+                            break
+                        act = self.review(item, rep, idx)
+                        if act == "keep":
+                            reps = sorted(set(reps + [rep]))
+                            self.done[item["label"]] = reps
+                            self.save_session()
+                            self.history.append((item["label"], rep, path))
+                            time.sleep(0.4)
+                            break
+                        if os.path.exists(path):
+                            try:
+                                os.remove(path)
+                            except OSError:
+                                pass
+                        if act == "quit":
+                            break
+                    if self.jump_to is not None:
                         break
-                    reps = sorted(set(reps + [rep]))
-                    self.done[item["label"]] = reps
-                    self.save_session()
-                    self.history.append((item["label"], rep, path))
-                    time.sleep(0.4)
                 if self.jump_to is not None:
                     idx = self.jump_to
                     self.jump_to = None
