@@ -15,7 +15,7 @@ import time
 import cv2
 import numpy as np
 
-from rsl2 import hand_ff
+from rsl2 import hand_ff, llm, sentence
 from rsl2.segment import NULL, Segmenter, classify
 from rsl2.video import blit_text, open_camera
 
@@ -28,17 +28,20 @@ AMBIG = {"Ш": "ш(щ)", "Щ": "ш(щ)", "Ш/Щ": "ш(щ)"}  # в данных �
 TWIN = {"Й": "И", "Щ": "Ш", "Ъ": "Ь", "Ь": "Ъ"}  # статичный «двойник» динамической буквы
 
 
-def draw(frame, phrase, last, conf, kind, fps, top5=()):
+def draw(frame, phrase, last, conf, kind, fps, top5=(), llm_text="", llm_busy=False):
     h, w = frame.shape[:2]
-    blit_text(frame, phrase or "…", center=(w // 2, int(h * 0.12)),
+    blit_text(frame, phrase or "…", center=(w // 2, int(h * 0.10)),
                  size=34, color=(240, 240, 240))
+    if llm_text or llm_busy:
+        blit_text(frame, llm_text or "перевод…",
+                     center=(w // 2, int(h * 0.16)), size=26, color=(150, 225, 255))
     if last:
         color = (120, 235, 180) if kind == "word" else (255, 210, 120)
         blit_text(frame, f"{last}  {conf:.2f}  [{kind}]",
-                     center=(w // 2, int(h * 0.20)), size=30, color=color)
+                     center=(w // 2, int(h * 0.23)), size=30, color=color)
     if top5:
         blit_text(frame, "  ".join(f"{a}:{b:.2f}" for a, b in top5[:3]),
-                     center=(w // 2, int(h * 0.26)), size=20, color=(200, 200, 200))
+                     center=(w // 2, int(h * 0.29)), size=20, color=(200, 200, 200))
     blit_text(frame, f"{fps:.1f} fps", center=(80, 30), size=20, color=(180, 180, 180))
 
 
@@ -62,6 +65,11 @@ def main(argv=None):
     ap.add_argument("--letters", default="models/rsl2_letters.pt")
     ap.add_argument("--pause", type=float, default=0.6)
     ap.add_argument("--debug", action="store_true")
+    ap.add_argument("--llm", action=argparse.BooleanOptionalAction, default=False,
+                    help="переводить фразы через локальную Ollama")
+    ap.add_argument("--llm-model", default=llm.DEFAULT_MODEL)
+    ap.add_argument("--llm-url", default=llm.DEFAULT_URL)
+    ap.add_argument("--llm-delay", type=float, default=0.8)
     args = ap.parse_args(argv)
 
     cap = open_camera(args.source)
@@ -74,6 +82,17 @@ def main(argv=None):
     gate = LetterLive(model_path="models/rsl2_letters3.pt") if args.letter_gate else None
     pair = LetterLive(model_path=args.letter_pair) if args.letter_pair else None
     segm = Segmenter()
+    translator = None
+    if args.llm:
+        if llm.available(url=args.llm_url):
+            print("LLM: прогрев модели…", flush=True)
+            llm.warmup(model=args.llm_model, url=args.llm_url)
+            translator = llm.Worker(model=args.llm_model, url=args.llm_url)
+        else:
+            print("LLM: Ollama недоступна — работаю на правилах", flush=True)
+    llm_text = ""
+    llm_due = 0.0
+    last_gloss = ""
     t_start = time.perf_counter()
 
     words = []
@@ -88,11 +107,17 @@ def main(argv=None):
         parts = list(words)
         if letters:
             parts.append(letters)
-        s = " ".join(parts)
+        s = sentence.resolve(" ".join(parts))
         return s[0].upper() + s[1:] if s else ""
 
+    def gloss_tokens():
+        toks = list(words)
+        if letters:
+            toks.append(letters)
+        return toks
+
     def handle(seg):
-        nonlocal last, last_raw, last_conf, last_kind, top5, pause_until, words, letters, last_time
+        nonlocal last, last_raw, last_conf, last_kind, top5, pause_until, words, letters, last_time, llm_due
         if not seg:
             return
         seg, reason = seg
@@ -131,6 +156,7 @@ def main(argv=None):
         last, last_raw, last_conf, last_kind, top5 = label, label, conf, kind, top
         last_time = now
         pause_until = now + (0.25 if kind == "letter" else args.pause)
+        llm_due = now + args.llm_delay
         if args.debug:
             print(f"[{kind}] {label} {conf:.2f} t={now - t_start:.2f}s "
                   + " ".join(f"{a}:{b:.2f}" for a, b in top[:5]), flush=True)
@@ -157,8 +183,22 @@ def main(argv=None):
         t_prev = now
         if dt > 0:
             fps = 0.9 * fps + 0.1 * (1.0 / dt) if fps else 1.0 / dt
+        if translator is not None:
+            cur = " ".join(gloss_tokens())
+            got = translator.poll()
+            if got is not None:
+                key, text = got
+                if text and key == cur:
+                    llm_text = text
+            if cur and cur != last_gloss:
+                last_gloss = cur
+                llm_due = now + args.llm_delay
+            elif cur and llm_due and now >= llm_due:
+                llm_due = 0.0
+                translator.submit(cur.split())
         if args.preview:
-            draw(frame, phrase(), last, last_conf, last_kind, fps, top5)
+            draw(frame, phrase(), last, last_conf, last_kind, fps, top5,
+                 llm_text=llm_text, llm_busy=bool(translator and translator.busy))
             cv2.imshow("RSL-2 unified", frame)
             key = cv2.waitKey(1) & 0xFF
             if key in (27, ord("q")):
@@ -168,6 +208,9 @@ def main(argv=None):
                 last, last_raw, last_conf, last_kind, top5 = "", "", 0.0, "", ()
                 pause_until = 0.0
                 last_time = 0.0
+                llm_text = ""
+                last_gloss = ""
+                llm_due = 0.0
     cap.release()
     if args.preview:
         cv2.destroyAllWindows()

@@ -1,34 +1,20 @@
-from rsl2.sentence import add, clear, text
+from rsl2 import sentence
 
 
-def test_add_collapses_repeats():
-    t = add([], "привет")
-    t = add(t, "привет")
-    assert t == ["привет"], t
+def test_resolve_known_words():
+    assert sentence.resolve("ш(щ)ука жить вода") == "щука жить вода"
+    assert sentence.resolve("я любить ш(щ)ить") == "я любить шить"
+    assert sentence.resolve("Ш(щ)кола") == "Школа"
 
 
-def test_add_keeps_order():
-    t = add(["я"], "идти")
-    t = add(t, "дом")
-    assert t == ["я", "идти", "дом"], t
+def test_resolve_unknown_kept():
+    assert "ш(щ)" in sentence.resolve("ш(щ)аман")
 
 
-def test_add_limits_length():
-    t = []
-    for i in range(20):
-        t = add(t, f"w{i}", max_len=5)
-    assert len(t) == 5 and t[-1] == "w19", t
+def test_polish_capital_and_dot():
+    assert sentence.polish("  я   идти  магазин ") == "Я идти магазин."
+    assert sentence.polish("щука жить вода!") == "Щука жить вода!"
 
 
-def test_add_ignores_empty():
-    assert add(["я"], "") == ["я"]
-    assert add(["я"], "   ") == ["я"]
-
-
-def test_text_capitalizes():
-    assert text(["я", "идти"]) == "Я идти"
-    assert text([]) == ""
-
-
-def test_clear():
-    assert clear() == []
+def test_polish_empty():
+    assert sentence.polish("   ") == ""
