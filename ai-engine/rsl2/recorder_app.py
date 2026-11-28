@@ -440,12 +440,15 @@ class Recorder:
         while True:
             img = np.full((h, w, 3), 26, np.uint8)
             img = put(img, "Перед началом", (w // 2, 56), 40, (235, 235, 235), anchor="mm")
-            y = 120
+            y = 100
+            step = min(38, max(26, (h - 190) // max(1, len(HELP_LINES))))
+            size = min(26, max(20, step - 8))
             for line in HELP_LINES:
-                img = put(img, line, (70, y), 25, (212, 212, 212))
-                y += 42
+                if line:
+                    img = put(img, line, (70, y), size, (212, 212, 212))
+                y += step
             img = put(img, "space / Enter — начать,  q — выход",
-                      (w // 2, h - 36), 28, (150, 225, 255), anchor="mm")
+                      (w // 2, h - 36), 26, (150, 225, 255), anchor="mm")
             cv2.imshow(self.win, img)
             k = cv2.waitKey(30) & 0xFF
             if k in (13, 32):
