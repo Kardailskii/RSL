@@ -36,6 +36,38 @@ def polish(text):
     return s
 
 
+def clean_stream(items):
+    """Поток (вид, текст) → чистые токены: одиночные буквы-шум выбрасываются,
+    серия из 2+ букв склеивается в слово, показанное дактилем."""
+    items = [(str(k), str(t)) for k, t in items if t]
+    has_words = any(k == "word" for k, _ in items)
+    out = []
+    run = []
+    for kind, text in items:
+        if kind == "letter":
+            run.append(text)
+            continue
+        if run:
+            if len(run) >= 2:
+                out.append(("spelled", "".join(run)))
+            elif not has_words:
+                out.append(("letter", run[0]))
+            run = []
+        if not out or out[-1][1].lower() != text.lower():
+            out.append(("word", text))
+    if run:
+        if len(run) >= 2:
+            out.append(("spelled", "".join(run)))
+        elif not has_words:
+            out.append(("letter", run[0]))
+    return out
+
+
+def phrase_text(items):
+    """Готовая строка для показа (без LLM)."""
+    return resolve(" ".join(text for _kind, text in clean_stream(items)))
+
+
 def add(tokens, word, max_len=12):
     """Добавить слово, схлопывая повторы подряд."""
     if not word:

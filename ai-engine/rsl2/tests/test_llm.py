@@ -72,3 +72,25 @@ def test_prompt_mentions_ambig_and_no_invention():
     assert "ш(щ)" in text
     assert "Не добавляй" in text
     assert body["options"]["temperature"] <= 0.3
+
+
+def test_typed_items_are_marked_and_cached():
+    llm = _llm()
+    calls = []
+
+    def fake(body, url, timeout):
+        calls.append(body)
+        return "Утро доброе."
+
+    items = [("word", "Утро"), ("letter", "Ф"), ("word", "добрый")]
+    assert llm.translate_items(items, transport=fake) == "Утро доброе."
+    assert llm.translate_items(items, transport=fake) == "Утро доброе."
+    assert len(calls) == 1
+    user = calls[0]["messages"][-1]["content"]
+    assert "СЛОВО: Утро" in user and "БУКВА: Ф" in user
+
+
+def test_prompt_explains_noise_letters():
+    llm = _llm()
+    text = llm.payload([])["messages"][0]["content"]
+    assert "шум" in text.lower() and "игнорируй" in text.lower()

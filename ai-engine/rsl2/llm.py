@@ -16,9 +16,12 @@ DEFAULT_MODEL = os.environ.get("RSL_LLM_MODEL", "qwen2.5:3b-instruct")
 DEFAULT_TIMEOUT = 2.5
 
 SYSTEM = (
-    "Ты переводишь последовательность жестов русского жестового языка (глоссы) "
-    "в естественную русскую фразу. Не добавляй факты, которых нет в глоссах. "
-    "Сохраняй порядок и смысл. Токен ш(щ) — это буква Ш или Щ: выбери по смыслу слова. "
+    "Ты переводишь последовательность жестов русского жестового языка в естественную "
+    "русскую фразу. Не добавляй факты, которых нет во входе. Сохраняй порядок и смысл. "
+    "Разметка входа: «СЛОВО: x» — жест-слово; «БУКВА: x» — одна дактильная буква; "
+    "«БУКВЫ: x» — слово, показанное по буквам, сложи его в обычное слово. "
+    "Одиночная БУКВА среди СЛОВ — шум распознавания: игнорируй её, не придумывай из неё "
+    "имя, название или новое слово. Токен ш(щ) — буква Ш или Щ: выбери по смыслу слова. "
     "Верни только готовую фразу, без кавычек и пояснений."
 )
 
@@ -28,24 +31,38 @@ FEWSHOT = (
     ("ш(щ)ука жить вода", "Щука живёт в воде."),
     ("я любить ш(щ)ить", "Я люблю шить."),
     ("мы видеть друг", "Мы видим друг друга."),
+    ("СЛОВО: утро\nБУКВА: ф\nСЛОВО: добрый", "Утро доброе."),
+    ("СЛОВО: я\nБУКВЫ: дом\nСЛОВО: идти", "Я иду домой."),
 )
 
 _cache: dict[str, str] = {}
 _lock = threading.Lock()
 
 
-def payload(tokens, model=DEFAULT_MODEL):
+TAGS = {"word": "СЛОВО", "letter": "БУКВА", "spelled": "БУКВЫ"}
+
+
+def render(items):
+    """Поток (вид, текст) → размеченный вход для LLM."""
+    return "\n".join(f"{TAGS.get(kind, 'СЛОВО')}: {text}" for kind, text in items)
+
+
+def payload_text(user_text, model=DEFAULT_MODEL):
     messages = [{"role": "system", "content": SYSTEM}]
     for gloss, phrase in FEWSHOT:
         messages.append({"role": "user", "content": gloss})
         messages.append({"role": "assistant", "content": phrase})
-    messages.append({"role": "user", "content": " ".join(tokens)})
+    messages.append({"role": "user", "content": user_text})
     return {
         "model": model,
         "messages": messages,
         "stream": False,
         "options": {"temperature": 0.2, "num_predict": 64},
     }
+
+
+def payload(tokens, model=DEFAULT_MODEL):
+    return payload_text(" ".join(tokens), model)
 
 
 def _http(body, url, timeout):
@@ -64,18 +81,12 @@ def clean(text):
     return text.strip('"«»\'').strip()
 
 
-def translate(tokens, model=DEFAULT_MODEL, url=DEFAULT_URL,
-              timeout=DEFAULT_TIMEOUT, transport=None):
-    """Возвращает фразу или None, если LLM недоступна/ответила пусто."""
-    toks = [str(t).strip() for t in tokens if str(t).strip()]
-    if not toks:
-        return ""
-    key = " ".join(toks) + "|" + model
+def _translate_text(user_text, key, model, url, timeout, transport):
     with _lock:
         if key in _cache:
             return _cache[key]
     try:
-        raw = (transport or _http)(payload(toks, model), url, timeout)
+        raw = (transport or _http)(payload_text(user_text, model), url, timeout)
     except Exception:
         return None
     text = clean(raw)
@@ -84,6 +95,26 @@ def translate(tokens, model=DEFAULT_MODEL, url=DEFAULT_URL,
     with _lock:
         _cache[key] = text
     return text
+
+
+def translate(tokens, model=DEFAULT_MODEL, url=DEFAULT_URL,
+              timeout=DEFAULT_TIMEOUT, transport=None):
+    """Возвращает фразу или None, если LLM недоступна/ответила пусто."""
+    toks = [str(t).strip() for t in tokens if str(t).strip()]
+    if not toks:
+        return ""
+    user = " ".join(toks)
+    return _translate_text(user, user + "|" + model, model, url, timeout, transport)
+
+
+def translate_items(items, model=DEFAULT_MODEL, url=DEFAULT_URL,
+                    timeout=DEFAULT_TIMEOUT, transport=None):
+    """Типизированный вход: (word|letter|spelled, текст) — LLM знает, где буква."""
+    items = [(str(k), str(t)) for k, t in items if str(t).strip()]
+    if not items:
+        return ""
+    user = render(items)
+    return _translate_text(user, user + "|" + model, model, url, timeout, transport)
 
 
 def available(url=DEFAULT_URL, timeout=0.4):
@@ -115,19 +146,23 @@ class Worker:
         self._busy = False
         self._lock = threading.Lock()
 
-    def submit(self, tokens):
-        toks = list(tokens)
+    def submit(self, items):
+        items = list(items)
         with self._lock:
             if self._busy:
                 return False
             self._busy = True
-        threading.Thread(target=self._run, args=(toks,), daemon=True).start()
+        threading.Thread(target=self._run, args=(items,), daemon=True).start()
         return True
 
-    def _run(self, tokens):
-        key = " ".join(tokens)
+    def _run(self, items):
+        typed = bool(items) and isinstance(items[0], (tuple, list))
+        key = render(items) if typed else " ".join(items)
         try:
-            text = translate(tokens, self.model, self.url, self.timeout, self.transport)
+            if typed:
+                text = translate_items(items, self.model, self.url, self.timeout, self.transport)
+            else:
+                text = translate(items, self.model, self.url, self.timeout, self.transport)
         except Exception:
             text = None
         with self._lock:

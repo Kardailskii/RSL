@@ -95,8 +95,7 @@ def main(argv=None):
     last_gloss = ""
     t_start = time.perf_counter()
 
-    words = []
-    letters = ""
+    stream = []
     last, last_raw, last_conf, last_kind, top5 = "", "", 0.0, "", ()
     last_time = 0.0
     pause_until = 0.0
@@ -104,20 +103,17 @@ def main(argv=None):
     fps = 0.0
 
     def phrase():
-        parts = list(words)
-        if letters:
-            parts.append(letters)
-        s = sentence.resolve(" ".join(parts))
+        s = sentence.phrase_text(stream)
         return s[0].upper() + s[1:] if s else ""
 
+    def gloss_items():
+        return sentence.clean_stream(stream)
+
     def gloss_tokens():
-        toks = list(words)
-        if letters:
-            toks.append(letters)
-        return toks
+        return [text for _kind, text in gloss_items()]
 
     def handle(seg):
-        nonlocal last, last_raw, last_conf, last_kind, top5, pause_until, words, letters, last_time, llm_due
+        nonlocal last, last_raw, last_conf, last_kind, top5, pause_until, stream, last_time, llm_due
         if not seg:
             return
         seg, reason = seg
@@ -146,13 +142,16 @@ def main(argv=None):
                     print(f"[letter] {label} — двойник {last_raw}, пропуск", flush=True)
                 return
         if kind == "word":
-            if letters:
-                words.append(letters)
-                letters = ""
-            if not words or words[-1].lower() != label.lower():
-                words = (words + [label])[-12:]
-        elif len(letters) < 24:
-            letters += AMBIG.get(label, label)
+            if not stream or stream[-1][0] != "word" or stream[-1][1].lower() != label.lower():
+                stream = (stream + [("word", label)])[-24:]
+        else:
+            run = 0
+            for k, _t in reversed(stream):
+                if k != "letter":
+                    break
+                run += 1
+            if run < 24:
+                stream = (stream + [("letter", AMBIG.get(label, label))])[-24:]
         last, last_raw, last_conf, last_kind, top5 = label, label, conf, kind, top
         last_time = now
         pause_until = now + (0.25 if kind == "letter" else args.pause)
@@ -184,7 +183,8 @@ def main(argv=None):
         if dt > 0:
             fps = 0.9 * fps + 0.1 * (1.0 / dt) if fps else 1.0 / dt
         if translator is not None:
-            cur = " ".join(gloss_tokens())
+            items = gloss_items()
+            cur = llm.render(items) if items else ""
             got = translator.poll()
             if got is not None:
                 key, text = got
@@ -195,7 +195,7 @@ def main(argv=None):
                 llm_due = now + args.llm_delay
             elif cur and llm_due and now >= llm_due:
                 llm_due = 0.0
-                translator.submit(cur.split())
+                translator.submit(items)
         if args.preview:
             draw(frame, phrase(), last, last_conf, last_kind, fps, top5,
                  llm_text=llm_text, llm_busy=bool(translator and translator.busy))
@@ -204,7 +204,7 @@ def main(argv=None):
             if key in (27, ord("q")):
                 break
             if key == ord("c"):
-                words, letters = [], ""
+                stream = []
                 last, last_raw, last_conf, last_kind, top5 = "", "", 0.0, "", ()
                 pause_until = 0.0
                 last_time = 0.0

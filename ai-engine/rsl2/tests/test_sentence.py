@@ -18,3 +18,19 @@ def test_polish_capital_and_dot():
 
 def test_polish_empty():
     assert sentence.polish("   ") == ""
+
+
+def test_clean_stream_drops_stray_letter():
+    items = [("word", "Утро"), ("letter", "Ф"), ("word", "добрый")]
+    assert sentence.clean_stream(items) == [("word", "Утро"), ("word", "добрый")]
+    assert sentence.phrase_text(items) == "Утро добрый"
+
+
+def test_clean_stream_joins_spelled_word():
+    items = [("word", "я"), ("letter", "д"), ("letter", "о"), ("letter", "м"), ("word", "идти")]
+    assert sentence.clean_stream(items) == [
+        ("word", "я"), ("spelled", "дом"), ("word", "идти")]
+
+
+def test_clean_stream_keeps_lone_letter():
+    assert sentence.clean_stream([("letter", "Л")]) == [("letter", "Л")]
