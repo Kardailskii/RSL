@@ -114,3 +114,57 @@ def blit_text(frame, text, center=None, size=48, color=(255, 255, 255)):
     roi = frame[y0:y1, x0:x1].astype(np.float32)
     frame[y0:y1, x0:x1] = (roi * (1.0 - alpha)
                            + sub[..., :3].astype(np.float32) * alpha).astype(np.uint8)
+
+
+HAND_CONN = ((0, 1), (1, 2), (2, 3), (3, 4), (0, 5), (5, 6), (6, 7), (7, 8),
+             (5, 9), (9, 10), (10, 11), (11, 12), (9, 13), (13, 14), (14, 15),
+             (15, 16), (13, 17), (17, 18), (18, 19), (19, 20), (0, 17))
+
+BODY_CONN = ((5, 6), (5, 7), (7, 9), (6, 8), (8, 10), (5, 11), (6, 12),
+             (11, 12), (11, 13), (13, 15), (12, 14), (14, 16))
+
+
+def draw_skeleton(frame, st, lm=None):
+    """Отладка: бокс человека, тело, кисти capture2 (L/R) и полнокадровая рука (ff)."""
+    h, w = frame.shape[:2]
+    box = st.get("box")
+    if box is not None:
+        cv2.rectangle(frame, (int(box[0]), int(box[1])),
+                      (int(box[2]), int(box[3])), (200, 200, 200), 1)
+
+    body = st.get("body")
+    if body is not None and st.get("body_present", 0.0) > 0.5:
+        for i in range(min(17, len(body))):
+            x, y = int(body[i][0]), int(body[i][1])
+            if 0 <= x < w and 0 <= y < h:
+                cv2.circle(frame, (x, y), 3, (210, 210, 210), -1)
+        for a, b in BODY_CONN:
+            if a < len(body) and b < len(body):
+                cv2.line(frame, (int(body[a][0]), int(body[a][1])),
+                         (int(body[b][0]), int(body[b][1])), (150, 150, 150), 1)
+
+    hands = st.get("hands")
+    present = st.get("present")
+    if hands is not None and present is not None:
+        for slot in range(min(2, len(hands))):
+            if present[slot] <= 0.5:
+                continue
+            col = (255, 140, 0) if slot == 0 else (0, 200, 255)
+            k = hands[slot]
+            for a, b in HAND_CONN:
+                cv2.line(frame, (int(k[a][0]), int(k[a][1])),
+                         (int(k[b][0]), int(k[b][1])), col, 2)
+            for i in range(len(k)):
+                cv2.circle(frame, (int(k[i][0]), int(k[i][1])), 2, col, -1)
+            cv2.putText(frame, "L" if slot == 0 else "R",
+                        (int(k[0][0]) + 6, int(k[0][1]) - 6),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.6, col, 2)
+
+    if lm is not None:
+        for a, b in HAND_CONN:
+            cv2.line(frame, (int(lm[a][0]), int(lm[a][1])),
+                     (int(lm[b][0]), int(lm[b][1])), (0, 255, 0), 1)
+        for i in range(len(lm)):
+            cv2.circle(frame, (int(lm[i][0]), int(lm[i][1])), 2, (0, 255, 0), -1)
+        cv2.putText(frame, "ff", (int(lm[0][0]) + 6, int(lm[0][1]) + 14),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (0, 255, 0), 1)

@@ -17,7 +17,7 @@ import numpy as np
 
 from rsl2 import hand_ff, llm, sentence
 from rsl2.segment import NULL, Segmenter, classify
-from rsl2.video import blit_text, open_camera
+from rsl2.video import blit_text, draw_skeleton, open_camera
 
 from rsl2.capture2 import PersonCapture
 from rsl2.letter_live import LetterLive
@@ -65,6 +65,8 @@ def main(argv=None):
     ap.add_argument("--letters", default="models/rsl2_letters.pt")
     ap.add_argument("--pause", type=float, default=0.6)
     ap.add_argument("--debug", action="store_true")
+    ap.add_argument("--skeleton", action=argparse.BooleanOptionalAction, default=False,
+                    help="рисовать скелет кистей/тела (отладка); клавиша b")
     ap.add_argument("--llm", action=argparse.BooleanOptionalAction, default=False,
                     help="переводить фразы через локальную Ollama")
     ap.add_argument("--llm-model", default=llm.DEFAULT_MODEL)
@@ -101,6 +103,7 @@ def main(argv=None):
     pause_until = 0.0
     t_prev = time.perf_counter()
     fps = 0.0
+    show_skel = bool(args.skeleton)
 
     def phrase():
         s = sentence.phrase_text(stream)
@@ -197,12 +200,16 @@ def main(argv=None):
                 llm_due = 0.0
                 translator.submit(items)
         if args.preview:
+            if show_skel:
+                draw_skeleton(frame, st, lm)
             draw(frame, phrase(), last, last_conf, last_kind, fps, top5,
                  llm_text=llm_text, llm_busy=bool(translator and translator.busy))
             cv2.imshow("RSL-2 unified", frame)
             key = cv2.waitKey(1) & 0xFF
             if key in (27, ord("q")):
                 break
+            if key == ord("b"):
+                show_skel = not show_skel
             if key == ord("c"):
                 stream = []
                 last, last_raw, last_conf, last_kind, top5 = "", "", 0.0, "", ()
