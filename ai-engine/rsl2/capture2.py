@@ -179,8 +179,10 @@ class PersonCapture:
         return best
 
     # ---------- руки ----------
-    def _hands_in(self, frame, box, off=(0, 0)):
+    def _hands_in(self, frame, box, off=None):
         x0, y0, x1, y1 = box
+        if off is None:
+            off = (x0, y0)
         crop = frame[y0:y1, x0:x1]
         if crop.size == 0:
             return []
