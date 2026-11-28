@@ -52,6 +52,8 @@ VARIANTS = {
     "a0r": {"z": "none", "face": False},
     "a0w": {"z": "none", "face": False},
     "a0f": {"z": "none", "face": False},
+    "a44d": {"z": "none", "face": False},
+    "a44e": {"z": "none", "face": False},
 }
 
 # Веса для слабых классов (из per-class a0r): друг/любить 0.20, остальные ниже 0.80.
