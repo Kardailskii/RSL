@@ -101,6 +101,7 @@ def main(argv=None):
     last, last_raw, last_conf, last_kind, top5 = "", "", 0.0, "", ()
     last_time = 0.0
     pause_until = 0.0
+    pend = ["", 0, 0.0]
     t_prev = time.perf_counter()
     fps = 0.0
     show_skel = bool(args.skeleton)
@@ -116,7 +117,7 @@ def main(argv=None):
         return [text for _kind, text in gloss_items()]
 
     def handle(seg):
-        nonlocal last, last_raw, last_conf, last_kind, top5, pause_until, stream, last_time, llm_due
+        nonlocal last, last_raw, last_conf, last_kind, top5, pause_until, stream, last_time, llm_due, pend
         if not seg:
             return
         seg, reason = seg
@@ -131,6 +132,23 @@ def main(argv=None):
                 print(f"[{kind}] отказ {label} {conf:.2f}", flush=True)
             return
         switching = kind == "letter" and label != last_raw
+        if kind == "letter":
+            if now - t_start < 1.2:
+                if args.debug:
+                    print(f"[letter] {label}: прогрев камеры, пропуск", flush=True)
+                return
+            if label == pend[0] and now - pend[2] < 1.5:
+                if now - pend[2] >= 0.18:
+                    pend[1] += 1
+            else:
+                pend = [label, 1, now]
+            pend[2] = now
+            if pend[1] < 3:
+                if args.debug:
+                    print(f"[letter] {label}: подтверждение {pend[1]}/3", flush=True)
+                return
+        else:
+            pend = ["", 0, 0.0]
         if now < pause_until and not switching:
             if args.debug:
                 print(f"[{kind}] пауза {label} {conf:.2f}", flush=True)
