@@ -3,6 +3,12 @@
 from rsl2.capture2 import PersonCapture
 
 
+class Stub:
+    prev_wrist = [None, None]
+    prev_t = [-10 ** 9, -10 ** 9]
+    frame_i = 0
+
+
 def hand(x, score=0.9):
     kpts = np.zeros((21, 3), np.float32)
     kpts[0] = (x, 300.0, 0.0)
@@ -11,21 +17,21 @@ def hand(x, score=0.9):
 
 
 def test_single_hand_slot_by_body_side():
-    xyz, world, present, score, ver, side = PersonCapture._pack(None, [hand(200.0)], 480.0)
+    xyz, world, present, score, ver, side = PersonCapture._pack(Stub(), [hand(200.0)], 480.0)
     assert present.tolist() == [1.0, 0.0]
     assert np.allclose(xyz[0][0], (200.0, 300.0, 0.0))
-    xyz, _, present, _, _, _ = PersonCapture._pack(None, [hand(700.0)], 480.0)
+    xyz, _, present, _, _, _ = PersonCapture._pack(Stub(), [hand(700.0)], 480.0)
     assert present.tolist() == [0.0, 1.0]
 
 
 def test_two_hands_sorted_by_x():
-    xyz, _, present, _, _, _ = PersonCapture._pack(None, [hand(700.0), hand(200.0)], 480.0)
+    xyz, _, present, _, _, _ = PersonCapture._pack(Stub(), [hand(700.0), hand(200.0)], 480.0)
     assert present.tolist() == [1.0, 1.0]
     assert xyz[0][0, 0] < xyz[1][0, 0]
 
 
 def test_empty_frame():
-    xyz, world, present, score, ver, side = PersonCapture._pack(None, [], 480.0)
+    xyz, world, present, score, ver, side = PersonCapture._pack(Stub(), [], 480.0)
     assert present.tolist() == [0.0, 0.0] and not xyz.any() and side == ["", ""]
 
 

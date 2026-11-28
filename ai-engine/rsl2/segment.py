@@ -192,9 +192,11 @@ def classify(seg, reason, width, height, rec, let, args, gate=None, pair=None):
 
     if near:
         return "word", w_top
-    if l_ok and (static or reason == "still") and len(feats) >= 6 and len(feats) <= 48 \
-            and (not w_ok or lres[0][1] >= wc - 0.05):
-        return "letter", lres[:5]
+    if l_ok and len(feats) >= 6 and len(feats) <= 48:
+        if static and (not w_ok or lres[0][1] >= wc - 0.05):
+            return "letter", lres[:5]
+        if reason == "still" and lres[0][1] >= wc + 0.20:
+            return "letter", lres[:5]
     if w_ok:
         return "word", w_top
     return "word", w_top

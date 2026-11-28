@@ -48,7 +48,7 @@ def draw(frame, phrase, last, conf, kind, fps, top5=(), llm_text="", llm_busy=Fa
 def main(argv=None):
     ap = argparse.ArgumentParser(description="RSL-2: буквы и слова одним потоком")
     ap.add_argument("source", default="0", help="0/1 — камера, иначе видеофайл")
-    ap.add_argument("--conf", type=float, default=0.50, help="порог слова")
+    ap.add_argument("--conf", type=float, default=0.55, help="порог слова")
     ap.add_argument("--letter-conf", type=float, default=0.35, help="порог буквы")
     ap.add_argument("--letter-gate", action=argparse.BooleanOptionalAction, default=False,
                     help="отсекать буквы моделью с классом «нет буквы»")

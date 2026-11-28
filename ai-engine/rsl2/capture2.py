@@ -84,6 +84,39 @@ def _inside(point, box, pad=0.0):
             and box[1] - pad * h <= y <= box[3] + pad * h)
 
 
+def assign_slots(hands, prev, frame_w, center_x):
+    """Раскладка кистей по слотам с памятью: руки не меняются местами при касании.
+
+    prev — [точка или None, точка или None] с прошлого кадра.
+    """
+    if not hands:
+        return []
+    if len(hands) == 1:
+        h = hands[0]
+        wrist = h["kpts"][0, :2]
+        best = None
+        for slot in range(2):
+            p = prev[slot] if prev else None
+            if p is None:
+                continue
+            d = float(np.linalg.norm(wrist - p))
+            if best is None or d < best[0]:
+                best = (d, slot)
+        if best is not None and best[0] < 0.25 * frame_w:
+            return [(best[1], h)]
+        return [(0 if float(wrist[0]) < center_x else 1, h)]
+    a, b = hands[0], hands[1]
+    wa, wb = a["kpts"][0, :2], b["kpts"][0, :2]
+    if prev and prev[0] is not None and prev[1] is not None:
+        direct = float(np.linalg.norm(wa - prev[0]) + np.linalg.norm(wb - prev[1]))
+        swap = float(np.linalg.norm(wb - prev[0]) + np.linalg.norm(wa - prev[1]))
+        if swap < direct:
+            a, b = b, a
+    else:
+        a, b = sorted(hands, key=lambda h: float(h["kpts"][0, 0]))
+    return [(0, a), (1, b)]
+
+
 class PersonCapture:
     """Один кадр -> главный человек + его руки + лицо."""
 
@@ -110,6 +143,8 @@ class PersonCapture:
                 num_faces=1,
                 min_face_detection_confidence=face_conf))
         self.prev_box = None
+        self.prev_wrist = [None, None]
+        self.prev_t = [-10 ** 9, -10 ** 9]
 
     # ---------- люди ----------
     def _people(self, frame):
@@ -188,20 +223,14 @@ class PersonCapture:
                 kept = [max(kept, key=lambda x: x["score"])]
         return kept
 
-    def _pack(self, hands, center_x):
+    def _pack(self, hands, center_x, frame_w=1280):
         xyz = np.zeros((2, HAND_POINTS, 3), np.float32)
         world = np.zeros((2, HAND_POINTS, 3), np.float32)
         present = np.zeros(2, np.float32)
         score = np.zeros(2, np.float32)
         ver = np.zeros(2, np.float32)
         side = ["", ""]
-        if len(hands) == 1:
-            # Слот по стороне тела, а не «первая свободная»: иначе одна и та же
-            # рука прыгает между 0 и 1 в зависимости от видимости второй.
-            slot = 0 if float(hands[0]["kpts"][0, 0]) < center_x else 1
-            order = [(slot, hands[0])]
-        else:
-            order = list(enumerate(sorted(hands, key=lambda h: float(h["kpts"][0, 0]))))
+        order = assign_slots(hands, self.prev_wrist, frame_w, center_x)
         for slot, h in order:
             xyz[slot] = h["kpts"]
             world[slot] = h["world"]
@@ -209,6 +238,12 @@ class PersonCapture:
             score[slot] = h["score"]
             ver[slot] = float(h.get("ver") or 0.0)
             side[slot] = h["side"]
+        for slot in range(2):
+            if present[slot] > 0.5:
+                self.prev_wrist[slot] = xyz[slot][0, :2].copy()
+                self.prev_t[slot] = self.frame_i
+            elif self.frame_i - self.prev_t[slot] > 30:
+                self.prev_wrist[slot] = None
         return xyz, world, present, score, ver, side
 
     # ---------- лицо ----------
@@ -253,6 +288,8 @@ class PersonCapture:
         self._person = None
         self._face_pts = None
         self.prev_box = None
+        self.prev_wrist = [None, None]
+        self.prev_t = [-10 ** 9, -10 ** 9]
 
     # ---------- кадр ----------
     def step(self, frame):
@@ -281,7 +318,7 @@ class PersonCapture:
             if len(hands) > 2:
                 hands = sorted(hands, key=lambda h: h["score"], reverse=True)[:2]
         center_x = float(body[0, 0]) if person is not None else fw / 2.0
-        xyz, world, present, score, ver, side = self._pack(hands, center_x)
+        xyz, world, present, score, ver, side = self._pack(hands, center_x, fw)
         face = self._face_pts if person is not None else None
         self.frame_i += 1
         return {
