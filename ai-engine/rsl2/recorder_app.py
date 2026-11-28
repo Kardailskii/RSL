@@ -7,12 +7,14 @@
 Клавиши:
   q / Esc — выход с сохранением
   s       — пропустить текущий жест
-  space   — пауза между повторами
+  space   — пауза между повторами; во время примера — пауза просмотра
+  d       — удалить последнюю запись и записать заново
 """
 
 import argparse
 import json
 import os
+import shutil
 import sys
 import time
 import zipfile
@@ -123,7 +125,10 @@ class Recorder:
         self.videos = os.path.join(args.out, "videos")
         os.makedirs(self.videos, exist_ok=True)
         self.session_path = os.path.join(args.out, "session.json")
+        self.started = datetime.now().isoformat(timespec="seconds")
         self.done = self._load_done()
+        self.history = []
+        self.note = ("", 0.0)
         self.paused = False
         self.quit = False
         self.skip_item = False
@@ -156,9 +161,44 @@ class Recorder:
             self.quit = True
         elif k == ord("s"):
             return "skip"
+        elif k == ord("d"):
+            return "undo"
         elif k == 32:
             self.paused = not self.paused
         return None
+
+    def delete_last(self):
+        """Удалить последнюю запись и вернуть её повтор в очередь."""
+        if self.history:
+            label, rep, path = self.history.pop()
+        else:
+            best = None
+            for lab, reps in self.done.items():
+                for r in reps:
+                    if best is None or (r, lab) > (best[1], best[0]):
+                        best = (lab, r)
+            if best is None:
+                return "нечего удалять"
+            label, rep = best
+            path = None
+            for ext in (".mp4", ".avi"):
+                p = os.path.join(self.videos, f"{label}_{rep:02d}{ext}")
+                if os.path.exists(p):
+                    path = p
+                    break
+        if path and os.path.exists(path):
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+        reps = [r for r in self.done.get(label, []) if r != rep]
+        if reps:
+            self.done[label] = reps
+        else:
+            self.done.pop(label, None)
+        self.save_session()
+        self.note = (f"удалён {label} #{rep}", time.time())
+        return self.note[0]
 
     def header(self, img, idx):
         img = put(img, f"{self.a.name}", (16, 12), 22, (160, 220, 255))
@@ -166,6 +206,8 @@ class Recorder:
                   (200, 200, 200), anchor="ra")
         if self.paused:
             img = put(img, "ПАУЗА (space)", (img.shape[1] // 2, 60), 30, (0, 220, 255), anchor="ma")
+        if self.note[0] and time.time() - self.note[1] < 2.5:
+            img = put(img, self.note[0], (img.shape[1] // 2, 104), 26, (90, 255, 140), anchor="ma")
         return img
 
     def play_demo(self, item, idx):
@@ -179,23 +221,36 @@ class Recorder:
         cap.release()
         if not frames:
             return
+        demo_paused = False
         for play in range(self.a.plays):
             for f in frames:
                 if self.quit:
                     return
-                if self.key() == "skip":
-                    self.skip_item = True
-                    return
-                canvas = np.zeros((720, 1280, 3), np.uint8)
-                canvas[:, :] = (18, 20, 26)
-                canvas[60:660] = fit(f, 1280, 600)
-                canvas = self.header(canvas, idx)
-                canvas = put(canvas, f"Пример {play + 1}/{self.a.plays}: {item['label']}",
-                             (640, 16), 34, (255, 255, 255), anchor="ma")
-                cv2.imshow(self.win, canvas)
-                if cv2.waitKey(int(1000 / 25)) & 0xFF in (27, ord("q")):
-                    self.quit = True
-                    return
+                shown = False
+                while not shown:
+                    canvas = np.zeros((720, 1280, 3), np.uint8)
+                    canvas[:, :] = (18, 20, 26)
+                    canvas[60:660] = fit(f, 1280, 600)
+                    canvas = self.header(canvas, idx)
+                    canvas = put(canvas, f"Пример {play + 1}/{self.a.plays}: {item['label']}",
+                                 (640, 16), 34, (255, 255, 255), anchor="ma")
+                    if demo_paused:
+                        canvas = put(canvas, "ПАУЗА ПРИМЕРА (space — дальше)",
+                                     (640, 622), 26, (0, 220, 255), anchor="ma")
+                    cv2.imshow(self.win, canvas)
+                    k = cv2.waitKey(40) & 0xFF
+                    if k in (27, ord("q")):
+                        self.quit = True
+                        return
+                    if k == ord("s"):
+                        self.skip_item = True
+                        return
+                    if k == ord("d"):
+                        self.delete_last()
+                    if k == 32:
+                        demo_paused = not demo_paused
+                    if not demo_paused:
+                        shown = True
 
     def countdown(self, idx):
         for n in (3, 2, 1):
@@ -259,6 +314,9 @@ class Recorder:
             return 2
         cv2.namedWindow(self.win, cv2.WINDOW_NORMAL)
         cv2.resizeWindow(self.win, 1280, 720)
+        saved = sum(len(v) for v in self.done.values())
+        if saved:
+            print(f"[i] продолжаю: уже записано повторов {saved}")
         try:
             for idx, item in enumerate(self.items):
                 if self.quit:
@@ -273,7 +331,9 @@ class Recorder:
                     continue
                 for rep in todo:
                     while self.paused and not self.quit:
-                        self.key()
+                        if self.key() == "undo":
+                            self.delete_last()
+                            continue
                         ok, frame = self.cap.read()
                         if ok:
                             img = np.zeros((720, 1280, 3), np.uint8)
@@ -290,6 +350,7 @@ class Recorder:
                     reps = sorted(set(reps + [rep]))
                     self.done[item["label"]] = reps
                     self.save_session()
+                    self.history.append((item["label"], rep, path))
                     time.sleep(0.4)
         finally:
             self.cap.release()
@@ -303,7 +364,9 @@ class Recorder:
             f.write(CONSENT.format(name=self.a.name, date=datetime.now().strftime("%d.%m.%Y")))
 
     def make_zip(self):
-        zpath = self.a.out.rstrip("\\/") + ".zip"
+        parent = os.path.dirname(os.path.abspath(self.a.out)) or "."
+        safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in self.a.name) or "signer"
+        zpath = os.path.join(parent, f"session_{datetime.now():%Y%m%d_%H%M}_{safe}.zip")
         with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
             for root, _dirs, files in os.walk(self.a.out):
                 for fn in files:
@@ -336,12 +399,17 @@ def main(argv=None):
     ap.add_argument("--camera", type=int, default=0)
     ap.add_argument("--width", type=int, default=1280)
     ap.add_argument("--height", type=int, default=720)
+    ap.add_argument("--fresh", action="store_true",
+                    help="начать заново: удалить прогресс и записи этого псевдонима")
     ap.add_argument("--check", action="store_true")
     args = ap.parse_args(argv)
     if args.check:
         return check(args.refs, args.mode)
+    safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in args.name) or "signer"
     if not args.out:
-        args.out = os.path.join("sessions", f"session_{datetime.now():%Y%m%d_%H%M}")
+        args.out = os.path.join("sessions", f"{safe}_{args.mode}")
+    if args.fresh and os.path.isdir(args.out):
+        shutil.rmtree(args.out, ignore_errors=True)
     os.makedirs(args.out, exist_ok=True)
     return Recorder(args).run()
 
