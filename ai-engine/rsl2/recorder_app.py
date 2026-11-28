@@ -164,7 +164,7 @@ def startup_dialog(args):
     tk.Radiobutton(root, text="1 — внешняя", variable=cam_var, value=1,
                    font=("Segoe UI", 11)).pack(anchor="w", padx=32)
 
-    tk.Label(root, text="Повторов на жест: 3. Показывайте жест немного по-разному.",
+    tk.Label(root, text=f"Повторов на жест: {args.reps}. Показывайте жест немного по-разному.",
              font=("Segoe UI", 10), fg="#444444").pack(anchor="w", padx=24, pady=(14, 2))
 
     # --- существующие сессии ---
