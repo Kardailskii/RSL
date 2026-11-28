@@ -272,7 +272,7 @@ def startup_dialog(args):
     tk.Button(row, text="Удалить выбранную", command=delete_selected,
               font=("Segoe UI", 10), fg="#b00020").pack(side="left")
     tk.Button(row, text="Обновить", command=refresh, font=("Segoe UI", 10)).pack(side="left", padx=8)
-    tk.Button(row, text="Перезаписать жесты…", command=redo_dialog,
+    tk.Button(row, text="Перезаписать жесты…", command=lambda: redo_dialog(),
               font=("Segoe UI", 10), fg="#8a4b00").pack(side="left")
 
     err = tk.Label(root, text="", fg="#b00020", font=("Segoe UI", 10))
