@@ -16,6 +16,9 @@ HAND_TASK = os.path.join(ROOT, "models", "hand_landmarker.task")
 _lm = None
 _prev = None
 _miss = 0
+_prev_pts = None
+_prev_area = 0.0
+_hold = 0
 
 
 def _landmarker():
@@ -33,9 +36,12 @@ def _landmarker():
 
 
 def reset():
-    global _prev, _miss
+    global _prev, _miss, _prev_pts, _prev_area, _hold
     _prev = None
     _miss = 0
+    _prev_pts = None
+    _prev_area = 0.0
+    _hold = 0
 
 
 def detect(frame, min_score=0.6, min_size=0.05):
@@ -45,7 +51,7 @@ def detect(frame, min_score=0.6, min_size=0.05):
     ближайшую к прошлому запястью, иначе — самую уверенную. Отбрасывает
     слабые и слишком маленькие «руки» (лицо, одежда).
     """
-    global _prev, _miss
+    global _prev, _miss, _prev_pts, _prev_area, _hold
     rgb = cv2.cvtColor(frame, cv2.COLOR_BGR2RGB)
     img = mp.Image(image_format=mp.ImageFormat.SRGB, data=np.ascontiguousarray(rgb))
     res = _landmarker().detect(img)
@@ -81,5 +87,14 @@ def detect(frame, min_score=0.6, min_size=0.05):
         return None
     _miss = 0
     pts = min(cands, key=lambda c: (c[0], c[1]))[2]
+    area = float((pts[:, 0].max() - pts[:, 0].min()) * (pts[:, 1].max() - pts[:, 1].min()))
+    dist = float(np.hypot(*(pts[0, :2] - _prev))) if _prev is not None else 1e9
+    if (_prev_pts is not None and _prev_area > 0 and area < 0.55 * _prev_area
+            and dist < 0.10 * w and _hold < 4):
+        _hold += 1
+        return _prev_pts.copy()
+    _hold = 0
     _prev = pts[0, :2].copy()
+    _prev_pts = pts.copy()
+    _prev_area = area
     return pts

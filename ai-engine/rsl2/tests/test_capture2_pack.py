@@ -6,6 +6,10 @@ from rsl2.capture2 import PersonCapture
 class Stub:
     prev_wrist = [None, None]
     prev_t = [-10 ** 9, -10 ** 9]
+    prev_area = [None, None]
+    prev_pts = [None, None]
+    prev_world = [None, None]
+    hold = [0, 0]
     frame_i = 0
 
 

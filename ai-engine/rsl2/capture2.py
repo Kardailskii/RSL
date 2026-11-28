@@ -117,6 +117,12 @@ def assign_slots(hands, prev, frame_w, center_x):
     return [(0, a), (1, b)]
 
 
+def _box_area(kpts):
+    x0, y0 = float(kpts[:, 0].min()), float(kpts[:, 1].min())
+    x1, y1 = float(kpts[:, 0].max()), float(kpts[:, 1].max())
+    return max(1.0, (x1 - x0) * (y1 - y0))
+
+
 class PersonCapture:
     """Один кадр -> главный человек + его руки + лицо."""
 
@@ -145,6 +151,10 @@ class PersonCapture:
         self.prev_box = None
         self.prev_wrist = [None, None]
         self.prev_t = [-10 ** 9, -10 ** 9]
+        self.prev_area = [None, None]
+        self.prev_pts = [None, None]
+        self.prev_world = [None, None]
+        self.hold = [0, 0]
 
     # ---------- люди ----------
     def _people(self, frame):
@@ -234,8 +244,24 @@ class PersonCapture:
         side = ["", ""]
         order = assign_slots(hands, self.prev_wrist, frame_w, center_x)
         for slot, h in order:
-            xyz[slot] = h["kpts"]
-            world[slot] = h["world"]
+            k = h["kpts"]
+            area = _box_area(k)
+            prev_a = self.prev_area[slot]
+            prev_p = self.prev_pts[slot]
+            if (prev_p is not None and prev_a and area < 0.55 * prev_a
+                    and self.hold[slot] < 4
+                    and float(np.linalg.norm(k[0, :2] - prev_p[0, :2])) < 0.12 * frame_w):
+                k = prev_p
+                wld = self.prev_world[slot] if self.prev_world[slot] is not None else h["world"]
+                self.hold[slot] += 1
+            else:
+                wld = h["world"]
+                self.hold[slot] = 0
+                self.prev_area[slot] = area
+                self.prev_pts[slot] = k.copy()
+                self.prev_world[slot] = wld.copy()
+            xyz[slot] = k
+            world[slot] = wld
             present[slot] = 1.0
             score[slot] = h["score"]
             ver[slot] = float(h.get("ver") or 0.0)
@@ -292,6 +318,10 @@ class PersonCapture:
         self.prev_box = None
         self.prev_wrist = [None, None]
         self.prev_t = [-10 ** 9, -10 ** 9]
+        self.prev_area = [None, None]
+        self.prev_pts = [None, None]
+        self.prev_world = [None, None]
+        self.hold = [0, 0]
 
     # ---------- кадр ----------
     def step(self, frame):
