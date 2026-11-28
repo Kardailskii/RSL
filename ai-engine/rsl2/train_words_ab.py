@@ -25,7 +25,8 @@ import torch.nn as nn
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
-import pose_tokens as pt  # noqa: E402
+import pose_tokens as pt
+from rsl2 import body_rel  # noqa: E402
 from multi_task_model import UnifiedPoseModel  # noqa: E402
 
 DATA = os.path.join(ROOT, "data", "slovo_words_v4")
@@ -39,6 +40,7 @@ VARIANTS = {
     "a0": {"z": "none", "face": False},
     "a1": {"z": "image", "face": False},
     "a2": {"z": "world", "face": False},
+    "a44z": {"z": "zone", "face": False},
     "a3": {"z": "world", "face": True},
     "a44": {"z": "none", "face": False},
     "a44s": {"z": "none", "face": False},
@@ -100,6 +102,10 @@ def precompute(clip):
                         zi[i, s] = a
                     if b is not None:
                         zw[i, s] = b
+    zf = np.zeros((t, 2, body_rel.FEAT_PER_HAND), np.float32)
+    for i in range(t):
+        zf[i] = body_rel.zone_features(clip["hands"][i], clip["present"][i],
+                                       clip["body"][i], clip["body_present"][i], w, h)
     bf = np.zeros((t, pt.BODY_FEAT_DIM), np.float32)
     bm = np.zeros(t, np.float32)
     for i in range(t):
@@ -109,7 +115,7 @@ def precompute(clip):
                 bf[i] = f
                 bm[i] = 1.0
     return {"hf": hf, "hm": hm, "zi": zi, "zw": zw,
-            "bf": bf, "bm": bm, "face": clip["face"], "face_mask": clip["face_mask"],
+            "zf": zf, "bf": bf, "bm": bm, "face": clip["face"], "face_mask": clip["face_mask"],
             "label": clip["label"], "split": clip["split"], "T": t}
 
 
@@ -185,7 +191,11 @@ def evaluate(model, items, labels, z_mode, use_face, device, batch=32):
 
 def run_variant(name, items, labels, args, device):
     cfg = VARIANTS[name]
-    pt.HAND_FEAT_DIM = BASE_HAND if cfg["z"] == "none" else BASE_HAND + Z_DIM
+    if cfg["z"] == "zone":
+        items = [dict(it, hf=np.concatenate([it["hf"], it["zf"]], axis=2)) for it in items]
+        pt.HAND_FEAT_DIM = BASE_HAND + body_rel.FEAT_PER_HAND
+    else:
+        pt.HAND_FEAT_DIM = BASE_HAND if cfg["z"] == "none" else BASE_HAND + Z_DIM
     model = UnifiedPoseModel(len(labels), 33, d_model=192, layers=4, heads=4,
                              dropout=0.3, max_frames=FRAMES, body_coef_word=0.5,
                              body_coef_letter=1.0, face_coef=1.0).to(device)

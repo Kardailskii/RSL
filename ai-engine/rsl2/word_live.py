@@ -12,6 +12,7 @@ import numpy as np
 import torch
 
 import pose_tokens as pt
+from rsl2 import body_rel
 from multi_task_model import UnifiedPoseModel
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -28,7 +29,7 @@ class WordLive:
         self.frames = int(window or cfg.get("frames", 128))
         self.use_face = bool(cfg.get("face", True))
         self.z_mode = str(cfg.get("z", "none"))
-        pt.HAND_FEAT_DIM = 48 if self.z_mode == "none" else 69
+        pt.HAND_FEAT_DIM = 60 if self.z_mode == "zone" else (48 if self.z_mode == "none" else 69)
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         model_cfg = dict(d_model=192, layers=4, heads=4, dropout=0.3,
                          max_frames=self.frames, body_coef_word=0.5,
@@ -70,7 +71,10 @@ class WordLive:
         return (world[:, 2] / palm).astype(np.float32)
 
     def _features(self, st, width, height):
-        dim = 48 if self.z_mode == "none" else 69
+        dim = 60 if self.z_mode == "zone" else (48 if self.z_mode == "none" else 69)
+        zb_all = (body_rel.zone_features(st["hands"], st["present"], st["body"],
+                                          st["body_present"], width, height)
+                  if self.z_mode == "zone" else None)
         hf = np.zeros((2, dim), np.float32)
         hm = np.zeros(2, np.float32)
         for s in range(2):
@@ -78,7 +82,9 @@ class WordLive:
                 f = pt.hand_features(st["hands"][s], width, height)
                 if f[47] > 0.5:
                     f = f[:48]
-                    if self.z_mode != "none":
+                    if self.z_mode == "zone":
+                        f = np.concatenate([f, zb_all[s]])
+                    elif self.z_mode != "none":
                         zb = self._z_block(st["hands"][s], st["world"][s])
                         if zb is None:
                             continue
