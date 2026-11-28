@@ -47,8 +47,12 @@ def main():
         shutil.copy2(readme, os.path.join(OUT, "README.txt"))
     zpath = os.path.join(ROOT, "dist", "RSLRecorder.zip")
     with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
-        for root, _dirs, files in os.walk(OUT):
+        for root, dirs, files in os.walk(OUT):
+            if "sessions" in dirs:
+                dirs.remove("sessions")
             for fn in files:
+                if fn.lower().endswith(".zip"):
+                    continue
                 p = os.path.join(root, fn)
                 z.write(p, os.path.join("RSLRecorder", os.path.relpath(p, OUT)))
     print("готово:", zpath, round(os.path.getsize(zpath) / 1e6, 1), "МБ")
