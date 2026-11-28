@@ -411,13 +411,13 @@ class Recorder:
         w, h = 1280, 720
         while True:
             img = np.full((h, w, 3), 26, np.uint8)
-            put(img, "Перед началом", (w // 2, 56), 40, (235, 235, 235), anchor="mm")
+            img = put(img, "Перед началом", (w // 2, 56), 40, (235, 235, 235), anchor="mm")
             y = 120
             for line in HELP_LINES:
-                put(img, line, (70, y), 25, (212, 212, 212))
+                img = put(img, line, (70, y), 25, (212, 212, 212))
                 y += 42
-            put(img, "space / Enter — начать,  q — выход",
-                (w // 2, h - 36), 28, (150, 225, 255), anchor="mm")
+            img = put(img, "space / Enter — начать,  q — выход",
+                      (w // 2, h - 36), 28, (150, 225, 255), anchor="mm")
             cv2.imshow(self.win, img)
             k = cv2.waitKey(30) & 0xFF
             if k in (13, 32):
