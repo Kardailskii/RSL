@@ -39,11 +39,16 @@ def polish(text):
 def clean_stream(items):
     """Поток (вид, текст) → чистые токены: одиночные буквы-шум выбрасываются,
     серия из 2+ букв склеивается в слово, показанное дактилем."""
-    items = [(str(k), str(t)) for k, t in items if t]
+    items = [(str(k), str(t)) for k, t in items if t or k == "sep"]
     has_words = any(k == "word" for k, _ in items)
     out = []
     run = []
     for kind, text in items:
+        if kind == "sep":
+            if run:
+                out.append(("spelled", "".join(run)))
+                run = []
+            continue
         if kind == "letter":
             run.append(text)
             continue

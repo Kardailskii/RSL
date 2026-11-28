@@ -34,3 +34,9 @@ def test_clean_stream_joins_spelled_word():
 
 def test_clean_stream_keeps_lone_letter():
     assert sentence.clean_stream([("letter", "Л")]) == [("letter", "Л")]
+
+
+def test_sep_splits_spelled_groups():
+    out = sentence.clean_stream([("letter", "д"), ("letter", "о"), ("sep", ""),
+                                 ("letter", "м"), ("letter", "а")])
+    assert out == [("spelled", "до"), ("spelled", "ма")], out

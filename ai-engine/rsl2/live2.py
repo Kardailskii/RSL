@@ -136,6 +136,8 @@ def main(argv=None):
                 print(f"[{kind}] пауза {label} {conf:.2f}", flush=True)
             return
         if kind == "letter":
+            if last_kind == "letter" and now - last_time > 2.0:
+                stream = (stream + [("sep", "")])[-24:]
             if label == last_raw and now - last_time < 2.0:
                 if args.debug:
                     print(f"[letter] повтор {label} — пропуск", flush=True)

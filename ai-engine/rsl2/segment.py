@@ -178,12 +178,13 @@ def classify(seg, reason, width, height, rec, let, args, gate=None, pair=None):
     margin = lres[0][1] - (lres[1][1] if len(lres) > 1 else 0.0) if lres else 0.0
     l_ok = bool(lres) and lres[0][1] >= args.letter_conf and margin >= 0.12
 
-    if pair is not None and lres and not near:
+    if pair is not None and not near and 6 <= len(feats) <= 48:
+        base_top = lres[0][0] if lres else ""
         pair_sum = sum(p for lab, p in lres[:2] if lab in ("Ш", "Щ"))
-        if pair_sum >= 0.55:
+        if base_top in ("Ш", "Щ", "Ц") or pair_sum >= 0.55:
             pseq = [pair.features(f["lm"], width, height) for f in seg if f["lm"] is not None]
             pr = pair.predict_raw(pseq) if pseq else []
-            if pr and pr[0][0] == "Ш/Щ" and pr[0][1] >= 0.70:
+            if pr and pr[0][0] == "Ш/Щ" and pr[0][1] >= 0.75:
                 return "letter", [pr[0]]
 
     if getattr(args, "debug", False):
