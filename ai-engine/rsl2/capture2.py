@@ -169,6 +169,12 @@ class PersonCapture:
                 world = np.array([[lm.x, lm.y, lm.z] for lm in res.hand_world_landmarks[i]],
                                  np.float32)
             out.append({"kpts": pts, "world": world, "side": side, "score": score})
+        if out:
+            from rsl2.hand_check import get_verifier
+            ver = get_verifier(0.12)
+            if ver.net is not None:
+                for h in out:
+                    h["ver"] = ver.prob(frame, h["kpts"])
         return out
 
     def _filter_hands(self, hands, box):
@@ -187,6 +193,7 @@ class PersonCapture:
         world = np.zeros((2, HAND_POINTS, 3), np.float32)
         present = np.zeros(2, np.float32)
         score = np.zeros(2, np.float32)
+        ver = np.zeros(2, np.float32)
         side = ["", ""]
         if len(hands) == 1:
             # Слот по стороне тела, а не «первая свободная»: иначе одна и та же
@@ -200,8 +207,9 @@ class PersonCapture:
             world[slot] = h["world"]
             present[slot] = 1.0
             score[slot] = h["score"]
+            ver[slot] = float(h.get("ver") or 0.0)
             side[slot] = h["side"]
-        return xyz, world, present, score, side
+        return xyz, world, present, score, ver, side
 
     # ---------- лицо ----------
     def _head_box(self, person, frame_w, frame_h):
@@ -273,7 +281,7 @@ class PersonCapture:
             if len(hands) > 2:
                 hands = sorted(hands, key=lambda h: h["score"], reverse=True)[:2]
         center_x = float(body[0, 0]) if person is not None else fw / 2.0
-        xyz, world, present, score, side = self._pack(hands, center_x)
+        xyz, world, present, score, ver, side = self._pack(hands, center_x)
         face = self._face_pts if person is not None else None
         self.frame_i += 1
         return {
@@ -284,6 +292,7 @@ class PersonCapture:
             "world": world,
             "present": present,
             "score": score,
+            "ver": ver,
             "side": side,
             "face": face,
             "face_present": np.float32(face is not None),

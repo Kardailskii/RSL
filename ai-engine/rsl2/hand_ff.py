@@ -50,4 +50,7 @@ def detect(frame, min_score=0.6, min_size=0.05):
         return None
     if (pts[:, 1].max() - pts[:, 1].min()) < min_size * h:
         return None
+    from rsl2.hand_check import get_verifier
+    if not get_verifier(0.12).ok(frame, pts):
+        return None
     return pts

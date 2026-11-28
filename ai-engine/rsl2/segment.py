@@ -127,11 +127,29 @@ def _near_face(feats, thr=0.45):
     return False
 
 
+def _hand_quality(seg):
+    """Максимум P(рука) по кадрам сегмента: у лица стабильно низкий, у руки есть высокие."""
+    vals = []
+    for f in seg:
+        st = f["st"]
+        ver = st.get("ver")
+        present = st.get("present")
+        if ver is None or present is None:
+            return None
+        for s in range(2):
+            if present[s] > 0.5:
+                vals.append(float(ver[s]))
+    return max(vals) if vals else 0.0
+
+
 def classify(seg, reason, width, height, rec, let, args, gate=None, pair=None):
     sts = [f["st"] for f in seg]
     feats = [rec._features(st, width, height) for st in sts]
     hand_cov = float(np.mean([f.get("lm") is not None for f in seg]))
     if hand_cov < 0.5:
+        return "none", []
+    quality = _hand_quality(seg)
+    if quality is not None and quality < 0.12:
         return "none", []
     idx = np.linspace(0, len(feats) - 1, rec.frames).round().astype(int)
     rec.buf = [feats[i] for i in idx]
