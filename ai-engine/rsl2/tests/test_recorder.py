@@ -25,7 +25,8 @@ def test_delete_last_recorded():
         r.history.append(("а", 1, path))
         r.save_session()
         msg = r.delete_last()
-        assert "удалён" in msg and "а" in msg
+        assert "удал" in msg.lower() and "а" in msg
+        assert r.jump_to == 0
         assert not os.path.exists(path)
         assert r.done.get("а") in (None, [])
         data = json.load(open(r.session_path, encoding="utf-8"))
@@ -44,7 +45,8 @@ def test_delete_last_after_restart():
         r2 = Recorder(ns)
         assert r2.done == {"б": [1]}
         msg = r2.delete_last()
-        assert "удалён" in msg
+        assert "удал" in msg.lower()
+        assert r2.jump_to == 1
         assert not os.path.exists(path)
         assert r2.done.get("б") in (None, [])
 

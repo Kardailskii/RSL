@@ -113,15 +113,107 @@ def make_writer(path_base, fps, size):
     return None, None
 
 
+HELP_LINES = (
+    "Как записывать",
+    "",
+    "1. Покажите жест 3 раза немного по-разному:",
+    "   разный темп, высота рук и амплитуда.",
+    "2. Держите жест 1-1.5 секунды, затем опустите руки.",
+    "3. Смотрите пример: space — пауза, чтобы разглядеть.",
+    "",
+    "Клавиши:",
+    "  space — пауза между повторами / пауза примера",
+    "  d     — удалить последнюю запись и вернуться к ней",
+    "  s     — пропустить жест",
+    "  q/Esc — выход с сохранением",
+    "",
+    "Нажмите space или Enter, чтобы начать.",
+)
+
+
+def startup_dialog(args):
+    """Окно настройки: имя, что записываем, камера."""
+    try:
+        import tkinter as tk
+    except Exception:
+        return None
+
+    root = tk.Tk()
+    root.title("RSL Recorder — настройка")
+    root.geometry("560x520")
+    root.resizable(False, False)
+    result = {}
+
+    tk.Label(root, text="Запись жестов РЖЯ", font=("Segoe UI", 18, "bold")).pack(pady=(16, 4))
+    tk.Label(root, text="Имя (псевдоним):", font=("Segoe UI", 11)).pack(anchor="w", padx=24, pady=(12, 2))
+    name_var = tk.StringVar(value="" if args.name == "signer" else args.name)
+    tk.Entry(root, textvariable=name_var, font=("Segoe UI", 12), width=32).pack(anchor="w", padx=24)
+
+    tk.Label(root, text="Что записываем:", font=("Segoe UI", 11)).pack(anchor="w", padx=24, pady=(14, 2))
+    words_var = tk.BooleanVar(value=args.mode in ("words", "all"))
+    letters_var = tk.BooleanVar(value=args.mode in ("letters", "all"))
+    tk.Checkbutton(root, text="СЛОВА", variable=words_var,
+                   font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=32)
+    tk.Checkbutton(root, text="БУКВЫ", variable=letters_var,
+                   font=("Segoe UI", 12, "bold")).pack(anchor="w", padx=32)
+
+    tk.Label(root, text="Камера:", font=("Segoe UI", 11)).pack(anchor="w", padx=24, pady=(14, 2))
+    cam_var = tk.IntVar(value=int(args.camera))
+    tk.Radiobutton(root, text="0 — встроенная", variable=cam_var, value=0,
+                   font=("Segoe UI", 11)).pack(anchor="w", padx=32)
+    tk.Radiobutton(root, text="1 — внешняя", variable=cam_var, value=1,
+                   font=("Segoe UI", 11)).pack(anchor="w", padx=32)
+
+    tk.Label(root, text="Повторов на жест: 3. Показывайте жест немного по-разному.",
+             font=("Segoe UI", 10), fg="#444444").pack(anchor="w", padx=24, pady=(14, 2))
+
+    err = tk.Label(root, text="", fg="#b00020", font=("Segoe UI", 10))
+    err.pack(anchor="w", padx=24)
+
+    def start():
+        name = name_var.get().strip()
+        words, letters = bool(words_var.get()), bool(letters_var.get())
+        if not name:
+            err.config(text="Введите имя (псевдоним).")
+            return
+        if not (words or letters):
+            err.config(text="Выберите хотя бы одно: СЛОВА или БУКВЫ.")
+            return
+        if words and letters:
+            mode = "all"
+        elif words:
+            mode = "words"
+        else:
+            mode = "letters"
+        result.update(name=name, mode=mode, camera=int(cam_var.get()))
+        root.destroy()
+
+    def cancel():
+        result.clear()
+        root.destroy()
+
+    tk.Button(root, text="Начать запись", command=start, font=("Segoe UI", 12, "bold"),
+              bg="#2e7d32", fg="white", width=20, height=2).pack(pady=(16, 6))
+    tk.Button(root, text="Отмена", command=cancel, font=("Segoe UI", 10)).pack()
+    root.protocol("WM_DELETE_WINDOW", cancel)
+    root.mainloop()
+    return result or None
+
+
 class Recorder:
     def __init__(self, args):
         self.a = args
         self.win = "RSL Recorder"
         self.items = []
+        self.kind_of = {}
         if args.mode in ("words", "all"):
-            self.items += list_refs(args.refs, "words")
+            for it in list_refs(args.refs, "words"):
+                self.items.append(it)
+                self.kind_of[it["label"]] = "слово"
         if args.mode in ("letters", "all"):
-            self.items += list_refs(args.refs, "letters")
+            for it in list_refs(args.refs, "letters"):
+                self.items.append(it)
+                self.kind_of[it["label"]] = "буква"
         self.videos = os.path.join(args.out, "videos")
         os.makedirs(self.videos, exist_ok=True)
         self.session_path = os.path.join(args.out, "session.json")
@@ -132,6 +224,7 @@ class Recorder:
         self.paused = False
         self.quit = False
         self.skip_item = False
+        self.jump_to = None
 
     def _load_done(self):
         if not os.path.exists(self.session_path):
@@ -197,7 +290,12 @@ class Recorder:
         else:
             self.done.pop(label, None)
         self.save_session()
-        self.note = (f"удалён {label} #{rep}", time.time())
+        kind = self.kind_of.get(label, "жест")
+        self.note = (f"удалена запись: {kind} {label.upper()}", time.time())
+        for i, it in enumerate(self.items):
+            if it["label"] == label:
+                self.jump_to = i
+                break
         return self.note[0]
 
     def header(self, img, idx):
@@ -306,6 +404,28 @@ class Recorder:
             return None
         return path
 
+    def show_help(self):
+        """Инструкция по клавишам перед началом записи."""
+        if getattr(self.a, "no_gui", False):
+            return True
+        w, h = 1280, 720
+        while True:
+            img = np.full((h, w, 3), 26, np.uint8)
+            put(img, "Перед началом", (w // 2, 56), 40, (235, 235, 235), anchor="mm")
+            y = 120
+            for line in HELP_LINES:
+                put(img, line, (70, y), 25, (212, 212, 212))
+                y += 42
+            put(img, "space / Enter — начать,  q — выход",
+                (w // 2, h - 36), 28, (150, 225, 255), anchor="mm")
+            cv2.imshow(self.win, img)
+            k = cv2.waitKey(30) & 0xFF
+            if k in (13, 32):
+                return True
+            if k in (27, ord("q")):
+                self.quit = True
+                return False
+
     def run(self):
         self.started = datetime.now().isoformat(timespec="seconds")
         self.cap = open_camera(self.a.camera, self.a.width, self.a.height)
@@ -318,22 +438,32 @@ class Recorder:
         if saved:
             print(f"[i] продолжаю: уже записано повторов {saved}")
         try:
-            for idx, item in enumerate(self.items):
-                if self.quit:
-                    break
+            if not self.show_help():
+                return 0
+            idx = 0
+            while idx < len(self.items) and not self.quit:
+                item = self.items[idx]
                 reps = self.done.get(item["label"], [])
                 todo = [r for r in range(1, self.a.reps + 1) if r not in reps]
                 if not todo:
+                    idx += 1
                     continue
                 self.skip_item = False
                 self.play_demo(item, idx)
-                if self.quit or self.skip_item:
+                if self.jump_to is not None:
+                    idx = self.jump_to
+                    self.jump_to = None
                     continue
+                if self.quit or self.skip_item:
+                    idx += 1
+                    continue
+                jumped = False
                 for rep in todo:
                     while self.paused and not self.quit:
                         if self.key() == "undo":
                             self.delete_last()
-                            continue
+                            jumped = True
+                            break
                         ok, frame = self.cap.read()
                         if ok:
                             img = np.zeros((720, 1280, 3), np.uint8)
@@ -341,6 +471,8 @@ class Recorder:
                             img = self.header(img, idx)
                             cv2.imshow(self.win, img)
                             cv2.waitKey(1)
+                    if jumped or self.jump_to is not None:
+                        break
                     self.countdown(idx)
                     if self.quit:
                         break
@@ -352,6 +484,11 @@ class Recorder:
                     self.save_session()
                     self.history.append((item["label"], rep, path))
                     time.sleep(0.4)
+                if self.jump_to is not None:
+                    idx = self.jump_to
+                    self.jump_to = None
+                else:
+                    idx += 1
         finally:
             self.cap.release()
             cv2.destroyAllWindows()
@@ -394,7 +531,7 @@ def main(argv=None):
     ap.add_argument("--name", default="signer")
     ap.add_argument("--mode", default="all", choices=("words", "letters", "all"))
     ap.add_argument("--reps", type=int, default=3)
-    ap.add_argument("--plays", type=int, default=2)
+    ap.add_argument("--plays", type=int, default=3)
     ap.add_argument("--seconds", type=float, default=3.0)
     ap.add_argument("--camera", type=int, default=0)
     ap.add_argument("--width", type=int, default=1280)
@@ -402,9 +539,18 @@ def main(argv=None):
     ap.add_argument("--fresh", action="store_true",
                     help="начать заново: удалить прогресс и записи этого псевдонима")
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--no-gui", action="store_true",
+                    help="не показывать стартовое окно (имя и режим берутся из аргументов)")
     args = ap.parse_args(argv)
     if args.check:
         return check(args.refs, args.mode)
+    if not args.no_gui:
+        picked = startup_dialog(args)
+        if picked is None:
+            return 0
+        args.name = picked["name"]
+        args.mode = picked["mode"]
+        args.camera = int(picked["camera"])
     safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in args.name) or "signer"
     if not args.out:
         args.out = os.path.join("sessions", f"{safe}_{args.mode}")
