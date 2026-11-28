@@ -41,6 +41,7 @@ VARIANTS = {
     "a1": {"z": "image", "face": False},
     "a2": {"z": "world", "face": False},
     "a44z": {"z": "zone", "face": False},
+    "a44w": {"z": "win", "face": False},
     "a3": {"z": "world", "face": True},
     "a44": {"z": "none", "face": False},
     "a44s": {"z": "none", "face": False},
@@ -146,6 +147,9 @@ class ClipDataset(torch.utils.data.Dataset):
             rng2 = np.random.default_rng()
             hf[..., :42] += rng2.normal(0.0, 0.012, hf[..., :42].shape).astype(np.float32)
             hf[..., :42] *= rng2.uniform(0.94, 1.06)
+        if self.z_mode == "win":
+            agg = body_rel.aggregate(it["zf"][idx])
+            hf = np.concatenate([hf, np.tile(agg[None], (FRAMES, 1, 1))], axis=-1)
         if self.z_mode == "image":
             hf = np.concatenate([hf, it["zi"][idx]], axis=-1)
         elif self.z_mode == "world":
@@ -191,7 +195,9 @@ def evaluate(model, items, labels, z_mode, use_face, device, batch=32):
 
 def run_variant(name, items, labels, args, device):
     cfg = VARIANTS[name]
-    if cfg["z"] == "zone":
+    if cfg["z"] == "win":
+        pt.HAND_FEAT_DIM = BASE_HAND + 6
+    elif cfg["z"] == "zone":
         items = [dict(it, hf=np.concatenate([it["hf"], it["zf"]], axis=2)) for it in items]
         pt.HAND_FEAT_DIM = BASE_HAND + body_rel.FEAT_PER_HAND
     else:

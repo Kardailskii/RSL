@@ -29,7 +29,8 @@ class WordLive:
         self.frames = int(window or cfg.get("frames", 128))
         self.use_face = bool(cfg.get("face", True))
         self.z_mode = str(cfg.get("z", "none"))
-        pt.HAND_FEAT_DIM = 60 if self.z_mode == "zone" else (48 if self.z_mode == "none" else 69)
+        pt.HAND_FEAT_DIM = (54 if self.z_mode == "win" else 60 if self.z_mode == "zone"
+                            else 48 if self.z_mode == "none" else 69)
         self.device = device or ("cuda" if torch.cuda.is_available() else "cpu")
         model_cfg = dict(d_model=192, layers=4, heads=4, dropout=0.3,
                          max_frames=self.frames, body_coef_word=0.5,
@@ -49,12 +50,14 @@ class WordLive:
         self.min_hand_ratio = float(min_hand_ratio)
         self.min_motion = float(min_motion)
         self.buf = []
+        self.zones = []
         self.hist = []
         self.ema = None
         self.frame_i = 0
 
     def reset(self):
         self.buf = []
+        self.zones = []
         self.hist = []
         self.ema = None
         self.frame_i = 0
@@ -71,10 +74,12 @@ class WordLive:
         return (world[:, 2] / palm).astype(np.float32)
 
     def _features(self, st, width, height):
-        dim = 60 if self.z_mode == "zone" else (48 if self.z_mode == "none" else 69)
+        dim = (54 if self.z_mode == "win" else 60 if self.z_mode == "zone"
+               else 48 if self.z_mode == "none" else 69)
         zb_all = (body_rel.zone_features(st["hands"], st["present"], st["body"],
                                           st["body_present"], width, height)
-                  if self.z_mode == "zone" else None)
+                  if self.z_mode in ("zone", "win") else None)
+        self._last_zone = zb_all
         hf = np.zeros((2, dim), np.float32)
         hm = np.zeros(2, np.float32)
         for s in range(2):
@@ -84,6 +89,8 @@ class WordLive:
                     f = f[:48]
                     if self.z_mode == "zone":
                         f = np.concatenate([f, zb_all[s]])
+                    elif self.z_mode == "win":
+                        f = np.concatenate([f, np.zeros(6, np.float32)])
                     elif self.z_mode != "none":
                         zb = self._z_block(st["hands"][s], st["world"][s])
                         if zb is None:
@@ -111,6 +118,14 @@ class WordLive:
 
     def _infer(self):
         seq = self.buf
+        if self.z_mode == "win" and self.zones:
+            agg = body_rel.aggregate(np.asarray(self.zones, np.float32))
+            fixed = []
+            for a in seq[::-1][:len(self.zones)][::-1]:
+                hf = a[0].copy()
+                hf[:, 48:54] = agg
+                fixed.append((hf, a[1], a[2], a[3], a[4], a[5]))
+            seq = fixed + seq[len(fixed):]
         if len(seq) < self.frames:
             fill = self.frames - len(seq)
             if self.pad == "end":
@@ -154,6 +169,10 @@ class WordLive:
     def update_frame(self, st, width, height):
         self.frame_i += 1
         self.buf.append(self._features(st, width, height))
+        if self.z_mode == "win":
+            self.zones.append(self._last_zone)
+            if len(self.zones) > self.frames:
+                self.zones = self.zones[-self.frames:]
         if len(self.buf) > self.frames:
             self.buf = self.buf[-self.frames:]
         if len(self.buf) < self.min_eval or self.frame_i % self.stride:

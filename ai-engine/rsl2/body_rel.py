@@ -105,3 +105,28 @@ def zone_features(hands, present, body, body_present, width, height):
         out[slot, 10] = 1.0 if ear_d < EAR_R else 0.0
         out[slot, 11] = 1.0
     return out
+
+
+def aggregate(z, presence=None):
+    """(T, 2, 12) покадровых зон -> (2, 6) агрегатов по окну.
+
+    mean dx, mean dy, min tip-to-nose, доля кадров у рта, на груди, у уха.
+    """
+    z = np.asarray(z, np.float32)
+    t = z.shape[0]
+    out = np.zeros((2, 6), np.float32)
+    if t == 0:
+        return out
+    for s in range(2):
+        v = z[:, s]
+        live = v[:, 11] > 0.5
+        if not live.any():
+            continue
+        vv = v[live]
+        out[s, 0] = float(vv[:, 0].mean())
+        out[s, 1] = float(vv[:, 1].mean())
+        out[s, 2] = float(vv[:, 7].min())
+        out[s, 3] = float(vv[:, 8].mean())
+        out[s, 4] = float(vv[:, 9].mean())
+        out[s, 5] = float(vv[:, 10].mean())
+    return out
