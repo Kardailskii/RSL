@@ -1,0 +1,350 @@
+"""Переносимый рекордер РЖЯ.
+
+Запускается без пакета rsl2 и без моделей: только OpenCV, numpy и Pillow.
+Показывает примеры жестов (коллажи 2x2), отсчитывает 3-2-1 и записывает повторы,
+после чего собирает zip для отправки.
+
+Клавиши:
+  q / Esc — выход с сохранением
+  s       — пропустить текущий жест
+  space   — пауза между повторами
+"""
+
+import argparse
+import json
+import os
+import sys
+import time
+import zipfile
+from datetime import datetime
+
+import cv2
+import numpy as np
+from PIL import Image, ImageDraw, ImageFont
+
+for _s in (sys.stdout, sys.stderr):
+    try:
+        _s.reconfigure(encoding="utf-8", errors="replace")
+    except Exception:
+        pass
+
+FONT_PATHS = (
+    "C:/Windows/Fonts/arialbd.ttf",
+    "C:/Windows/Fonts/arial.ttf",
+    "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf",
+)
+CONSENT = """Согласие на использование записей
+
+Я разрешаю использовать эти видеозаписи исключительно для обучения и проверки
+модели распознавания русского жестового языка.
+
+- Записи хранятся под псевдонимом, без имени и контактов.
+- После извлечения скелета (координат кистей и тела) видео удаляется.
+- В датасете остаются только координаты жестов, без изображения лица и фона.
+- Записи не публикуются и не передаются третьим лицам.
+
+Псевдоним: {name}
+Дата: {date}
+"""
+
+
+def font(size):
+    for p in FONT_PATHS:
+        if os.path.exists(p):
+            try:
+                return ImageFont.truetype(p, size)
+            except Exception:
+                pass
+    return ImageFont.load_default()
+
+
+def put(img, text, org, size=28, color=(255, 255, 255), anchor="la"):
+    pil = Image.fromarray(cv2.cvtColor(img, cv2.COLOR_BGR2RGB))
+    draw = ImageDraw.Draw(pil)
+    draw.text(org, text, font=font(size), fill=color, anchor=anchor)
+    return cv2.cvtColor(np.asarray(pil), cv2.COLOR_RGB2BGR)
+
+
+def fit(img, w, h):
+    scale = min(w / img.shape[1], h / img.shape[0])
+    nw, nh = max(1, int(img.shape[1] * scale)), max(1, int(img.shape[0] * scale))
+    out = np.zeros((h, w, 3), np.uint8)
+    res = cv2.resize(img, (nw, nh))
+    y, x = (h - nh) // 2, (w - nw) // 2
+    out[y:y + nh, x:x + nw] = res
+    return out
+
+
+def list_refs(refs, kind):
+    d = os.path.join(refs, kind)
+    if not os.path.isdir(d):
+        return []
+    out = []
+    for fn in sorted(os.listdir(d)):
+        if fn.lower().endswith((".mp4", ".avi", ".mov")):
+            out.append({"label": os.path.splitext(fn)[0], "path": os.path.join(d, fn)})
+    return out
+
+
+def open_camera(index, width, height):
+    backend = cv2.CAP_DSHOW if sys.platform.startswith("win") else 0
+    cap = cv2.VideoCapture(index, backend)
+    if not cap.isOpened():
+        cap = cv2.VideoCapture(index)
+    if not cap.isOpened():
+        return None
+    cap.set(cv2.CAP_PROP_FRAME_WIDTH, width)
+    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, height)
+    try:
+        cap.set(cv2.CAP_PROP_FPS, 30)
+    except Exception:
+        pass
+    return cap
+
+
+def make_writer(path_base, fps, size):
+    for ext, fourcc in ((".mp4", "mp4v"), (".avi", "MJPG"), (".mp4", "avc1")):
+        w = cv2.VideoWriter(path_base + ext, cv2.VideoWriter_fourcc(*fourcc), fps, size)
+        if w.isOpened():
+            return w, path_base + ext
+        w.release()
+    return None, None
+
+
+class Recorder:
+    def __init__(self, args):
+        self.a = args
+        self.win = "RSL Recorder"
+        self.items = []
+        if args.mode in ("words", "all"):
+            self.items += list_refs(args.refs, "words")
+        if args.mode in ("letters", "all"):
+            self.items += list_refs(args.refs, "letters")
+        self.videos = os.path.join(args.out, "videos")
+        os.makedirs(self.videos, exist_ok=True)
+        self.session_path = os.path.join(args.out, "session.json")
+        self.done = self._load_done()
+        self.paused = False
+        self.quit = False
+        self.skip_item = False
+
+    def _load_done(self):
+        if not os.path.exists(self.session_path):
+            return {}
+        try:
+            with open(self.session_path, encoding="utf-8") as f:
+                return json.load(f).get("done", {})
+        except Exception:
+            return {}
+
+    def save_session(self):
+        data = {
+            "name": self.a.name,
+            "mode": self.a.mode,
+            "reps": self.a.reps,
+            "started": self.started,
+            "updated": datetime.now().isoformat(timespec="seconds"),
+            "items": [i["label"] for i in self.items],
+            "done": self.done,
+        }
+        with open(self.session_path, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=1)
+
+    def key(self):
+        k = cv2.waitKey(1) & 0xFF
+        if k in (27, ord("q")):
+            self.quit = True
+        elif k == ord("s"):
+            return "skip"
+        elif k == 32:
+            self.paused = not self.paused
+        return None
+
+    def header(self, img, idx):
+        img = put(img, f"{self.a.name}", (16, 12), 22, (160, 220, 255))
+        img = put(img, f"{idx + 1} / {len(self.items)}", (img.shape[1] - 16, 12), 22,
+                  (200, 200, 200), anchor="ra")
+        if self.paused:
+            img = put(img, "ПАУЗА (space)", (img.shape[1] // 2, 60), 30, (0, 220, 255), anchor="ma")
+        return img
+
+    def play_demo(self, item, idx):
+        cap = cv2.VideoCapture(item["path"])
+        frames = []
+        while True:
+            ok, f = cap.read()
+            if not ok:
+                break
+            frames.append(f)
+        cap.release()
+        if not frames:
+            return
+        for play in range(self.a.plays):
+            for f in frames:
+                if self.quit:
+                    return
+                if self.key() == "skip":
+                    self.skip_item = True
+                    return
+                canvas = np.zeros((720, 1280, 3), np.uint8)
+                canvas[:, :] = (18, 20, 26)
+                canvas[60:660] = fit(f, 1280, 600)
+                canvas = self.header(canvas, idx)
+                canvas = put(canvas, f"Пример {play + 1}/{self.a.plays}: {item['label']}",
+                             (640, 16), 34, (255, 255, 255), anchor="ma")
+                cv2.imshow(self.win, canvas)
+                if cv2.waitKey(int(1000 / 25)) & 0xFF in (27, ord("q")):
+                    self.quit = True
+                    return
+
+    def countdown(self, idx):
+        for n in (3, 2, 1):
+            t0 = time.time()
+            while time.time() - t0 < 1.0:
+                if self.quit:
+                    return
+                if self.key() == "skip":
+                    self.skip_item = True
+                    return
+                ok, frame = self.cap.read()
+                if not ok:
+                    continue
+                img = np.zeros((720, 1280, 3), np.uint8)
+                img[60:660] = fit(frame, 1280, 600)
+                img = self.header(img, idx)
+                img = put(img, str(n), (640, 380), 220, (80, 220, 255), anchor="mm")
+                cv2.imshow(self.win, img)
+                cv2.waitKey(1)
+
+    def record(self, item, rep, idx):
+        base = os.path.join(self.videos, f"{item['label']}_{rep:02d}")
+        writer, path = make_writer(base, 30.0, (1280, 720))
+        if writer is None:
+            print("[!] не удалось открыть видеописатель")
+            return None
+        t0 = time.time()
+        while time.time() - t0 < self.a.seconds:
+            if self.quit:
+                break
+            ok, frame = self.cap.read()
+            if not ok:
+                continue
+            frame = cv2.resize(frame, (1280, 720))
+            writer.write(frame)
+            img = frame.copy()
+            img = self.header(img, idx)
+            img = put(img, f"REC  {item['label']}  повтор {rep}/{self.a.reps}",
+                      (640, 70), 32, (80, 80, 255), anchor="ma")
+            left = max(0.0, 1.0 - (time.time() - t0) / self.a.seconds)
+            cv2.rectangle(img, (40, 660), (1240, 690), (50, 50, 50), -1)
+            cv2.rectangle(img, (40, 660), (40 + int(1200 * (1 - left)), 690), (0, 200, 80), -1)
+            cv2.imshow(self.win, img)
+            if self.key() == "skip":
+                self.skip_item = True
+                break
+        writer.release()
+        if self.skip_item and os.path.exists(path):
+            try:
+                os.remove(path)
+            except OSError:
+                pass
+            return None
+        return path
+
+    def run(self):
+        self.started = datetime.now().isoformat(timespec="seconds")
+        self.cap = open_camera(self.a.camera, self.a.width, self.a.height)
+        if self.cap is None:
+            print("[!] камера не найдена")
+            return 2
+        cv2.namedWindow(self.win, cv2.WINDOW_NORMAL)
+        cv2.resizeWindow(self.win, 1280, 720)
+        try:
+            for idx, item in enumerate(self.items):
+                if self.quit:
+                    break
+                reps = self.done.get(item["label"], [])
+                todo = [r for r in range(1, self.a.reps + 1) if r not in reps]
+                if not todo:
+                    continue
+                self.skip_item = False
+                self.play_demo(item, idx)
+                if self.quit or self.skip_item:
+                    continue
+                for rep in todo:
+                    while self.paused and not self.quit:
+                        self.key()
+                        ok, frame = self.cap.read()
+                        if ok:
+                            img = np.zeros((720, 1280, 3), np.uint8)
+                            img[60:660] = fit(frame, 1280, 600)
+                            img = self.header(img, idx)
+                            cv2.imshow(self.win, img)
+                            cv2.waitKey(1)
+                    self.countdown(idx)
+                    if self.quit:
+                        break
+                    path = self.record(item, rep, idx)
+                    if path is None:
+                        break
+                    reps = sorted(set(reps + [rep]))
+                    self.done[item["label"]] = reps
+                    self.save_session()
+                    time.sleep(0.4)
+        finally:
+            self.cap.release()
+            cv2.destroyAllWindows()
+        self.save_session()
+        self.write_consent()
+        return self.make_zip()
+
+    def write_consent(self):
+        with open(os.path.join(self.a.out, "consent.txt"), "w", encoding="utf-8") as f:
+            f.write(CONSENT.format(name=self.a.name, date=datetime.now().strftime("%d.%m.%Y")))
+
+    def make_zip(self):
+        zpath = self.a.out.rstrip("\\/") + ".zip"
+        with zipfile.ZipFile(zpath, "w", zipfile.ZIP_DEFLATED) as z:
+            for root, _dirs, files in os.walk(self.a.out):
+                for fn in files:
+                    p = os.path.join(root, fn)
+                    z.write(p, os.path.relpath(p, self.a.out))
+        print(f"[+] готово: {zpath}")
+        return 0
+
+
+def check(refs, mode):
+    total = 0
+    for kind in ("words", "letters"):
+        refs_list = list_refs(refs, kind)
+        total += len(refs_list)
+        print(f"{kind}: {len(refs_list)}")
+        for r in refs_list[:3]:
+            print("  ", r["label"], os.path.getsize(r["path"]))
+    return 0 if total else 1
+
+
+def main(argv=None):
+    ap = argparse.ArgumentParser(description="RSL Recorder: запись жестов по примерам")
+    ap.add_argument("--refs", default="refs")
+    ap.add_argument("--out", default=None)
+    ap.add_argument("--name", default="signer")
+    ap.add_argument("--mode", default="all", choices=("words", "letters", "all"))
+    ap.add_argument("--reps", type=int, default=3)
+    ap.add_argument("--plays", type=int, default=2)
+    ap.add_argument("--seconds", type=float, default=3.0)
+    ap.add_argument("--camera", type=int, default=0)
+    ap.add_argument("--width", type=int, default=1280)
+    ap.add_argument("--height", type=int, default=720)
+    ap.add_argument("--check", action="store_true")
+    args = ap.parse_args(argv)
+    if args.check:
+        return check(args.refs, args.mode)
+    if not args.out:
+        args.out = os.path.join("sessions", f"session_{datetime.now():%Y%m%d_%H%M}")
+    os.makedirs(args.out, exist_ok=True)
+    return Recorder(args).run()
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
