@@ -272,27 +272,79 @@ def startup_dialog(args):
     tk.Button(row, text="Удалить выбранную", command=delete_selected,
               font=("Segoe UI", 10), fg="#b00020").pack(side="left")
     tk.Button(row, text="Обновить", command=refresh, font=("Segoe UI", 10)).pack(side="left", padx=8)
+    tk.Button(row, text="Перезаписать жесты…", command=redo_dialog,
+              font=("Segoe UI", 10), fg="#8a4b00").pack(side="left")
 
     err = tk.Label(root, text="", fg="#b00020", font=("Segoe UI", 10))
     err.pack(anchor="w", padx=24)
 
-    def start():
+    def collect():
         name = name_var.get().strip()
         words, letters = bool(words_var.get()), bool(letters_var.get())
         if not name:
             err.config(text="Введите имя (псевдоним).")
-            return
+            return None
         if not (words or letters):
             err.config(text="Выберите хотя бы одно: СЛОВА или БУКВЫ.")
-            return
+            return None
         if words and letters:
             mode = "all"
         elif words:
             mode = "words"
         else:
             mode = "letters"
-        result.update(name=name, mode=mode, camera=int(cam_var.get()))
+        return dict(name=name, mode=mode, camera=int(cam_var.get()))
+
+    def start():
+        cfg = collect()
+        if cfg is None:
+            return
+        result.update(cfg)
         root.destroy()
+
+    def redo_dialog():
+        cfg = collect()
+        if cfg is None:
+            return
+        kinds = []
+        if cfg["mode"] in ("words", "all"):
+            kinds.append("words")
+        if cfg["mode"] in ("letters", "all"):
+            kinds.append("letters")
+        labels = []
+        for k in kinds:
+            labels += [it["label"] for it in list_refs(args.refs, k)]
+        top = tk.Toplevel(root)
+        top.title("Перезаписать выбранные")
+        top.geometry("380x560")
+        tk.Label(top, text="Отметьте жесты (Ctrl — несколько):",
+                 font=("Segoe UI", 11)).pack(pady=(10, 4))
+        frame = tk.Frame(top)
+        frame.pack(fill="both", expand=True, padx=12)
+        sb = tk.Scrollbar(frame, orient="vertical")
+        lb = tk.Listbox(frame, selectmode="extended", exportselection=False,
+                        yscrollcommand=sb.set, font=("Segoe UI", 10))
+        sb.config(command=lb.yview)
+        lb.pack(side="left", fill="both", expand=True)
+        sb.pack(side="right", fill="y")
+        for lab in labels:
+            lb.insert("end", lab)
+
+        def ok():
+            sel = [lb.get(i) for i in lb.curselection()]
+            if not sel:
+                return
+            result.update(cfg)
+            result["redo"] = ",".join(sel)
+            top.destroy()
+            root.destroy()
+
+        row2 = tk.Frame(top)
+        row2.pack(pady=8)
+        tk.Button(row2, text="Начать перезапись", command=ok,
+                  font=("Segoe UI", 11, "bold"), bg="#b26a00", fg="white").pack(side="left", padx=6)
+        tk.Button(row2, text="Отмена", command=top.destroy,
+                  font=("Segoe UI", 10)).pack(side="left")
 
     def cancel():
         result.clear()
@@ -326,6 +378,20 @@ class Recorder:
         self.session_path = os.path.join(args.out, "session.json")
         self.started = datetime.now().isoformat(timespec="seconds")
         self.done = self._load_done()
+        redo = [s.strip() for s in str(getattr(args, "redo", "") or "").split(",") if s.strip()]
+        if redo:
+            keep = set(redo)
+            for label in list(keep):
+                for rep in self.done.pop(label, []):
+                    for ext in (".mp4", ".avi"):
+                        p = os.path.join(self.videos, f"{label}_{rep:02d}{ext}")
+                        if os.path.exists(p):
+                            try:
+                                os.remove(p)
+                            except OSError:
+                                pass
+            self.items = [it for it in self.items if it["label"] in keep]
+            self.save_session()
         self.history = []
         self.note = ("", 0.0)
         self.paused = False
@@ -701,6 +767,8 @@ def main(argv=None):
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--no-gui", action="store_true",
                     help="не показывать стартовое окно (имя и режим берутся из аргументов)")
+    ap.add_argument("--redo", default="",
+                    help="перезаписать только эти жесты (через запятую)")
     args = ap.parse_args(argv)
     if args.check:
         return check(args.refs, args.mode)
@@ -711,6 +779,7 @@ def main(argv=None):
         args.name = picked["name"]
         args.mode = picked["mode"]
         args.camera = int(picked["camera"])
+        args.redo = picked.get("redo", "")
     safe = "".join(c if c.isalnum() or c in "-_." else "_" for c in args.name) or "signer"
     if not args.out:
         args.out = os.path.join("sessions", f"{safe}_{args.mode}")
