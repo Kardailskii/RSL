@@ -140,7 +140,7 @@ def startup_dialog(args):
 
     root = tk.Tk()
     root.title("RSL Recorder — настройка")
-    root.geometry("560x520")
+    root.geometry("600x780")
     root.resizable(False, False)
     result = {}
 
@@ -166,6 +166,76 @@ def startup_dialog(args):
 
     tk.Label(root, text="Повторов на жест: 3. Показывайте жест немного по-разному.",
              font=("Segoe UI", 10), fg="#444444").pack(anchor="w", padx=24, pady=(14, 2))
+
+    # --- существующие сессии ---
+    tk.Label(root, text="Существующие сессии (двойной клик — продолжить):",
+             font=("Segoe UI", 11)).pack(anchor="w", padx=24, pady=(12, 2))
+    mode_ru = {"words": "слова", "letters": "буквы", "all": "слова+буквы"}
+    sessions_root = os.path.dirname(args.out) if args.out else "sessions"
+    box = tk.Listbox(root, height=6, font=("Consolas", 9), activestyle="dotbox")
+    box.pack(fill="x", padx=24)
+
+    def session_rows():
+        rows = []
+        if not os.path.isdir(sessions_root):
+            return rows
+        for d in sorted(os.listdir(sessions_root), reverse=True):
+            p = os.path.join(sessions_root, d)
+            sj = os.path.join(p, "session.json")
+            if not os.path.isdir(p) or not os.path.isfile(sj):
+                continue
+            try:
+                with open(sj, encoding="utf-8-sig") as f:
+                    data = json.load(f)
+            except (OSError, ValueError):
+                continue
+            mode = data.get("mode", "all")
+            reps = int(data.get("reps", 3) or 3)
+            n_items = len(list_refs(args.refs, "words")) if mode in ("words", "all") else 0
+            n_items += len(list_refs(args.refs, "letters")) if mode in ("letters", "all") else 0
+            done = data.get("done") or {}
+            rows.append((d, data.get("name") or d, mode,
+                         sum(len(v) for v in done.values()), n_items * reps))
+        return rows
+
+    def refresh():
+        box.delete(0, "end")
+        rows = session_rows()
+        box.rows = rows
+        for _d, name, mode, got, total in rows:
+            box.insert("end", f"{name:<14} {mode_ru.get(mode, mode):<14} {got}/{total}")
+
+    def delete_selected():
+        from tkinter import messagebox
+        sel = box.curselection()
+        rows = getattr(box, "rows", [])
+        if not sel or sel[0] >= len(rows):
+            return
+        d, name, mode, got, total = rows[sel[0]]
+        if not messagebox.askyesno(
+                "Удалить сессию",
+                f"Удалить сессию «{name}» ({mode_ru.get(mode, mode)})?\n"
+                f"Прогресс {got}/{total} и все записи будут удалены."):
+            return
+        shutil.rmtree(os.path.join(sessions_root, d), ignore_errors=True)
+        refresh()
+
+    def use_selected(_event=None):
+        sel = box.curselection()
+        rows = getattr(box, "rows", [])
+        if not sel or sel[0] >= len(rows):
+            return
+        _d, name, mode, _got, _total = rows[sel[0]]
+        name_var.set(name)
+        words_var.set(mode in ("words", "all"))
+        letters_var.set(mode in ("letters", "all"))
+
+    box.bind("<Double-Button-1>", use_selected)
+    row = tk.Frame(root)
+    row.pack(fill="x", padx=24, pady=(4, 0))
+    tk.Button(row, text="Удалить выбранную", command=delete_selected,
+              font=("Segoe UI", 10), fg="#b00020").pack(side="left")
+    tk.Button(row, text="Обновить", command=refresh, font=("Segoe UI", 10)).pack(side="left", padx=8)
 
     err = tk.Label(root, text="", fg="#b00020", font=("Segoe UI", 10))
     err.pack(anchor="w", padx=24)
@@ -195,6 +265,7 @@ def startup_dialog(args):
     tk.Button(root, text="Начать запись", command=start, font=("Segoe UI", 12, "bold"),
               bg="#2e7d32", fg="white", width=20, height=2).pack(pady=(16, 6))
     tk.Button(root, text="Отмена", command=cancel, font=("Segoe UI", 10)).pack()
+    refresh()
     root.protocol("WM_DELETE_WINDOW", cancel)
     root.mainloop()
     return result or None
