@@ -2,7 +2,7 @@ from types import SimpleNamespace
 
 import numpy as np
 
-from rsl2.segment import classify
+from rsl2.segment import DYNAMIC_LETTERS, classify
 
 NULL = "нет жеста"
 
@@ -148,3 +148,56 @@ def test_pair_specialist_merges_shch():
     kind, top = classify(seg(), "still", 960, 540,
                          Rec([0.5, 0.1]), Let([("Ш", 0.40), ("Щ", 0.35)]), ARGS, pair=Pair())
     assert kind == "letter" and top[0][0] == "Ш/Щ", (kind, top)
+
+
+def test_moving_dynamic_letter_beats_weak_word():
+    kind, top = classify(seg(moving=True), "pause", 960, 540,
+                         Rec([0.50, 0.10]), Let([("Д", 0.80)]), ARGS)
+    assert kind == "letter" and top[0][0] == "Д", (kind, top)
+
+
+def test_moving_dynamic_letter_loses_to_confident_word():
+    kind, top = classify(seg(moving=True), "pause", 960, 540,
+                         Rec([0.95, 0.02]), Let([("Д", 0.80)]), ARGS)
+    assert kind == "word" and top[0][0] == "слово", (kind, top)
+
+
+def test_moving_static_letter_still_prefers_word():
+    kind, top = classify(seg(moving=True), "pause", 960, 540,
+                         Rec([0.50, 0.10]), Let([("А", 0.80)]), ARGS)
+    assert kind == "word", (kind, top)
+
+
+def test_dynamic_set_matches_dactyl():
+    assert DYNAMIC_LETTERS == {"Д", "Ё", "З", "Й", "К", "Щ", "Ъ", "Ь"}
+
+
+def test_all_dynamic_letters_pass_while_moving():
+    for ch in sorted(DYNAMIC_LETTERS - {"З"}):  # З требует движения или режима дактиля
+        kind, top = classify(seg(moving=True), "pause", 960, 540,
+                             Rec([0.50, 0.10]), Let([(ch, 0.80)]), ARGS)
+        assert kind == "letter" and top[0][0] == ch, (ch, kind, top)
+
+
+def test_letter_priority_lets_z_beat_ty():
+    kind, top = classify(seg(moving=True), "pause", 960, 540,
+                         Rec([0.94, 0.02]), Let([("З", 0.88)]), ARGS,
+                         letter_priority=True)
+    assert kind == "letter" and top[0][0] == "З", (kind, top)
+
+
+def test_without_priority_ty_stays_word():
+    kind, top = classify(seg(moving=True), "pause", 960, 540,
+                         Rec([0.94, 0.02]), Let([("З", 0.88)]), ARGS)
+    assert kind == "word" and top[0][0] == "слово", (kind, top)
+
+
+class RecTy(Rec):
+    labels = ["ты", NULL]
+
+
+def test_static_z_without_motion_keeps_ty_word():
+    kind, top = classify(seg(), "still", 960, 540,
+                         RecTy([0.58, 0.02]), Let([("З", 0.90)]), ARGS,
+                         motion_models=[])
+    assert kind == "word" and top[0][0] == "ты", (kind, top)

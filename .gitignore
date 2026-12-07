@@ -105,6 +105,9 @@ runs/
 # графики/журналы обучения: docs оставляем в git,
 # потому что это результаты для отчёта и защиты
 # (confusion_matrix.png, experiments.md и т.п.)
+# Локальные результаты прежних запусков LLM. Новые выгрузки — в cache/llm/.
+/ai-engine/docs/llm_error_matrix_*.png
+/ai-engine/docs/llm_*_report.json
 
 # --- Frontend / browser-extension (появятся позже) ---
 node_modules/

@@ -94,3 +94,53 @@ def test_prompt_explains_noise_letters():
     llm = _llm()
     text = llm.payload([])["messages"][0]["content"]
     assert "шум" in text.lower() and "игнорируй" in text.lower()
+
+
+def test_greeting_is_kept_when_llm_drops_it():
+    llm = _llm()
+    seen = []
+
+    def fake(body, url, timeout):
+        seen.append(body["messages"][-1]["content"])
+        return "Я пью воду."
+
+    items = [("word", "добрый"), ("word", "вечер"), ("word", "я"),
+             ("word", "пить"), ("word", "вода")]
+    assert llm.translate_items(items, transport=fake) == "Добрый вечер, я пью воду."
+    assert "добрый" not in seen[0].lower()  # приветствие ушло из запроса
+    assert "СЛОВО: я" in seen[0]
+
+
+def test_greeting_alone_needs_no_llm():
+    llm = _llm()
+
+    def boom(body, url, timeout):
+        raise AssertionError("LLM не должна вызываться")
+
+    assert llm.translate_items([("word", "добрый"), ("word", "вечер")],
+                               transport=boom) == "Добрый вечер."
+
+
+def test_eval_categories_are_inferred():
+    from rsl2 import eval_llm
+    assert eval_llm.category_of({"glosses": ["добрый", "утро"]}) == "greeting"
+    assert eval_llm.category_of({"glosses": ["ш(щ)ум"]}) == "ambig"
+    assert eval_llm.category_of({"glosses": ["ты", "не", "знать"]}) == "negation"
+    assert eval_llm.category_of({"glosses": ["где", "дом"]}) == "question"
+
+
+def test_eval_outcomes_mark_missing_and_forbidden():
+    from rsl2 import eval_llm
+    case = {"must": ["магазин"], "forbid": ["щум"]}
+    assert eval_llm.outcome_of(case, "Я иду в магазин.", "Я иду в магазин.", 1.0) == "exact"
+    assert eval_llm.outcome_of(case, "Я иду.", "Я иду в магазин.", 0.5) == "missing"
+    assert eval_llm.outcome_of(case, "Щум в магазине.", "Шум в магазине.", 0.93) == "forbidden"
+    assert eval_llm.outcome_of(case, "", "Шум", 0.0) == "empty"
+
+
+def test_eval_matrix_has_categories_and_outcomes():
+    from rsl2 import eval_llm
+    matrix = {"statement": {"exact": 2}, "ambig": {"missing": 1}}
+    text = eval_llm.render_matrix(matrix, ["statement", "ambig"])
+    assert "| statement | 2 |" in text
+    assert "**3**" in text

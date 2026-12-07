@@ -1,0 +1,23 @@
+[
+  {"category": "greeting", "glosses": ["добрый", "утро", "я", "пить", "вода"], "expected": "Доброе утро, я пью воду.", "must": ["утро", "воду"], "forbid": ["вечер"]},
+  {"category": "greeting", "glosses": ["добрый", "день", "ты", "хотеть", "есть"], "expected": "Добрый день, ты хочешь есть.", "must": ["день", "есть"], "forbid": ["утро"]},
+  {"category": "question", "glosses": ["ты", "любить", "кто"], "expected": "Кого ты любишь?", "must": ["любишь"]},
+  {"category": "question", "glosses": ["где", "дом"], "expected": "Где дом?", "must": ["дом"]},
+  {"category": "question", "glosses": ["ты", "не", "знать", "имя"], "expected": "Ты не знаешь имя?", "must": ["знаешь", "имя"]},
+  {"category": "negation", "glosses": ["брат", "не", "спать"], "expected": "Брат не спит.", "must": ["брат", "спит"]},
+  {"category": "negation", "glosses": ["я", "не", "видеть", "улица"], "expected": "Я не вижу улицу.", "must": ["вижу", "улицу"]},
+  {"category": "negation", "glosses": ["мы", "не", "хотеть", "спать"], "expected": "Мы не хотим спать.", "must": ["хотим", "спать"]},
+  {"category": "statement", "glosses": ["сестра", "читать", "книга"], "expected": "Сестра читает книгу.", "must": ["сестра", "читает", "книгу"]},
+  {"category": "statement", "glosses": ["ребёнок", "пить", "вода"], "expected": "Ребёнок пьёт воду.", "must": ["ребенок", "пьет", "воду"]},
+  {"category": "statement", "glosses": ["мы", "читать", "школа"], "expected": "Мы читаем в школе.", "must": ["читаем", "школе"]},
+  {"category": "statement", "glosses": ["он", "писать", "имя"], "expected": "Он пишет имя.", "must": ["пишет", "имя"]},
+  {"category": "statement", "glosses": ["деньги", "хлеб"], "expected": "Деньги на хлеб.", "must": ["деньги", "хлеб"]},
+  {"category": "statement", "glosses": ["брат", "сестра", "говорить"], "expected": "Брат и сестра говорят.", "must": ["брат", "сестра", "говорят"]},
+  {"category": "ambig", "glosses": ["ш(щ)ум", "магазин"], "expected": "Шум в магазине.", "must": ["шум", "магазине"], "forbid": ["ш(щ)", "щум"]},
+  {"category": "ambig", "glosses": ["я", "ш(щ)ить", "одежда"], "expected": "Я шью одежду.", "must": ["шью", "одежду"], "forbid": ["ш(щ)"]},
+  {"category": "ambig", "glosses": ["ш(щ)кола", "рядом"], "expected": "Школа рядом.", "must": ["школа", "рядом"], "forbid": ["ш(щ)"]},
+  {"category": "ambig", "glosses": ["ш(щ)апка", "сестра"], "expected": "Шапка у сестры.", "must": ["шапка", "сестры"], "forbid": ["ш(щ)"]},
+  {"category": "est_eda", "glosses": ["вы", "хотеть", "есть"], "expected": "Вы хотите есть.", "must": ["хотите", "есть"]},
+  {"category": "est_eda", "glosses": ["еда", "хорошо"], "expected": "Еда хорошая.", "must": ["еда", "хорош"]},
+  {"category": "spelled", "items": [["word", "я"], ["spelled", "аня"]], "expected": "Я Аня.", "must": ["аня"], "forbid": ["ш(щ)", "анна"]}
+]

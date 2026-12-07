@@ -22,6 +22,7 @@ SYSTEM = (
     "«БУКВЫ: x» — слово, показанное по буквам, сложи его в обычное слово. "
     "Одиночная БУКВА среди СЛОВ — шум распознавания: игнорируй её, не придумывай из неё "
     "имя, название или новое слово. Токен ш(щ) — буква Ш или Щ: выбери по смыслу слова. "
+    "Не опускай приветствия и смысловые слова входа. "
     "Верни только готовую фразу, без кавычек и пояснений."
 )
 
@@ -33,6 +34,9 @@ FEWSHOT = (
     ("мы видеть друг", "Мы видим друг друга."),
     ("СЛОВО: утро\nБУКВА: ф\nСЛОВО: добрый", "Утро доброе."),
     ("СЛОВО: я\nБУКВЫ: дом\nСЛОВО: идти", "Я иду домой."),
+    ("СЛОВО: добрый\nСЛОВО: вечер\nСЛОВО: я\nСЛОВО: пить\nСЛОВО: вода",
+     "Добрый вечер, я пью воду."),
+    ("СЛОВО: я\nБУКВЫ: миша", "Я Миша."),
 )
 
 _cache: dict[str, str] = {}
@@ -40,6 +44,22 @@ _lock = threading.Lock()
 
 
 TAGS = {"word": "СЛОВО", "letter": "БУКВА", "spelled": "БУКВЫ"}
+
+GREETINGS = {
+    ("добрый", "утро"): "Доброе утро",
+    ("добрый", "день"): "Добрый день",
+    ("добрый", "вечер"): "Добрый вечер",
+}
+
+
+def split_greeting(items):
+    """Отделяет приветствие от остальной фразы, чтобы LLM его не теряла."""
+    if len(items) >= 2 and items[0][0] == "word" and items[1][0] == "word":
+        phrase = GREETINGS.get((items[0][1].lower(), items[1][1].lower()))
+        if phrase:
+            return phrase, items[2:]
+    return "", items
+
 
 
 def render(items):
@@ -113,8 +133,22 @@ def translate_items(items, model=DEFAULT_MODEL, url=DEFAULT_URL,
     items = [(str(k), str(t)) for k, t in items if str(t).strip()]
     if not items:
         return ""
-    user = render(items)
-    return _translate_text(user, user + "|" + model, model, url, timeout, transport)
+    greeting, rest = split_greeting(items)
+    if greeting and not rest:
+        return greeting + "."
+    if not rest:
+        return ""
+    user = render(rest)
+    text = _translate_text(user, user + "|" + model, model, url, timeout, transport)
+    if not greeting:
+        return text
+    if text is None:
+        return None
+    body = text.rstrip(".").strip()
+    if body:
+        body = body[0].lower() + body[1:]
+        return f"{greeting}, {body}."
+    return greeting + "."
 
 
 def available(url=DEFAULT_URL, timeout=0.4):

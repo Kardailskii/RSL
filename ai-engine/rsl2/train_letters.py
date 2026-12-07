@@ -114,11 +114,13 @@ def main():
             if not fn.endswith(".npz"):
                 continue
             z = np.load(os.path.join(args.extra_data, fn))
+            mask = z["mask"] if "mask" in z.files else z["present"]
+            label = str(z["label"]) if "label" in z.files else args.extra_label
             clips.append({
                 "id": fn[:-4], "w": float(z["width"]), "h": float(z["height"]),
                 "hands": np.asarray(z["hands"], np.float32),
-                "mask": np.asarray(z["mask"], np.float32),
-                "label": args.extra_label, "split": "train",
+                "mask": np.asarray(mask, np.float32),
+                "label": label, "split": "train",
             })
             extra += 1
         labels = sorted({c["label"] for c in clips})

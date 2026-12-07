@@ -4,15 +4,23 @@ from __future__ import annotations
 
 import numpy as np
 
+from rsl2 import motion_type
+
 NULL = "нет жеста"
+
+# Буквы, которые в дактиле показываются с движением: статичная поза их не различает.
+DYNAMIC_LETTERS = {"Д", "Ё", "З", "Й", "К", "Щ", "Ъ", "Ь"}
 
 
 class Segmenter:
-    def __init__(self, min_len=6, end_pause=6, max_len=120, still_after=5):
+    def __init__(self, min_len=6, end_pause=6, max_len=120, still_after=5,
+                 still_min_len=20):
         self.min_len = int(min_len)
         self.end_pause = int(end_pause)
         self.max_len = int(max_len)
         self.still_after = int(still_after)
+        # статичную позу держим до этого числа кадров: на 7 кадрах буквы путаются
+        self.still_min_len = int(still_min_len)
         self.frames = []
         self.idle = 0
         self.still = 0
@@ -23,7 +31,7 @@ class Segmenter:
             self.frames.append({"st": st, "lm": lm})
             self.idle = 0
             self.still = self.still + 1 if self._still(w, h) else 0
-            if self.still >= self.still_after:
+            if self.still >= self.still_after and len(self.frames) >= self.still_min_len:
                 self.reason = "still"
                 return self._close()
         elif self.frames:
@@ -142,7 +150,8 @@ def _hand_quality(seg):
     return max(vals) if vals else 0.0
 
 
-def classify(seg, reason, width, height, rec, let, args, gate=None, pair=None):
+def classify(seg, reason, width, height, rec, let, args, gate=None, pair=None,
+             letter_priority=False, motion_models=None):
     sts = [f["st"] for f in seg]
     feats = [rec._features(st, width, height) for st in sts]
     hand_cov = float(np.mean([f.get("lm") is not None for f in seg]))
@@ -193,10 +202,23 @@ def classify(seg, reason, width, height, rec, let, args, gate=None, pair=None):
 
     if near:
         return "word", w_top
+    resolved = motion_type.resolve(lres, w_top, feats, models=motion_models)
+    if resolved is not None:
+        return resolved
+    # без движения «З» неотличима от слова: оставляем слово
+    if (lres and lres[0][0] == "З" and not letter_priority
+            and w_top and w_top[0][0] != NULL):
+        return "word", w_top
     if l_ok and len(feats) >= 6 and len(feats) <= 48:
+        # в режиме дактиля динамическая буква важнее похожего слова (З vs «ты»)
+        if letter_priority and lres[0][0] in DYNAMIC_LETTERS:
+            return "letter", lres[:5]
         if static and (not w_ok or lres[0][1] >= wc - 0.05):
             return "letter", lres[:5]
         if reason == "still" and lres[0][1] >= wc + 0.20:
+            return "letter", lres[:5]
+        # динамические буквы (Д, Ё, З, Й, К, Щ, Ъ, Ь) — с движением, статики не будет
+        if lres[0][0] in DYNAMIC_LETTERS and (not w_ok or lres[0][1] >= wc + 0.10):
             return "letter", lres[:5]
     if w_ok:
         return "word", w_top

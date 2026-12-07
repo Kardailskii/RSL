@@ -11,13 +11,26 @@ def st(x=0.5, y=0.5, present=1.0):
 
 
 def test_closes_on_still():
-    s = Segmenter(min_len=3, still_after=3)
+    s = Segmenter(min_len=3, still_after=3, still_min_len=3)
     out = None
     for _ in range(6):
         out = s.push(st(), None, True, 960, 540) or out
     assert out is not None, "сегмент не закрылся по статике"
     seg, reason = out
     assert reason == "still" and len(seg) >= 3
+
+
+def test_still_waits_for_min_length():
+    s = Segmenter(min_len=3, still_after=3, still_min_len=20)
+    out = None
+    for _ in range(12):
+        out = s.push(st(), None, True, 960, 540) or out
+    assert out is None, "сегмент не должен закрываться на 12 кадрах"
+    for _ in range(10):
+        out = s.push(st(), None, True, 960, 540) or out
+    assert out is not None
+    seg, reason = out
+    assert reason == "still" and len(seg) >= 20
 
 
 def test_closes_on_pause():

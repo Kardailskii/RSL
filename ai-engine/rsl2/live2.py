@@ -28,7 +28,8 @@ AMBIG = {"Ш": "ш(щ)", "Щ": "ш(щ)", "Ш/Щ": "ш(щ)"}  # в данных �
 TWIN = {"Й": "И", "Щ": "Ш", "Ъ": "Ь", "Ь": "Ъ"}  # статичный «двойник» динамической буквы
 
 
-def draw(frame, phrase, last, conf, kind, fps, top5=(), llm_text="", llm_busy=False):
+def draw(frame, phrase, last, conf, kind, fps, top5=(), llm_text="", llm_busy=False,
+         letter_mode=False):
     h, w = frame.shape[:2]
     blit_text(frame, phrase or "…", center=(w // 2, int(h * 0.10)),
                  size=34, color=(240, 240, 240))
@@ -43,6 +44,8 @@ def draw(frame, phrase, last, conf, kind, fps, top5=(), llm_text="", llm_busy=Fa
         blit_text(frame, "  ".join(f"{a}:{b:.2f}" for a, b in top5[:3]),
                      center=(w // 2, int(h * 0.29)), size=20, color=(200, 200, 200))
     blit_text(frame, f"{fps:.1f} fps", center=(80, 30), size=20, color=(180, 180, 180))
+    if letter_mode:
+        blit_text(frame, "ДАКТИЛЬ", center=(100, h - 34), size=24, color=(255, 210, 120))
 
 
 def main(argv=None):
@@ -64,6 +67,10 @@ def main(argv=None):
     ap.add_argument("--model", default="models/rsl2_words_a45.pt")
     ap.add_argument("--letters", default="models/rsl2_letters.pt")
     ap.add_argument("--pause", type=float, default=0.6)
+    ap.add_argument("--letter-gap", type=float, default=4.0,
+                    help="пауза между буквами в дактиле, после которой начинается новое слово")
+    ap.add_argument("--letter-priority", action=argparse.BooleanOptionalAction, default=False,
+                    help="дактиль важнее слов (З не превращается в «ты»); клавиша t")
     ap.add_argument("--debug", action="store_true")
     ap.add_argument("--skeleton", action=argparse.BooleanOptionalAction, default=False,
                     help="рисовать скелет кистей/тела (отладка); клавиша b")
@@ -72,7 +79,14 @@ def main(argv=None):
     ap.add_argument("--llm-model", default=llm.DEFAULT_MODEL)
     ap.add_argument("--llm-url", default=llm.DEFAULT_URL)
     ap.add_argument("--llm-delay", type=float, default=0.8)
+    ap.add_argument("--log", default="", help="писать решения и отказы в CSV")
     args = ap.parse_args(argv)
+
+    logf = None
+    if args.log:
+        logf = open(args.log, "w", encoding="utf-8", newline="")
+        logf.write("t,event,kind,label,conf,seg_len,reason,top3\n")
+        logf.flush()
 
     cap = open_camera(args.source)
     if not cap.isOpened():
@@ -105,6 +119,8 @@ def main(argv=None):
     t_prev = time.perf_counter()
     fps = 0.0
     show_skel = bool(args.skeleton)
+    letter_priority = bool(args.letter_priority)
+    letter_until = 0.0
 
     def phrase():
         s = sentence.phrase_text(stream)
@@ -116,24 +132,37 @@ def main(argv=None):
     def gloss_tokens():
         return [text for _kind, text in gloss_items()]
 
+    def log(event, kind="", label="", conf=0.0, seglen=0, reason="", top=()):
+        if logf is None:
+            return
+        t3 = " | ".join(f"{a}:{b:.3f}" for a, b in (top or ())[:3])
+        logf.write(f"{time.perf_counter() - t_start:.2f},{event},{kind},{label},"
+                   f"{conf:.3f},{seglen},{reason},{t3}\n")
+        logf.flush()
+
     def handle(seg):
-        nonlocal last, last_raw, last_conf, last_kind, top5, pause_until, stream, last_time, llm_due, pend
+        nonlocal last, last_raw, last_conf, last_kind, top5, pause_until, stream, last_time, llm_due, pend, letter_until
         if not seg:
             return
         seg, reason = seg
-        kind, top = classify(seg, reason, w, h, rec, let, args, gate=gate, pair=pair)
+        priority = letter_priority or time.perf_counter() < letter_until
+        kind, top = classify(seg, reason, w, h, rec, let, args, gate=gate, pair=pair,
+                             letter_priority=priority)
+        log("classify", kind, seglen=len(seg), reason=reason, top=top)
         if not top:
             return
         label, conf = top[0]
         thr = args.conf if kind == "word" else args.letter_conf
         now = time.perf_counter()
         if label == NULL or conf < thr:
+            log("reject", kind, label, conf, len(seg), reason, top)
             if args.debug:
                 print(f"[{kind}] отказ {label} {conf:.2f}", flush=True)
             return
         switching = kind == "letter" and label != last_raw
         if kind == "letter":
             if now - t_start < 1.2:
+                log("warmup", kind, label, conf, len(seg), reason, top)
                 if args.debug:
                     print(f"[letter] {label}: прогрев камеры, пропуск", flush=True)
                 return
@@ -144,23 +173,27 @@ def main(argv=None):
                 pend = [label, 1, now]
             pend[2] = now
             if pend[1] < 3:
+                log("confirm", kind, label, conf, len(seg), reason, top)
                 if args.debug:
                     print(f"[letter] {label}: подтверждение {pend[1]}/3", flush=True)
                 return
         else:
             pend = ["", 0, 0.0]
         if now < pause_until and not switching:
+            log("pause", kind, label, conf, len(seg), reason, top)
             if args.debug:
                 print(f"[{kind}] пауза {label} {conf:.2f}", flush=True)
             return
         if kind == "letter":
-            if last_kind == "letter" and now - last_time > 2.0:
+            if last_kind == "letter" and now - last_time > args.letter_gap:
                 stream = (stream + [("sep", "")])[-24:]
             if label == last_raw and now - last_time < 2.0:
+                log("repeat", kind, label, conf, len(seg), reason, top)
                 if args.debug:
                     print(f"[letter] повтор {label} — пропуск", flush=True)
                 return
             if TWIN.get(last_raw) == label and now - last_time < 1.5:
+                log("twin", kind, label, conf, len(seg), reason, top)
                 if args.debug:
                     print(f"[letter] {label} — двойник {last_raw}, пропуск", flush=True)
                 return
@@ -177,8 +210,13 @@ def main(argv=None):
                 stream = (stream + [("letter", AMBIG.get(label, label))])[-24:]
         last, last_raw, last_conf, last_kind, top5 = label, label, conf, kind, top
         last_time = now
+        if kind == "letter":
+            letter_until = now + 3.0
+        else:
+            letter_until = 0.0
         pause_until = now + (0.25 if kind == "letter" else args.pause)
         llm_due = now + args.llm_delay
+        log("emit", kind, label, conf, len(seg), reason, top)
         if args.debug:
             print(f"[{kind}] {label} {conf:.2f} t={now - t_start:.2f}s "
                   + " ".join(f"{a}:{b:.2f}" for a, b in top[:5]), flush=True)
@@ -195,9 +233,11 @@ def main(argv=None):
         seg = segm.push(st, lm, has_hand, w, h)
         if seg:
             handle(seg)
-        elif segm.still >= 4 and len(segm.frames) >= 8:
+        elif segm.still >= 8 and len(segm.frames) >= 20:
             part = segm.frames[-24:]
-            kind, top = classify(part, "still", w, h, rec, let, args, gate=gate, pair=pair)
+            priority = letter_priority or time.perf_counter() < letter_until
+            kind, top = classify(part, "still", w, h, rec, let, args, gate=gate, pair=pair,
+                                 letter_priority=priority)
             if kind == "letter" and top:
                 handle((part, "still"))
         now = time.perf_counter()
@@ -223,13 +263,18 @@ def main(argv=None):
             if show_skel:
                 draw_skeleton(frame, st, lm)
             draw(frame, phrase(), last, last_conf, last_kind, fps, top5,
-                 llm_text=llm_text, llm_busy=bool(translator and translator.busy))
+                 llm_text=llm_text, llm_busy=bool(translator and translator.busy),
+                 letter_mode=letter_priority)
             cv2.imshow("RSL-2 unified", frame)
             key = cv2.waitKey(1) & 0xFF
             if key in (27, ord("q")):
                 break
             if key == ord("b"):
                 show_skel = not show_skel
+            if key == ord("t"):
+                letter_priority = not letter_priority
+                letter_until = 0.0
+                print(f"дактиль: {'вкл' if letter_priority else 'выкл'}", flush=True)
             if key == ord("c"):
                 stream = []
                 last, last_raw, last_conf, last_kind, top5 = "", "", 0.0, "", ()

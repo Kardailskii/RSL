@@ -40,3 +40,17 @@ def test_sep_splits_spelled_groups():
     out = sentence.clean_stream([("letter", "д"), ("letter", "о"), ("sep", ""),
                                  ("letter", "м"), ("letter", "а")])
     assert out == [("spelled", "до"), ("spelled", "ма")], out
+
+
+def test_spelled_single_ya_becomes_word():
+    out = sentence.clean_stream([("spelled", "Я"), ("sep", ""),
+                                 ("letter", "М"), ("letter", "И"),
+                                 ("letter", "Ш"), ("letter", "А")])
+    assert out[0] == ("word", "Я"), out
+    assert out[1] == ("spelled", "МИША"), out
+
+
+def test_phrase_text_titlecases_spelled():
+    items = [("word", "я"), ("letter", "М"), ("letter", "И"),
+             ("letter", "Ш"), ("letter", "А")]
+    assert sentence.phrase_text(items) == "я Миша"

@@ -65,12 +65,20 @@ def clean_stream(items):
             out.append(("spelled", "".join(run)))
         elif not has_words:
             out.append(("letter", run[0]))
+    # Дактильное «Я» — это почти всегда слово «я», а не буква.
+    out = [("word", t) if k == "spelled" and t.lower() == "я" else (k, t)
+           for k, t in out]
     return out
 
 
 def phrase_text(items):
     """Готовая строка для показа (без LLM)."""
-    return resolve(" ".join(text for _kind, text in clean_stream(items)))
+    parts = []
+    for kind, text in clean_stream(items):
+        if kind == "spelled" and len(text) > 1:
+            text = text[0] + text[1:].lower()
+        parts.append(text)
+    return resolve(" ".join(parts))
 
 
 def add(tokens, word, max_len=12):
